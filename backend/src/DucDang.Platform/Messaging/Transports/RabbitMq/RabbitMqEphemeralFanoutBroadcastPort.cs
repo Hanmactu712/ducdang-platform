@@ -1,7 +1,7 @@
-using DucDang.Platform.Primitives.Application.Messaging;
 using System.Collections.Concurrent;
 using System.Text;
 using System.Text.Json;
+using DucDang.Platform.Primitives.Application.Messaging;
 using DucDang.Platform.Primitives.Domain;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;

@@ -1,10 +1,10 @@
 using DucDang.Platform.Hosting.Common;
-using DucDang.Platform.Primitives.Application.Admin;
-using DucDang.Platform.Primitives.Application.Security;
-using DucDang.Platform.Primitives.Common;
 using DucDang.Platform.Hosting.Configuration;
 using DucDang.Platform.Hosting.Exports;
 using DucDang.Platform.Hosting.Security;
+using DucDang.Platform.Primitives.Application.Admin;
+using DucDang.Platform.Primitives.Application.Security;
+using DucDang.Platform.Primitives.Common;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;

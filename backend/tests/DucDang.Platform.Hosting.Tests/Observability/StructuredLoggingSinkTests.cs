@@ -1,5 +1,5 @@
-using Microsoft.Extensions.Configuration;
 using DucDang.Platform.Hosting.Observability;
+using Microsoft.Extensions.Configuration;
 using Serilog;
 using Serilog.Core;
 using Serilog.Events;

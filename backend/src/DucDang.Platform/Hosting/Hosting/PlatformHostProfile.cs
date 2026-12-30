@@ -1,3 +1,10 @@
+using DucDang.Platform.Hosting.Cli;
+using DucDang.Platform.Hosting.Persistence;
+using DucDang.Platform.Hosting.RateLimiting;
+using DucDang.Platform.Hosting.Security;
+using DucDang.Platform.Primitives.Application.Cli;
+using DucDang.Platform.Primitives.Application.Security;
+using DucDang.Platform.Primitives.Application.Sync;
 using FastEndpoints;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.EntityFrameworkCore;
@@ -6,13 +13,6 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using NSwag.Generation.AspNetCore;
 using OpenTelemetry.Metrics;
-using DucDang.Platform.Hosting.Cli;
-using DucDang.Platform.Hosting.Persistence;
-using DucDang.Platform.Hosting.RateLimiting;
-using DucDang.Platform.Hosting.Security;
-using DucDang.Platform.Primitives.Application.Cli;
-using DucDang.Platform.Primitives.Application.Security;
-using DucDang.Platform.Primitives.Application.Sync;
 
 namespace DucDang.Platform.Hosting.Hosting;
 

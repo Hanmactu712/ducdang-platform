@@ -1,3 +1,7 @@
+using DucDang.Platform.Hosting.Configuration;
+using DucDang.Platform.Hosting.Hosting;
+using DucDang.Platform.Hosting.Security;
+using DucDang.Platform.Primitives.Application.Security;
 using HotChocolate.AspNetCore;
 using HotChocolate.Execution.Configuration;
 using Microsoft.AspNetCore.Builder;
@@ -6,10 +10,6 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Hosting;
-using DucDang.Platform.Hosting.Configuration;
-using DucDang.Platform.Hosting.Hosting;
-using DucDang.Platform.Hosting.Security;
-using DucDang.Platform.Primitives.Application.Security;
 
 namespace DucDang.Platform.Read.GraphQL;
 

@@ -1,6 +1,6 @@
 using System.Diagnostics;
-using Microsoft.AspNetCore.Http;
 using DucDang.Platform.Hosting.Observability;
+using Microsoft.AspNetCore.Http;
 
 namespace DucDang.Platform.Hosting.Tests.Observability;
 

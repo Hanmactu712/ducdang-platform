@@ -1,8 +1,8 @@
 using System.Security.Claims;
 using System.Text.Json;
+using DucDang.Platform.Hosting.Security;
 using DucDang.Platform.Primitives.Application.Security;
 using DucDang.Platform.Primitives.Common;
-using DucDang.Platform.Hosting.Security;
 using HotChocolate.AspNetCore;
 using HotChocolate.AspNetCore.Subscriptions;
 using HotChocolate.AspNetCore.Subscriptions.Protocols;

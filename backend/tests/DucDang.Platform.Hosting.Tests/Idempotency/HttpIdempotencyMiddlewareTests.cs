@@ -1,7 +1,7 @@
 using System.Text;
-using Microsoft.AspNetCore.Http;
 using DucDang.Platform.Hosting.Idempotency;
 using DucDang.Platform.Primitives.Application.Idempotency;
+using Microsoft.AspNetCore.Http;
 
 namespace DucDang.Platform.Hosting.Tests.Idempotency;
 

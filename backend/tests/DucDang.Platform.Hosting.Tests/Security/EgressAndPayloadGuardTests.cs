@@ -1,9 +1,9 @@
 using System.Net;
+using DucDang.Platform.Hosting.Http;
+using DucDang.Platform.Primitives.Common.Security;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Hosting;
 using NSubstitute;
-using DucDang.Platform.Hosting.Http;
-using DucDang.Platform.Primitives.Common.Security;
 
 namespace DucDang.Platform.Hosting.Tests.Security;
 

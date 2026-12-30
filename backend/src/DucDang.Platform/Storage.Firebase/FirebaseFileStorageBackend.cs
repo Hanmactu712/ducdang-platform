@@ -1,9 +1,9 @@
+using DucDang.Platform.Hosting.Storage;
+using DucDang.Platform.Primitives.Application.Storage;
 using Google;
 using Google.Cloud.Storage.V1;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
-using DucDang.Platform.Hosting.Storage;
-using DucDang.Platform.Primitives.Application.Storage;
 
 namespace DucDang.Platform.Storage.Firebase;
 

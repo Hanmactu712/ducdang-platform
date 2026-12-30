@@ -1,11 +1,11 @@
-using DucDang.Platform.Hosting.Common;
 using System.Diagnostics;
 using System.Globalization;
 using System.Threading.RateLimiting;
-using DucDang.Platform.Primitives.Application.Security;
-using DucDang.Platform.Primitives.Common;
+using DucDang.Platform.Hosting.Common;
 using DucDang.Platform.Hosting.Observability;
 using DucDang.Platform.Hosting.Security;
+using DucDang.Platform.Primitives.Application.Security;
+using DucDang.Platform.Primitives.Common;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;

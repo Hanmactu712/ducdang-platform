@@ -1,7 +1,7 @@
 using System.Security.Claims;
 using System.Text.Encodings.Web;
-using DucDang.Platform.Primitives.Application.Security;
 using DucDang.Platform.Hosting.Security;
+using DucDang.Platform.Primitives.Application.Security;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;

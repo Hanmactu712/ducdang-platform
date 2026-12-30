@@ -1,9 +1,9 @@
 using System.Collections.Concurrent;
 using System.Net;
 using System.Net.Sockets;
+using DucDang.Platform.Primitives.Common.Security;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Hosting;
-using DucDang.Platform.Primitives.Common.Security;
 
 namespace DucDang.Platform.Hosting.Http;
 

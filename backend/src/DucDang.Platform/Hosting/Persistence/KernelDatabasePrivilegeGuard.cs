@@ -1,5 +1,5 @@
-using DucDang.Platform.Primitives.Application.Configuration;
 using DucDang.Platform.Hosting.Configuration;
+using DucDang.Platform.Primitives.Application.Configuration;
 using Microsoft.Extensions.Hosting;
 using Npgsql;
 

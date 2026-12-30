@@ -1,8 +1,8 @@
-using Microsoft.EntityFrameworkCore;
 using DucDang.Platform.Accounting.Vietnam.Domain;
 using DucDang.Platform.Accounting.Vietnam.Persistence;
 using DucDang.Platform.Hosting.Idempotency;
 using DucDang.Platform.Primitives.Application.Idempotency;
+using Microsoft.EntityFrameworkCore;
 
 namespace Sample.WriteHost.Persistence;
 

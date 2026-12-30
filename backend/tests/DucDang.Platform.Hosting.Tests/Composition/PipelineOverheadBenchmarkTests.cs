@@ -1,10 +1,10 @@
 using System.Diagnostics;
+using DucDang.Platform.Hosting.Hosting;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Hosting;
-using DucDang.Platform.Hosting.Hosting;
 
 namespace DucDang.Platform.Hosting.Tests.Composition;
 

@@ -1,9 +1,9 @@
-using DucDang.Platform.Primitives.Application.Messaging;
 using System.Text.RegularExpressions;
 using DucDang.Platform.Hosting.Hosting;
 using DucDang.Platform.Hosting.Observability;
 using DucDang.Platform.Hosting.Workers;
 using DucDang.Platform.Messaging.Validation;
+using DucDang.Platform.Primitives.Application.Messaging;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;

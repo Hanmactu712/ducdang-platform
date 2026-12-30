@@ -1,7 +1,7 @@
 using System.Diagnostics;
-using DucDang.Platform.Primitives.Domain;
 using DucDang.Platform.Hosting.Hosting;
 using DucDang.Platform.Hosting.Observability;
+using DucDang.Platform.Primitives.Domain;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Wolverine;

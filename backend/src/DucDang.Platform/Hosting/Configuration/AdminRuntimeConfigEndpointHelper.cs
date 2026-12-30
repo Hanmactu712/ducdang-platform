@@ -1,11 +1,11 @@
-using DucDang.Platform.Hosting.Common;
 using System.Text.Json;
+using DucDang.Platform.Hosting.Common;
+using DucDang.Platform.Hosting.Endpoints;
+using DucDang.Platform.Hosting.Observability;
 using DucDang.Platform.Primitives.Application.Admin;
 using DucDang.Platform.Primitives.Application.Security;
 using DucDang.Platform.Primitives.Application.Sync;
 using DucDang.Platform.Primitives.Common;
-using DucDang.Platform.Hosting.Endpoints;
-using DucDang.Platform.Hosting.Observability;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Configuration;
 

@@ -1,6 +1,6 @@
+using DucDang.Platform.Hosting.Configuration;
 using Google.Cloud.SecretManager.V1;
 using Microsoft.Extensions.DependencyInjection;
-using DucDang.Platform.Hosting.Configuration;
 
 namespace DucDang.Platform.Secrets.Gcp;
 

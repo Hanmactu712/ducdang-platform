@@ -1,7 +1,7 @@
 using System.IdentityModel.Tokens.Jwt;
+using DucDang.Platform.Hosting.Security;
 using DucDang.Platform.Primitives.Application.Security;
 using DucDang.Platform.Primitives.Common.Security;
-using DucDang.Platform.Hosting.Security;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;

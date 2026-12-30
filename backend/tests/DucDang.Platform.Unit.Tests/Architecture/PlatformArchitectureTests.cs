@@ -1,5 +1,5 @@
-using NetArchTest.Rules;
 using DucDang.Platform.Primitives.Domain;
+using NetArchTest.Rules;
 
 namespace DucDang.Platform.Unit.Tests.Architecture;
 

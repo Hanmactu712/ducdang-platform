@@ -1,5 +1,5 @@
-using Npgsql;
 using DucDang.Platform.Primitives.Application.Cli;
+using Npgsql;
 
 namespace DucDang.Platform.Hosting.Cli;
 

@@ -1,5 +1,5 @@
-using DucDang.Platform.Primitives.Application.Messaging;
 using System.Reflection;
+using DucDang.Platform.Primitives.Application.Messaging;
 using DucDang.Platform.Primitives.Domain;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;

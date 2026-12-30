@@ -1,6 +1,6 @@
-using DucDang.Platform.Primitives.Application.Security;
 using DucDang.Platform.Hosting.Authentication;
 using DucDang.Platform.Hosting.Security;
+using DucDang.Platform.Primitives.Application.Security;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Hosting;

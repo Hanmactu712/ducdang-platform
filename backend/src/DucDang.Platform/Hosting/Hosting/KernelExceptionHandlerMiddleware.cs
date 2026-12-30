@@ -1,6 +1,6 @@
 using DucDang.Platform.Hosting.Common;
-using DucDang.Platform.Primitives.Common;
 using DucDang.Platform.Hosting.Observability;
+using DucDang.Platform.Primitives.Common;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;

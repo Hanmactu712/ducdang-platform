@@ -1,6 +1,6 @@
+using DucDang.Platform.Primitives.Application.Idempotency;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using DucDang.Platform.Primitives.Application.Idempotency;
 
 namespace DucDang.Platform.Hosting.Idempotency;
 

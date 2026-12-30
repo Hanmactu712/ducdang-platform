@@ -1,8 +1,7 @@
-using DucDang.Platform.Primitives.Application.Admin;
 using DucDang.Platform.Hosting.Configuration;
-using Microsoft.Extensions.Configuration;
-
 using DucDang.Platform.Hosting.Exports;
+using DucDang.Platform.Primitives.Application.Admin;
+using Microsoft.Extensions.Configuration;
 namespace DucDang.Platform.Read.GraphQL;
 
 /// <summary>

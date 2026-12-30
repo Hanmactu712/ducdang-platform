@@ -1,6 +1,6 @@
-using DucDang.Platform.Primitives.Application.Messaging;
 using System.Collections.Concurrent;
 using System.Text.Json;
+using DucDang.Platform.Primitives.Application.Messaging;
 using DucDang.Platform.Primitives.Domain;
 
 namespace DucDang.Platform.Messaging.Transports.Local;

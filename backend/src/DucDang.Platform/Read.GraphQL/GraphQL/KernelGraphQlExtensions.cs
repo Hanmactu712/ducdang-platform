@@ -1,8 +1,8 @@
 using System.Security.Claims;
-using DucDang.Platform.Primitives.Application.Security;
-using DucDang.Platform.Primitives.Common;
 using DucDang.Platform.Hosting.Configuration;
 using DucDang.Platform.Hosting.Security;
+using DucDang.Platform.Primitives.Application.Security;
+using DucDang.Platform.Primitives.Common;
 using HotChocolate;
 using HotChocolate.Execution.Configuration;
 using Microsoft.Extensions.Configuration;

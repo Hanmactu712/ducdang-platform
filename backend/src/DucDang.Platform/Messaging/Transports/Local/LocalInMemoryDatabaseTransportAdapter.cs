@@ -1,6 +1,6 @@
-using DucDang.Platform.Primitives.Application.Messaging;
 using System.Collections.Concurrent;
 using System.Reflection;
+using DucDang.Platform.Primitives.Application.Messaging;
 using DucDang.Platform.Primitives.Domain;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Diagnostics.HealthChecks;

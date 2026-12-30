@@ -1,3 +1,5 @@
+using DucDang.Platform.Hosting.Hosting;
+using DucDang.Platform.Hosting.Observability;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
@@ -5,8 +7,6 @@ using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
-using DucDang.Platform.Hosting.Hosting;
-using DucDang.Platform.Hosting.Observability;
 
 namespace DucDang.Platform.Hosting.Tests.Observability;
 

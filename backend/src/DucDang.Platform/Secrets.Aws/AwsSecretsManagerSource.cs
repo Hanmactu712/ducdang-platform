@@ -1,7 +1,7 @@
 using Amazon.SecretsManager;
 using Amazon.SecretsManager.Model;
-using Microsoft.Extensions.DependencyInjection;
 using DucDang.Platform.Hosting.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace DucDang.Platform.Secrets.Aws;
 

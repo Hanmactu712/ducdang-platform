@@ -1,7 +1,7 @@
 using System.Net;
+using DucDang.Platform.Hosting.Observability;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using DucDang.Platform.Hosting.Observability;
 using Polly;
 using Polly.Retry;
 using Polly.Timeout;

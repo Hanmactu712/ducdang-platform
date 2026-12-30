@@ -1,6 +1,6 @@
+using DucDang.Platform.Primitives.Application.Storage;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
-using DucDang.Platform.Primitives.Application.Storage;
 
 namespace DucDang.Platform.Hosting.Storage;
 

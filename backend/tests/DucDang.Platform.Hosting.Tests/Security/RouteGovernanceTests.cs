@@ -1,9 +1,9 @@
+using DucDang.Platform.Hosting.Endpoints;
+using DucDang.Platform.Hosting.Hosting;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.Hosting;
-using DucDang.Platform.Hosting.Endpoints;
-using DucDang.Platform.Hosting.Hosting;
 
 namespace DucDang.Platform.Hosting.Tests.Security;
 

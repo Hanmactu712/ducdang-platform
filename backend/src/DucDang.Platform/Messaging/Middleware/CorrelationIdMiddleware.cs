@@ -1,7 +1,7 @@
 using System.Diagnostics;
-using DucDang.Platform.Primitives.Domain;
 using DucDang.Platform.Hosting.Observability;
 using DucDang.Platform.Messaging.Validation;
+using DucDang.Platform.Primitives.Domain;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;
 using Wolverine;

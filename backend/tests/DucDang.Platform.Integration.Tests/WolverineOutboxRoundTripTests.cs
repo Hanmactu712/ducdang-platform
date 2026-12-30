@@ -38,7 +38,6 @@ public sealed class WolverineOutboxRoundTripTests : IAsyncLifetime
     [Fact]
     public async Task AddPlatformMessaging_DurablePostgresOutbox_PublishesAndConsumesViaRabbitMq()
     {
-        var catalog = new RoundTripCatalog();
         PlatformTopologyRegistry.Current = new RoundTripTopologyCatalog();
 
         var received = new TaskCompletionSource<OutboxRoundTripEvent>(TaskCreationOptions.RunContinuationsAsynchronously);
@@ -53,7 +52,6 @@ public sealed class WolverineOutboxRoundTripTests : IAsyncLifetime
             .ConfigureServices((_, services) =>
             {
                 services.AddSingleton(received);
-                services.AddSingleton<ILogicalChannelCatalog>(catalog);
                 services.AddOptions<PlatformHostOptions>().Configure(o => o.ServiceName = "it-outbox");
             });
 
@@ -73,6 +71,7 @@ public sealed class WolverineOutboxRoundTripTests : IAsyncLifetime
             new OutboxTestEnv(),
             routes =>
             {
+                routes.Options.AutoBuildMessageStorageOnStartup = JasperFx.AutoCreate.CreateOrUpdate;
                 routes.UsePostgresqlEfCoreDurability();
                 routes.PublishCataloged<OutboxRoundTripEvent>();
                 routes.SubscribeCataloged<OutboxRoundTripEvent>(useDurableInbox: true);
@@ -97,50 +96,7 @@ public sealed class WolverineOutboxRoundTripTests : IAsyncLifetime
         }
     }
 
-    public sealed record OutboxRoundTripEvent(Guid EventId, string Payload) : IIntegrationEvent
-    {
-        public DateTimeOffset OccurredOnUtc { get; init; } = DateTimeOffset.UtcNow;
-        public string CorrelationId { get; init; } = Guid.NewGuid().ToString("N");
-    }
-
-    public sealed class OutboxRoundTripHandler(TaskCompletionSource<OutboxRoundTripEvent> received)
-    {
-        public Task Handle(OutboxRoundTripEvent message)
-        {
-            received.TrySetResult(message);
-            return Task.CompletedTask;
-        }
-    }
-
-    private sealed class RoundTripCatalog : ILogicalChannelCatalog
-    {
-        private static readonly LogicalChannelDescriptor s_descriptor = new(
-            typeof(OutboxRoundTripEvent),
-            "platform.it.outbox.roundtrip",
-            LogicalDeliveryMode.CompetingConsumer,
-            PublisherRule.SpecificService,
-            "it-outbox",
-            RequiresPartitionKey: false);
-
-        public IReadOnlyCollection<LogicalChannelDescriptor> AllChannels => [s_descriptor];
-
-        public bool TryGetChannel(Type eventType, out LogicalChannelDescriptor descriptor)
-        {
-            descriptor = s_descriptor;
-            return eventType == typeof(OutboxRoundTripEvent);
-        }
-
-        public bool TryGetChannelByTypeName(string messageTypeName, out LogicalChannelDescriptor descriptor)
-        {
-            descriptor = s_descriptor;
-            return string.Equals(messageTypeName, nameof(OutboxRoundTripEvent), StringComparison.Ordinal)
-                || string.Equals(messageTypeName, typeof(OutboxRoundTripEvent).FullName, StringComparison.Ordinal);
-        }
-
-        public bool IsAuthorizedPublisher(LogicalChannelDescriptor descriptor, string? sourceService, string consumingService) => true;
-    }
-
-        private sealed class RoundTripTopologyCatalog : IPlatformTopologyCatalog
+    private sealed class RoundTripTopologyCatalog : IPlatformTopologyCatalog
     {
         private static readonly LogicalChannelDescriptor s_desc = new(
             typeof(OutboxRoundTripEvent),
@@ -176,5 +132,20 @@ public sealed class WolverineOutboxRoundTripTests : IAsyncLifetime
         public string ContentRootPath { get; set; } = AppContext.BaseDirectory;
         public Microsoft.Extensions.FileProviders.IFileProvider ContentRootFileProvider { get; set; } =
             new Microsoft.Extensions.FileProviders.NullFileProvider();
+    }
+}
+
+public sealed record OutboxRoundTripEvent(Guid EventId, string Payload) : IIntegrationEvent
+{
+    public DateTimeOffset OccurredOnUtc { get; init; } = DateTimeOffset.UtcNow;
+    public string CorrelationId { get; init; } = Guid.NewGuid().ToString("N");
+}
+
+public sealed class OutboxRoundTripHandler(TaskCompletionSource<OutboxRoundTripEvent> received)
+{
+    public Task Handle(OutboxRoundTripEvent message)
+    {
+        received.TrySetResult(message);
+        return Task.CompletedTask;
     }
 }

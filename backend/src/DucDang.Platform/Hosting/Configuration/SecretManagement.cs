@@ -1,6 +1,6 @@
+using DucDang.Platform.Primitives.Application.Configuration;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
-using DucDang.Platform.Primitives.Application.Configuration;
 
 namespace DucDang.Platform.Hosting.Configuration;
 

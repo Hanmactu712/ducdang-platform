@@ -1,11 +1,11 @@
-using Microsoft.AspNetCore.Builder;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Options;
 using DucDang.Platform.Hosting.Configuration;
 using DucDang.Platform.Hosting.Hosting;
 using DucDang.Platform.Hosting.Observability;
 using DucDang.Platform.Hosting.Security;
 using DucDang.Platform.Primitives.Application.Sync;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 
 namespace DucDang.Platform.Hosting.Tests.Configuration;
 

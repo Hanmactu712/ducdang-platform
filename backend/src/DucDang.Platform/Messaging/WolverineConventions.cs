@@ -1,8 +1,5 @@
-using DucDang.Platform.Primitives.Application.Messaging;
 using System.Reflection;
 using System.Text.Json;
-using DucDang.Platform.Primitives.Application;
-using DucDang.Platform.Primitives.Domain;
 using DucDang.Platform.Hosting.Hosting;
 using DucDang.Platform.Hosting.Persistence;
 using DucDang.Platform.Hosting.Security;
@@ -13,6 +10,9 @@ using DucDang.Platform.Messaging.Transports.Local;
 using DucDang.Platform.Messaging.Transports.RabbitMq;
 using DucDang.Platform.Messaging.Validation;
 using DucDang.Platform.Messaging.Workers;
+using DucDang.Platform.Primitives.Application;
+using DucDang.Platform.Primitives.Application.Messaging;
+using DucDang.Platform.Primitives.Domain;
 using JasperFx;
 using JasperFx.CodeGeneration;
 using Microsoft.Extensions.Configuration;

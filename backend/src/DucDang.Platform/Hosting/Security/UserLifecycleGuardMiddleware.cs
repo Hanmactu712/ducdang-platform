@@ -1,7 +1,7 @@
-using DucDang.Platform.Hosting.Common;
 using System.Reflection;
 using System.Security.Claims;
 using System.Text.Json;
+using DucDang.Platform.Hosting.Common;
 using DucDang.Platform.Primitives.Application.Security;
 using DucDang.Platform.Primitives.Common;
 using Microsoft.AspNetCore.Authorization;

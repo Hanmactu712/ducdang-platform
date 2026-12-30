@@ -1,7 +1,7 @@
 using System.Security.Claims;
+using DucDang.Platform.Hosting.Observability;
 using DucDang.Platform.Primitives.Application.Configuration;
 using DucDang.Platform.Primitives.Application.Security;
-using DucDang.Platform.Hosting.Observability;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Authorization.Policy;
 using Microsoft.AspNetCore.Http;

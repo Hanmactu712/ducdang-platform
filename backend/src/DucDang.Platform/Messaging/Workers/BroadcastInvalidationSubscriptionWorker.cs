@@ -1,9 +1,9 @@
+using DucDang.Platform.Messaging.Transports;
 using DucDang.Platform.Primitives.Application.Messaging;
+using DucDang.Platform.Primitives.Domain;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
-using DucDang.Platform.Messaging.Transports;
-using DucDang.Platform.Primitives.Domain;
 
 namespace DucDang.Platform.Messaging.Workers;
 

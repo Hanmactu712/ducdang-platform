@@ -1,7 +1,7 @@
-using DucDang.Platform.Primitives.Application.Messaging;
 using DucDang.Platform.Hosting.Observability;
 using DucDang.Platform.Messaging.Transports;
 using DucDang.Platform.Primitives.Application.Admin;
+using DucDang.Platform.Primitives.Application.Messaging;
 using DucDang.Platform.Primitives.Domain;
 using Wolverine;
 

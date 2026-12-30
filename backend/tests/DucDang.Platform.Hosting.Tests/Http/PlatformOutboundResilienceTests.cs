@@ -1,7 +1,7 @@
 using System.Net;
+using DucDang.Platform.Hosting.Http;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using DucDang.Platform.Hosting.Http;
 
 namespace DucDang.Platform.Hosting.Tests.Http;
 

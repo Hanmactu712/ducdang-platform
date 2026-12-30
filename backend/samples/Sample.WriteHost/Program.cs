@@ -1,12 +1,12 @@
-using Microsoft.AspNetCore.Builder;
-using Microsoft.AspNetCore.Http;
-using Microsoft.Extensions.DependencyInjection;
 using DucDang.Platform.Accounting.Vietnam.Domain;
 using DucDang.Platform.Accounting.Vietnam.Persistence;
 using DucDang.Platform.Accounting.Vietnam.Providers;
 using DucDang.Platform.Hosting.Hosting;
 using DucDang.Platform.Payments.Adapters;
 using DucDang.Platform.Primitives.Application.Messaging;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.DependencyInjection;
 using Sample.Contracts;
 
 var builder = WebApplication.CreateBuilder(args);

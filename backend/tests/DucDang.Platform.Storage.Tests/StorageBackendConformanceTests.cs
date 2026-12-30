@@ -1,7 +1,7 @@
 using System.Text;
-using Microsoft.Extensions.Options;
 using DucDang.Platform.Hosting.Storage;
 using DucDang.Platform.Primitives.Application.Storage;
+using Microsoft.Extensions.Options;
 
 namespace DucDang.Platform.Storage.Tests;
 

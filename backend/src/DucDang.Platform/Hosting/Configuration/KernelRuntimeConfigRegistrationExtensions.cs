@@ -1,8 +1,8 @@
+using DucDang.Platform.Hosting.Exports;
+using DucDang.Platform.Hosting.Persistence;
 using DucDang.Platform.Primitives.Application;
 using DucDang.Platform.Primitives.Application.Admin;
 using DucDang.Platform.Primitives.Domain;
-using DucDang.Platform.Hosting.Exports;
-using DucDang.Platform.Hosting.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;

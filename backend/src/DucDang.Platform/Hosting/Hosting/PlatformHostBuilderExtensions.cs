@@ -1,10 +1,3 @@
-using FastEndpoints;
-using Microsoft.AspNetCore.Builder;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.DependencyInjection.Extensions;
-using Microsoft.Extensions.Hosting;
-using Microsoft.Extensions.Options;
 using DucDang.Platform.Hosting.Cli;
 using DucDang.Platform.Hosting.Configuration;
 using DucDang.Platform.Hosting.Http;
@@ -20,6 +13,13 @@ using DucDang.Platform.Primitives.Application.Configuration;
 using DucDang.Platform.Primitives.Application.Security;
 using DucDang.Platform.Primitives.Application.Sync;
 using DucDang.Platform.Primitives.Common.Security;
+using FastEndpoints;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Options;
 using Serilog;
 
 namespace DucDang.Platform.Hosting.Hosting;

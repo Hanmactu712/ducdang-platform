@@ -1,6 +1,6 @@
+using DucDang.Platform.Read.GraphQL;
 using HotChocolate.Execution;
 using Microsoft.Extensions.DependencyInjection;
-using DucDang.Platform.Read.GraphQL;
 
 namespace DucDang.Platform.Read.GraphQL.Tests;
 

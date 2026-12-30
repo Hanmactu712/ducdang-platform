@@ -1,7 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
-using DucDang.Platform.Primitives.Application.Security;
 using DucDang.Platform.Hosting.Configuration;
+using DucDang.Platform.Primitives.Application.Security;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
 

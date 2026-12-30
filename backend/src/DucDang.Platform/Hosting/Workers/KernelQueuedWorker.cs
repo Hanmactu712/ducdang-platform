@@ -1,8 +1,8 @@
 using System.Diagnostics;
 using System.Threading.Channels;
-using DucDang.Platform.Primitives.Application.Configuration;
 using DucDang.Platform.Hosting.Hosting;
 using DucDang.Platform.Hosting.Observability;
+using DucDang.Platform.Primitives.Application.Configuration;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
