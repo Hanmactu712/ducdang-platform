@@ -1,0 +1,100 @@
+<Project>
+  <ItemGroup>
+    <!-- ASP.NET Core Auth & Configuration — MIT License -->
+    <PackageVersion Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="9.0.0" />
+    <PackageVersion Include="Microsoft.AspNetCore.Http.Abstractions" Version="2.3.0" />
+    <PackageVersion Include="Microsoft.Extensions.Caching.Abstractions" Version="9.0.5" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration" Version="9.0.5" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration.Abstractions" Version="9.0.5" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration.Binder" Version="9.0.5" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="9.0.5" />
+    <PackageVersion Include="Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore" Version="9.0.5" />
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="9.0.5" />
+    <PackageVersion Include="Microsoft.Extensions.Hosting.Abstractions" Version="9.0.5" />
+    <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="9.0.5" />
+
+    <!-- Polly resilience — Apache-2.0 License -->
+    <PackageVersion Include="Polly" Version="8.5.2" />
+
+    <!-- FluentValidation — Apache-2.0 License -->
+    <PackageVersion Include="FluentValidation" Version="12.0.0" />
+    <PackageVersion Include="FluentValidation.DependencyInjectionExtensions" Version="12.0.0" />
+
+    <!-- EF Core + Npgsql — MIT/Apache-2.0 Licenses -->
+    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="9.0.5" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.5" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.InMemory" Version="9.0.5" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="9.0.5" />
+    <PackageVersion Include="Npgsql" Version="9.0.4" />
+    <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="9.0.4" />
+
+    <!-- Wolverine — MIT License -->
+    <PackageVersion Include="WolverineFx" Version="6.50.2" />
+    <PackageVersion Include="WolverineFx.EntityFrameworkCore" Version="6.50.2" />
+    <PackageVersion Include="WolverineFx.FluentValidation" Version="6.50.2" />
+    <PackageVersion Include="WolverineFx.Postgresql" Version="6.50.2" />
+    <PackageVersion Include="WolverineFx.RabbitMQ" Version="6.50.2" />
+    <PackageVersion Include="WolverineFx.RuntimeCompilation" Version="6.50.2" />
+
+    <!-- FastEndpoints — MIT License -->
+    <PackageVersion Include="FastEndpoints" Version="5.33.0" />
+    <PackageVersion Include="FastEndpoints.Security" Version="5.33.0" />
+    <PackageVersion Include="FastEndpoints.Swagger" Version="5.33.0" />
+
+    <!-- HotChocolate GraphQL — MIT License -->
+    <PackageVersion Include="HotChocolate.AspNetCore" Version="14.3.7" />
+    <PackageVersion Include="HotChocolate.Data" Version="14.3.7" />
+    <PackageVersion Include="HotChocolate.Subscriptions.Redis" Version="14.3.7" />
+
+    <!-- Serilog — Apache-2.0 License -->
+    <PackageVersion Include="Serilog.AspNetCore" Version="8.0.3" />
+    <PackageVersion Include="Serilog.Enrichers.Environment" Version="3.0.1" />
+    <PackageVersion Include="Serilog.Enrichers.Thread" Version="4.0.0" />
+    <PackageVersion Include="Serilog.Formatting.Compact" Version="3.1.0" />
+    <PackageVersion Include="Serilog.Sinks.Console" Version="6.0.0" />
+    <PackageVersion Include="Serilog.Sinks.File" Version="8.0.0" />
+
+    <!-- OpenTelemetry (stable only; no beta Prometheus exporter) — Apache-2.0 License -->
+    <PackageVersion Include="OpenTelemetry.Exporter.InMemory" Version="1.18.0" />
+    <PackageVersion Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.18.0" />
+    <PackageVersion Include="OpenTelemetry.Extensions.Hosting" Version="1.18.0" />
+    <PackageVersion Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.18.0" />
+    <PackageVersion Include="OpenTelemetry.Instrumentation.Http" Version="1.18.0" />
+
+    <!-- Health Checks & Redis — MIT License -->
+    <PackageVersion Include="AspNetCore.HealthChecks.RabbitMQ" Version="9.0.0" />
+    <PackageVersion Include="StackExchange.Redis" Version="2.6.80" />
+
+    <!-- Cloud Messaging, Storage & Secrets — Apache-2.0 Licenses -->
+    <PackageVersion Include="AWSSDK.S3" Version="4.0.104.12" />
+    <PackageVersion Include="AWSSDK.SecretsManager" Version="4.0.100.26" />
+    <PackageVersion Include="AWSSDK.SimpleNotificationService" Version="4.0.100.26" />
+    <PackageVersion Include="AWSSDK.SQS" Version="4.0.100.26" />
+    <PackageVersion Include="Google.Cloud.PubSub.V1" Version="3.40.0" />
+    <PackageVersion Include="Google.Cloud.SecretManager.V1" Version="3.1.0" />
+    <PackageVersion Include="Google.Cloud.Storage.V1" Version="5.1.0" />
+
+    <!-- Transitive security pins (Zero CVE enforcement under NuGetAuditMode=all) -->
+    <PackageVersion Include="Microsoft.OpenApi.Readers" Version="1.6.31" />
+    <PackageVersion Include="Scriban.Signed" Version="7.6.1" />
+    <PackageVersion Include="SSH.NET" Version="2026.0.1" />
+    <PackageVersion Include="System.Formats.Asn1" Version="9.0.5" />
+    <PackageVersion Include="System.Linq.Dynamic.Core" Version="1.7.4" />
+    <PackageVersion Include="YamlDotNet" Version="18.1.2" />
+
+    <!-- Testing — MIT / Apache-2.0 / BSD-3-Clause Licenses -->
+    <PackageVersion Include="coverlet.collector" Version="6.0.4" />
+    <PackageVersion Include="FluentAssertions" Version="7.0.0" />
+    <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="9.0.0" />
+    <PackageVersion Include="Microsoft.AspNetCore.TestHost" Version="9.0.0" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageVersion Include="NetArchTest.Rules" Version="1.3.2" />
+    <PackageVersion Include="NSubstitute" Version="5.3.0" />
+    <PackageVersion Include="Testcontainers" Version="3.10.0" />
+    <PackageVersion Include="Testcontainers.PostgreSql" Version="3.10.0" />
+    <PackageVersion Include="Testcontainers.RabbitMq" Version="3.10.0" />
+    <PackageVersion Include="WireMock.Net" Version="1.6.9" />
+    <PackageVersion Include="xunit" Version="2.9.3" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+</Project>

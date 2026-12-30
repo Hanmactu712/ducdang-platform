@@ -1,0 +1,47 @@
+# .NET
+bin/
+obj/
+TestResults/
+artifacts/
+*.user
+*.suo
+*.cache
+*.nupkg
+*.snupkg
+*.trx
+*.coverage
+
+# Flutter / Dart (keep pubspec.lock committed for deterministic CI & Trivy scanning)
+.dart_tool/
+build/
+coverage/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+**/doc/api/
+**/*.iml
+**/ephemeral/
+
+# Node.js / VitePress
+node_modules/
+docs-site/.vitepress/dist/
+docs-site/.vitepress/cache/
+*.log
+
+# Environment & local secrets
+.env
+.env.*
+!.env.example
+*.pfx
+*.pem
+*.key
+appsettings.Development.json
+appsettings.Local.json
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+.vscode/
+.idea/
