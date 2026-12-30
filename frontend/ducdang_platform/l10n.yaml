@@ -1,0 +1,7 @@
+arb-dir: lib/l10n
+template-arb-file: app_en.arb
+output-localization-file: ducdang_platform_localizations.dart
+output-class: DucDangPlatformLocalizations
+synthetic-package: false
+nullable-getter: false
+format: true

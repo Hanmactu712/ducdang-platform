@@ -1,0 +1,57 @@
+name: ducdang_platform
+description: Unified tri-platform Flutter package providing core utilities, Material 3 design system, security, Firebase Auth, Vietnamese MoIT compliance, payments, notifications, and opt-in Crashlytics.
+version: 0.0.0-dev
+repository: https://github.com/Hanmactu712/ducdang-platform
+homepage: https://hanmactu712.github.io/ducdang-platform/
+issue_tracker: https://github.com/Hanmactu712/ducdang-platform/issues
+topics:
+  - platform
+  - clean-architecture
+  - authentication
+  - payments
+  - design-system
+
+environment:
+  sdk: ">=3.6.0 <4.0.0"
+  flutter: ">=3.27.0"
+
+platforms:
+  android:
+  ios:
+  web:
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: ">=0.19.0 <1.0.0"
+  meta: ^1.16.0
+  equatable: ^3.0.0
+  flutter_bloc: ^9.1.1
+  go_router: ^17.2.3
+  dio: ^5.8.0+1
+  flutter_secure_storage: ^10.3.4
+  shared_preferences: ^2.5.5
+  share_plus: ^12.0.2
+  file_saver: ^0.3.1
+  web: ^1.1.0
+  qr_flutter: ^4.1.0
+  url_launcher: ^6.3.1
+  flutter_markdown_plus: ^1.0.12
+  firebase_auth: ^7.0.0
+  firebase_crashlytics: ^6.0.0
+  in_app_purchase: ^3.2.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  bloc_test: ^10.0.0
+  mocktail: ^1.0.5
+  very_good_analysis: ^10.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/moit_badge.png
+    - assets/web/firebase-messaging-sw.template.js

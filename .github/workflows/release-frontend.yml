@@ -1,0 +1,137 @@
+name: Release Frontend (ducdang_platform)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'frontend/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-frontend
+  cancel-in-progress: false
+
+jobs:
+  detect-version:
+    name: Detect Frontend Version
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.ver.outputs.version }}
+      tag: ${{ steps.ver.outputs.tag }}
+      should_release: ${{ steps.ver.outputs.should_release }}
+      is_prerelease: ${{ steps.ver.outputs.is_prerelease }}
+      release_notes: ${{ steps.ver.outputs.release_notes }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@cdca7365b2dadb8aad0a33bc7601856ffabcc48e # v4.3.0
+        with:
+          node-version: '22'
+      - id: ver
+        run: node scripts/validate-version-changelog.mjs --stack frontend --write-github-output
+
+  verify-frontend:
+    name: Verify ducdang_platform
+    needs: [detect-version]
+    if: needs.detect-version.outputs.should_release == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+      - uses: subosito/flutter-action@0264f70feca84c2c7236a4c0d81a002f3eea37d0 # v2.20.0
+        with:
+          flutter-version: '3.35.3'
+          channel: stable
+          cache: true
+      - uses: actions/setup-node@cdca7365b2dadb8aad0a33bc7601856ffabcc48e # v4.3.0
+        with:
+          node-version: '22'
+      - run: dart format --output=none --set-exit-if-changed frontend/ducdang_platform frontend/samples/flutter_platform_sample
+      - run: flutter pub get
+        working-directory: frontend/ducdang_platform
+      - run: flutter analyze --fatal-infos
+        working-directory: frontend/ducdang_platform
+      - run: flutter test --coverage
+        working-directory: frontend/ducdang_platform
+      - run: node scripts/check-frontend-coverage.mjs --lcov frontend/ducdang_platform/coverage/lcov.info --threshold 80
+      - run: flutter pub get
+        working-directory: frontend/samples/flutter_platform_sample
+      - run: flutter build web --release
+        working-directory: frontend/samples/flutter_platform_sample
+      - run: dart pub publish --dry-run
+        working-directory: frontend/ducdang_platform
+      - run: node scripts/smoke-test-frontend.mjs --package-dir frontend/ducdang_platform --mode both
+      - run: node scripts/check-isolation.mjs
+      - uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1 # 0.35.0
+        with:
+          scan-type: fs
+          scan-ref: frontend
+          trivy-config: trivy.yaml
+          trivyignores: .trivyignore.yaml
+
+  tag-and-release:
+    name: Create Frontend Tag & GitHub Release
+    needs: [detect-version, verify-frontend]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+      - name: Create tag & GitHub Release (idempotent)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ needs.detect-version.outputs.tag }}
+          IS_PRE: ${{ needs.detect-version.outputs.is_prerelease }}
+          NOTES: ${{ needs.detect-version.outputs.release_notes }}
+        run: |
+          if ! git rev-parse -q --verify "refs/tags/$TAG" >/dev/null; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git tag "$TAG"
+            git push origin "$TAG"
+          fi
+          printf '%s\n' "$NOTES" > release-notes.md
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --notes-file release-notes.md
+          else
+            if [ "$IS_PRE" = "true" ]; then
+              gh release create "$TAG" --title "$TAG" --notes-file release-notes.md --prerelease
+            else
+              gh release create "$TAG" --title "$TAG" --notes-file release-notes.md
+            fi
+          fi
+
+  publish-pubdev:
+    name: Publish to pub.dev (OIDC)
+    needs: [detect-version, tag-and-release]
+    runs-on: ubuntu-latest
+    environment: pubdev-production
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
+      - name: Publish via OIDC or gracefully skip
+        env:
+          PUBDEV_PUBLISH_ENABLED: ${{ vars.PUBDEV_PUBLISH_ENABLED }}
+          VERSION: ${{ needs.detect-version.outputs.version }}
+        run: |
+          if [ "$PUBDEV_PUBLISH_ENABLED" != "true" ]; then
+            echo "PUBDEV_PUBLISH_ENABLED != 'true'; skipping pub.dev OIDC publish gracefully (complete one-time BR-062-05 bootstrap first)." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if curl -fsSL "https://pub.dev/api/packages/ducdang_platform" | grep -q "\"$VERSION\""; then
+            echo "ducdang_platform $VERSION already published on pub.dev; skipping." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          dart pub publish --force -C frontend/ducdang_platform

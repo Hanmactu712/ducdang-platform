@@ -1,0 +1,139 @@
+name: Release Backend (DucDang.Platform)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'backend/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-backend
+  cancel-in-progress: false
+
+jobs:
+  detect-version:
+    name: Detect Backend Version
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.ver.outputs.version }}
+      tag: ${{ steps.ver.outputs.tag }}
+      should_release: ${{ steps.ver.outputs.should_release }}
+      is_prerelease: ${{ steps.ver.outputs.is_prerelease }}
+      release_notes: ${{ steps.ver.outputs.release_notes }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@cdca7365b2dadb8aad0a33bc7601856ffabcc48e # v4.3.0
+        with:
+          node-version: '22'
+      - id: ver
+        run: node scripts/validate-version-changelog.mjs --stack backend --write-github-output
+
+  verify-and-pack:
+    name: Verify & Pack DucDang.Platform
+    needs: [detect-version]
+    if: needs.detect-version.outputs.should_release == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4.3.1
+        with:
+          dotnet-version: '9.0.x'
+      - uses: actions/setup-node@cdca7365b2dadb8aad0a33bc7601856ffabcc48e # v4.3.0
+        with:
+          node-version: '22'
+      - run: dotnet restore backend/DucDang.Platform.sln --locked-mode
+      - run: dotnet format backend/DucDang.Platform.sln --verify-no-changes
+      - run: dotnet build backend/DucDang.Platform.sln -c Release --no-restore
+      - run: dotnet list backend/DucDang.Platform.sln package --vulnerable --include-transitive
+      - run: dotnet test backend/DucDang.Platform.sln -c Release --no-build --collect:"XPlat Code Coverage" --settings backend/coverlet.runsettings
+      - run: node scripts/check-backend-coverage.mjs --threshold 80
+      - run: node scripts/check-isolation.mjs
+      - uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1 # 0.35.0
+        with:
+          scan-type: fs
+          scan-ref: backend
+          trivy-config: trivy.yaml
+          trivyignores: .trivyignore.yaml
+      - run: dotnet pack backend/src/DucDang.Platform/DucDang.Platform.csproj -c Release --no-build -o artifacts/nupkg
+      - run: node scripts/smoke-test-backend.mjs --feed artifacts/nupkg --version "${{ needs.detect-version.outputs.version }}"
+
+  publish-github-packages:
+    name: Publish to GitHub Packages & Release
+    needs: [detect-version, verify-and-pack]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      packages: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4.3.1
+        with:
+          dotnet-version: '9.0.x'
+      - run: dotnet pack backend/src/DucDang.Platform/DucDang.Platform.csproj -c Release -o artifacts/nupkg
+      - name: Push to GitHub Packages (idempotent)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          dotnet nuget push "artifacts/nupkg/*.nupkg" \
+            --source "https://nuget.pkg.github.com/Hanmactu712/index.json" \
+            --api-key "$GITHUB_TOKEN" \
+            --skip-duplicate
+      - name: Create tag & GitHub Release (idempotent)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ needs.detect-version.outputs.tag }}
+          IS_PRE: ${{ needs.detect-version.outputs.is_prerelease }}
+          NOTES: ${{ needs.detect-version.outputs.release_notes }}
+        run: |
+          if ! git rev-parse -q --verify "refs/tags/$TAG" >/dev/null; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git tag "$TAG"
+            git push origin "$TAG"
+          fi
+          printf '%s\n' "$NOTES" > release-notes.md
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --notes-file release-notes.md
+          else
+            if [ "$IS_PRE" = "true" ]; then
+              gh release create "$TAG" artifacts/nupkg/* --title "$TAG" --notes-file release-notes.md --prerelease
+            else
+              gh release create "$TAG" artifacts/nupkg/* --title "$TAG" --notes-file release-notes.md
+            fi
+          fi
+
+  publish-nuget:
+    name: Publish to NuGet.org
+    needs: [detect-version, publish-github-packages]
+    runs-on: ubuntu-latest
+    environment: nuget-production
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4.3.1
+        with:
+          dotnet-version: '9.0.x'
+      - name: Push to NuGet.org or gracefully skip
+        env:
+          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+        run: |
+          if [ -z "$NUGET_API_KEY" ]; then
+            echo "NUGET_API_KEY is not configured; skipping NuGet.org publish gracefully." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          dotnet pack backend/src/DucDang.Platform/DucDang.Platform.csproj -c Release -o artifacts/nupkg
+          dotnet nuget push "artifacts/nupkg/*.nupkg" \
+            --source "https://api.nuget.org/v3/index.json" \
+            --api-key "$NUGET_API_KEY" \
+            --skip-duplicate

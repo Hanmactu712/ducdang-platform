@@ -1,0 +1,19 @@
+severity:
+  - CRITICAL
+  - HIGH
+exit-code: 1
+scan:
+  scanners:
+    - vuln
+    - secret
+    - license
+license:
+  full: true
+  ignored:
+    - MIT
+    - Apache-2.0
+    - BSD-2-Clause
+    - BSD-3-Clause
+    - ISC
+    - OFL-1.1
+  confidence-level: 0.9

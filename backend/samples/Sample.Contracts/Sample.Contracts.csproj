@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Sample.Contracts</RootNamespace>
+    <AssemblyName>Sample.Contracts</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\DucDang.Platform\DucDang.Platform.csproj" />
+  </ItemGroup>
+
+</Project>

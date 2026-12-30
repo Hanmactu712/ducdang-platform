@@ -44,7 +44,7 @@ const RULES = [
   },
   {
     id: 'no-internal-trace-comment',
-    regex: new RegExp('^\\s*\\/\\/\\/?\\s*' + ['@', 'trace'].join('') + '\\b', 'i'),
+    regex: new RegExp('^\\s*\\/\\/\\/?.*' + ['@', 'trace'].join('') + '\\b', 'i'),
   },
   {
     id: 'no-literal-secret',
