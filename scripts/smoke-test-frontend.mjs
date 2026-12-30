@@ -48,15 +48,13 @@ dev_dependencies:
 `);
 
     fs.mkdirSync(path.join(tmpDir, 'lib'), { recursive: true });
-    fs.writeFileSync(path.join(tmpDir, 'lib', 'main.dart'), `import 'package:ducdang_platform/core.dart';
-import 'package:ducdang_platform/ducdang_platform.dart';
-import 'package:ducdang_platform/observability_firebase.dart';
+    fs.writeFileSync(path.join(tmpDir, 'lib', 'main.dart'), `import 'package:ducdang_platform/ducdang_platform.dart';
 import 'package:flutter/material.dart';
 
 void main() {
   final sink = FirebaseCrashlyticsMonitoringSink(isWebOverride: true);
   sink.addBreadcrumb('smoke-init');
-  ClockProvider.system();
+  defaultSystemClock();
   runApp(const MaterialApp(home: Scaffold(body: Text('smoke'))));
 }
 `);
