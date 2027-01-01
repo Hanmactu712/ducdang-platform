@@ -28,7 +28,10 @@ class BundledPolicyDocumentProvider implements PolicyDocumentProvider {
     if (loader != null) {
       return await loader!(type, localeCode, storeSafeMobile);
     }
-    final body = storeSafeMobile && (type == DisclosureType.paymentPolicy || type == DisclosureType.deliveryPolicy)
+    final body =
+        storeSafeMobile &&
+            (type == DisclosureType.paymentPolicy ||
+                type == DisclosureType.deliveryPolicy)
         ? 'Manage and sync your account across platforms. Purchases are not performed inside this mobile companion app.'
         : '# ${type.defaultTitle}\n\nBaseline disclosure document pending legal review.';
     return PolicyDocument(
@@ -66,7 +69,8 @@ class RemoteCmsPolicyDocumentProvider implements PolicyDocumentProvider {
   final BundledPolicyDocumentProvider fallback;
 
   /// Optional resolver mapping `(type, localeCode)` to a remote [Uri].
-  final Uri? Function(DisclosureType type, String localeCode)? remoteUrlResolver;
+  final Uri? Function(DisclosureType type, String localeCode)?
+  remoteUrlResolver;
 
   static final RegExp _scriptBlock = RegExp(
     r'<script\b[^>]*>.*?</script>',
@@ -82,7 +86,11 @@ class RemoteCmsPolicyDocumentProvider implements PolicyDocumentProvider {
 
   /// Strips unsafe HTML blocks and tags from untrusted CMS Markdown.
   static String stripUnsafeHtml(String rawMarkdown) {
-    return rawMarkdown.replaceAll(_scriptBlock, '').replaceAll(_iframeBlock, '').replaceAll(_anyHtmlTag, '').trim();
+    return rawMarkdown
+        .replaceAll(_scriptBlock, '')
+        .replaceAll(_iframeBlock, '')
+        .replaceAll(_anyHtmlTag, '')
+        .trim();
   }
 
   /// Checks that [uri] uses HTTPS, contains no userinfo, and matches [allowedOrigins].

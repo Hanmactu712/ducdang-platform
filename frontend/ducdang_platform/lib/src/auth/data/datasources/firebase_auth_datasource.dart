@@ -33,7 +33,9 @@ class FirebaseAuthDatasource implements AuthRepository {
   /// Applies configured Web persistence (`Persistence.LOCAL` or `Persistence.NONE`).
   Future<void> configurePersistence() async {
     if (!kIsWeb) return;
-    final persistence = config.webPersistence == WebAuthPersistenceMode.none ? fb.Persistence.NONE : fb.Persistence.LOCAL;
+    final persistence = config.webPersistence == WebAuthPersistenceMode.none
+        ? fb.Persistence.NONE
+        : fb.Persistence.LOCAL;
     await _firebase.setPersistence(persistence);
   }
 
@@ -114,7 +116,9 @@ class FirebaseAuthDatasource implements AuthRepository {
   ) async {
     try {
       final authProvider = _buildFederatedProvider(provider);
-      final cred = kIsWeb ? await _firebase.signInWithPopup(authProvider) : await _firebase.signInWithProvider(authProvider);
+      final cred = kIsWeb
+          ? await _firebase.signInWithPopup(authProvider)
+          : await _firebase.signInWithProvider(authProvider);
       final user = cred.user;
       if (user == null) {
         return const Result.error(
@@ -172,7 +176,9 @@ class FirebaseAuthDatasource implements AuthRepository {
     }
     try {
       final authProvider = _buildFederatedProvider(provider);
-      final cred = kIsWeb ? await user.linkWithPopup(authProvider) : await user.linkWithProvider(authProvider);
+      final cred = kIsWeb
+          ? await user.linkWithPopup(authProvider)
+          : await user.linkWithProvider(authProvider);
       final linked = cred.user ?? user;
       return Result.ok(_mapUser(linked));
     } on fb.FirebaseAuthException catch (e) {
@@ -307,10 +313,11 @@ class FirebaseAuthDatasource implements AuthRepository {
     }
     try {
       final secret = setup.sessionHandle as fb.TotpSecret;
-      final assertion = await fb.TotpMultiFactorGenerator.getAssertionForEnrollment(
-        secret,
-        code,
-      );
+      final assertion =
+          await fb.TotpMultiFactorGenerator.getAssertionForEnrollment(
+            secret,
+            code,
+          );
       await user.multiFactor.enroll(assertion, displayName: 'Authenticator');
       return const Result.ok(
         MfaFactorInfo(
@@ -433,7 +440,10 @@ class FirebaseAuthDatasource implements AuthRepository {
         ),
       );
     }
-    final hint = resolver.hints.whereType<fb.PhoneMultiFactorInfo>().where((h) => h.uid == factorUid).firstOrNull;
+    final hint = resolver.hints
+        .whereType<fb.PhoneMultiFactorInfo>()
+        .where((h) => h.uid == factorUid)
+        .firstOrNull;
     if (hint == null) {
       return const Result.error(
         AuthFailure(
@@ -530,7 +540,9 @@ class FirebaseAuthDatasource implements AuthRepository {
           .map(
             (f) => MfaFactorInfo(
               uid: f.uid,
-              factorType: f.factorId == 'phone' ? MfaFactorType.sms : MfaFactorType.totp,
+              factorType: f.factorId == 'phone'
+                  ? MfaFactorType.sms
+                  : MfaFactorType.totp,
               displayName: f.displayName ?? f.factorId,
               enrolledAtUtc: DateTime.fromMillisecondsSinceEpoch(
                 (f.enrollmentTimestamp * 1000).round(),
@@ -567,12 +579,14 @@ class FirebaseAuthDatasource implements AuthRepository {
     await _firebase.signOut();
   }
 
-  fb.AuthProvider _buildFederatedProvider(AuthProviderType provider) => switch (provider) {
-    AuthProviderType.google => fb.GoogleAuthProvider(),
-    AuthProviderType.facebook => fb.FacebookAuthProvider(),
-    AuthProviderType.apple => fb.AppleAuthProvider(),
-    AuthProviderType.emailPassword || AuthProviderType.anonymous => throw UnsupportedError('Not a federated provider: $provider'),
-  };
+  fb.AuthProvider _buildFederatedProvider(AuthProviderType provider) =>
+      switch (provider) {
+        AuthProviderType.google => fb.GoogleAuthProvider(),
+        AuthProviderType.facebook => fb.FacebookAuthProvider(),
+        AuthProviderType.apple => fb.AppleAuthProvider(),
+        AuthProviderType.emailPassword || AuthProviderType.anonymous =>
+          throw UnsupportedError('Not a federated provider: $provider'),
+      };
 
   AuthAccount _mapUser(fb.User user) {
     final providers = user.providerData
@@ -587,7 +601,9 @@ class FirebaseAuthDatasource implements AuthRepository {
         )
         .toList(growable: false);
     final email = user.email;
-    final masked = email != null && email.contains('@') ? '${email.substring(0, 1)}***@${email.split('@').last}' : user.uid;
+    final masked = email != null && email.contains('@')
+        ? '${email.substring(0, 1)}***@${email.split('@').last}'
+        : user.uid;
     return AuthAccount(
       uid: user.uid,
       isAnonymous: user.isAnonymous,
@@ -600,7 +616,9 @@ class FirebaseAuthDatasource implements AuthRepository {
   }
 
   AuthFailure _mapException(fb.FirebaseAuthException e) => switch (e.code) {
-    'invalid-credential' || 'wrong-password' || 'user-not-found' => const AuthFailure(
+    'invalid-credential' ||
+    'wrong-password' ||
+    'user-not-found' => const AuthFailure(
       code: AuthFailureCode.invalidCredentials,
       message: 'Invalid email or password.',
     ),

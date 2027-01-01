@@ -3,10 +3,9 @@ import 'dart:async';
 import '../../../../core.dart';
 
 /// Fetches fresh token metadata from the active auth SDK.
-typedef TokenMetadataFetcher =
-    Future<TokenMetadata?> Function({
-      required bool forceRefresh,
-    });
+typedef TokenMetadataFetcher = Future<TokenMetadata?> Function({
+  required bool forceRefresh,
+});
 
 /// Single-flight reactive & proactive token refresh coordinator with
 /// cross-tab external sign-out / revocation teardown protection.
@@ -43,7 +42,9 @@ class TokenRefreshCoordinator implements TokenRefresher {
   @override
   Future<String?> getFreshToken({bool forceRefresh = false}) {
     final cached = _cached;
-    if (!forceRefresh && cached != null && cached.expirationTime.isAfter(_clock().add(preExpiryBuffer))) {
+    if (!forceRefresh &&
+        cached != null &&
+        cached.expirationTime.isAfter(_clock().add(preExpiryBuffer))) {
       return Future<String?>.syncValue(cached.token);
     }
 

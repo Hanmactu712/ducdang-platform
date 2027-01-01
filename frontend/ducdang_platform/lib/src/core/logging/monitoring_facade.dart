@@ -94,7 +94,9 @@ class MonitoringFacade {
 
   /// Updates the pseudonymous user identifier on all registered sinks.
   void setUserId(String? pseudonymousUserId) {
-    final sanitized = pseudonymousUserId != null ? PiiSanitizer.sanitizeText(pseudonymousUserId) : null;
+    final sanitized = pseudonymousUserId != null
+        ? PiiSanitizer.sanitizeText(pseudonymousUserId)
+        : null;
     for (final sink in _sinks) {
       sink.setUserId(sanitized);
     }

@@ -5,8 +5,7 @@ import 'crashlytics_delegate.dart';
 /// Default delegate backed by `FirebaseCrashlytics.instance` on mobile/IO platforms.
 class FirebaseCrashlyticsDelegate implements CrashlyticsDelegate {
   /// Creates a [FirebaseCrashlyticsDelegate].
-  new([FirebaseCrashlytics? instance])
-    : _instance = instance;
+  new([FirebaseCrashlytics? instance]) : _instance = instance;
 
   FirebaseCrashlytics? _instance;
 

@@ -43,9 +43,12 @@ class MethodChannelScreenProtectionService implements ScreenProtectionService {
   Stream<bool> get captureStateChanges {
     if (_isWeb) return const Stream<bool>.empty();
     try {
-      return _eventChannel.receiveBroadcastStream().map((event) => event == true).handleError((Object _) {
-        // Ignore MissingPluginException or unsupported capture listeners cleanly.
-      });
+      return _eventChannel
+          .receiveBroadcastStream()
+          .map((event) => event == true)
+          .handleError((Object _) {
+            // Ignore MissingPluginException or unsupported capture listeners cleanly.
+          });
     } on MissingPluginException {
       return const Stream<bool>.empty();
     }
@@ -80,7 +83,8 @@ class SecureUrlHelper {
     if (!isDebugBuild && scheme != 'https') return null;
     if (scheme != 'https' && scheme != 'http') return null;
     if (uri.userInfo.isNotEmpty) return null;
-    if (allowedHosts != null && !allowedHosts.any((h) => h.toLowerCase() == uri.host.toLowerCase())) {
+    if (allowedHosts != null &&
+        !allowedHosts.any((h) => h.toLowerCase() == uri.host.toLowerCase())) {
       return null;
     }
     return uri;

@@ -165,7 +165,10 @@ class AuthAccount extends Equatable {
 
   /// Whether the user has a verified federated identity provider linked.
   bool get hasVerifiedFederatedProvider => providers.any(
-    (p) => p == AuthProviderType.google || p == AuthProviderType.facebook || p == AuthProviderType.apple,
+    (p) =>
+        p == AuthProviderType.google ||
+        p == AuthProviderType.facebook ||
+        p == AuthProviderType.apple,
   );
 
   @override
