@@ -51,16 +51,16 @@ jobs:
       - uses: actions/setup-node@cdca7365b2dadb8aad0a33bc7601856ffabcc48e # v4.3.0
         with:
           node-version: '26'
-      - run: dart format --output=none --set-exit-if-changed frontend/ducdang_platform frontend/samples/flutter_platform_sample
       - run: flutter pub get
         working-directory: frontend/ducdang_platform
+      - run: flutter pub get
+        working-directory: frontend/samples/flutter_platform_sample
+      - run: dart format --output=none --set-exit-if-changed frontend/ducdang_platform frontend/samples/flutter_platform_sample
       - run: flutter analyze --fatal-infos
         working-directory: frontend/ducdang_platform
       - run: flutter test --coverage
         working-directory: frontend/ducdang_platform
       - run: node scripts/check-frontend-coverage.mjs --lcov frontend/ducdang_platform/coverage/lcov.info --threshold 80
-      - run: flutter pub get
-        working-directory: frontend/samples/flutter_platform_sample
       - run: flutter build web --release
         working-directory: frontend/samples/flutter_platform_sample
       - run: dart pub publish --dry-run

@@ -50,7 +50,13 @@ void main() {
                   label: 'Active',
                   color: Colors.green,
                 ),
-                const SizedBox(height: 200, child: PlatformSystemFallbackView(title: '404', message: 'Not found')),
+                const SizedBox(
+                  height: 200,
+                  child: PlatformSystemFallbackView(
+                    title: '404',
+                    message: 'Not found',
+                  ),
+                ),
                 PlatformTextField(
                   controller: TextEditingController(),
                   label: 'Email',
