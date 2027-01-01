@@ -1,5 +1,5 @@
 name: ducdang_platform_example
-description: Minimal runnable example demonstrating ducdang_platform capabilities.
+description: Interactive showcase covering all ducdang_platform modules, components, and widgets.
 publish_to: none
 
 environment:
@@ -12,9 +12,16 @@ dependencies:
     path: ../
   flutter:
     sdk: flutter
+  flutter_bloc: ^9.1.1
   flutter_localizations:
     sdk: flutter
+  go_router: ^18.2.1
   material_ui: ^1.14.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  very_good_analysis: ^11.1.0
 
 flutter:
   uses-material-design: true

@@ -1,79 +1,110 @@
+import 'dart:async';
+
 import 'package:cupertino_ui/cupertino_ui.dart'
     show GlobalCupertinoLocalizations;
 import 'package:ducdang_platform/ducdang_platform.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart'
     show GlobalWidgetsLocalizations;
 import 'package:material_ui/material_ui.dart';
 
-void main() {
-  final sink = FirebaseCrashlyticsMonitoringSink(isWebOverride: true)
-    ..addBreadcrumb('example-init');
-  debugPrint('Observability sink ready: ${sink.runtimeType}');
+import 'src/app/showcase_router.dart';
+import 'src/showcase_services.dart';
 
-  runApp(const DucDangPlatformExampleApp());
+void main() {
+  final services = ShowcaseServices.create();
+  Bloc.observer = PlatformBlocObserver(logger: services.logger);
+
+  runApp(DucDangPlatformExampleApp(services: services));
 }
 
-/// Minimal example app showcasing `ducdang_platform` theming, localizations,
-/// design system widgets, and exact integer [Money] formatting.
-class DucDangPlatformExampleApp extends StatelessWidget {
+/// Interactive showcase app demonstrating all 9 public barrels of
+/// `ducdang_platform` offline using deterministic sandbox adapters.
+class DucDangPlatformExampleApp extends StatefulWidget {
   /// Creates a [DucDangPlatformExampleApp].
-  const new({super.key});
+  const new({this.services, super.key});
+
+  /// Optional pre-built service container (useful for widget tests).
+  final ShowcaseServices? services;
+
+  @override
+  State<DucDangPlatformExampleApp> createState() =>
+      _DucDangPlatformExampleAppState();
+}
+
+class _DucDangPlatformExampleAppState extends State<DucDangPlatformExampleApp> {
+  late final ShowcaseServices _services;
+  late final bool _ownsServices;
+  late final ManagedGoRouter _managedRouter;
+
+  @override
+  void initState() {
+    super.initState();
+    _ownsServices = widget.services == null;
+    _services = widget.services ?? ShowcaseServices.create();
+    _managedRouter = buildShowcaseRouter(_services);
+  }
+
+  @override
+  void dispose() {
+    _managedRouter.dispose();
+    if (_ownsServices) {
+      unawaited(_services.dispose());
+    }
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    const amount = Money(minorUnits: 199000, currencyCode: 'VND', scale: 0);
-
-    return MaterialApp(
-      title: 'ducdang_platform Example',
-      theme: ThemeFactory.buildLight(),
-      darkTheme: ThemeFactory.buildDark(),
-      localizationsDelegates: const [
-        DucDangPlatformLocalizations.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider<ThemeCubit>.value(value: _services.themeCubit),
+        BlocProvider<LocaleCubit>.value(value: _services.localeCubit),
+        BlocProvider<AuthCubit>.value(value: _services.authCubit),
+        BlocProvider<MfaCubit>.value(value: _services.mfaCubit),
+        BlocProvider<CheckoutCubit>.value(value: _services.checkoutCubit),
+        BlocProvider<OrderTrackingCubit>.value(
+          value: _services.orderTrackingCubit,
+        ),
+        BlocProvider<IapCubit>.value(value: _services.iapCubit),
+        BlocProvider<UnreadCountCubit>.value(value: _services.unreadCountCubit),
+        BlocProvider<NotificationCenterCubit>.value(
+          value: _services.notificationCenterCubit,
+        ),
+        BlocProvider<NotificationPreferencesCubit>.value(
+          value: _services.notificationPreferencesCubit,
+        ),
+        BlocProvider<ConnectedDevicesCubit>.value(
+          value: _services.connectedDevicesCubit,
+        ),
+        BlocProvider<PolicyDocumentCubit>.value(
+          value: _services.policyDocumentCubit,
+        ),
       ],
-      supportedLocales: DucDangPlatformLocalizations.supportedLocales,
-      home: Builder(
-        builder: (context) {
-          final l10n = resolveDucDangPlatformLocalizations(context);
-          return Scaffold(
-            appBar: AppBar(title: Text(l10n.authSignInTitle)),
-            body: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 420),
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: PlatformCard(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        const Text(
-                          'ducdang_platform',
-                          style: TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        const MoneyText(money: amount),
-                        const SizedBox(height: 16),
-                        PlatformButton(
-                          label: l10n.designConfirmAction,
-                          onPressed: () {
-                            PlatformSnackBar.show(
-                              context,
-                              'Ready with ${amount.toDecimalString()} ${amount.currencyCode}',
-                            );
-                          },
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ),
+      child: BlocBuilder<ThemeCubit, ThemeState>(
+        builder: (context, themeState) {
+          final brand = BrandThemeConfig(
+            brandName: 'ducdang_platform Showcase',
+            primaryColor: themeState.seedColor ?? PlatformColors.primary,
+          );
+          return BlocBuilder<LocaleCubit, LocaleState>(
+            builder: (context, localeState) {
+              return MaterialApp.router(
+                title: 'ducdang_platform Showcase',
+                theme: ThemeFactory.buildLight(brand: brand),
+                darkTheme: ThemeFactory.buildDark(brand: brand),
+                themeMode: themeState.themeMode,
+                locale: localeState.locale,
+                localizationsDelegates: const [
+                  DucDangPlatformLocalizations.delegate,
+                  GlobalMaterialLocalizations.delegate,
+                  GlobalWidgetsLocalizations.delegate,
+                  GlobalCupertinoLocalizations.delegate,
+                ],
+                supportedLocales: DucDangPlatformLocalizations.supportedLocales,
+                routerConfig: _managedRouter.router,
+              );
+            },
           );
         },
       ),
