@@ -108,7 +108,7 @@ if (isMain) {
   }
   const pubLocks = [
     path.join(repoRoot, 'frontend/ducdang_platform/pubspec.lock'),
-    path.join(repoRoot, 'frontend/samples/flutter_platform_sample/pubspec.lock'),
+    path.join(repoRoot, 'frontend/ducdang_platform/example/pubspec.lock'),
   ];
   for (const lock of pubLocks) {
     if (!fs.existsSync(lock)) {

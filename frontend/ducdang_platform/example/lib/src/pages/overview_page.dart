@@ -102,7 +102,7 @@ class OverviewPage extends StatelessWidget {
         ),
         children: [
           const PlatformBanner(
-            title: 'ducdang_platform v1.0.0 — Interactive Showcase',
+            title: 'ducdang_platform v1.0.1 — Interactive Showcase',
             message:
                 'All 9 public barrels run locally with deterministic sandbox '
                 'adapters. Toggle theme or EN/VI locale from the header bar.',

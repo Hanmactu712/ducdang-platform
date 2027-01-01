@@ -160,19 +160,19 @@ jobs:
       - run: flutter pub get
         working-directory: frontend/ducdang_platform
       - run: flutter pub get
-        working-directory: frontend/samples/flutter_platform_sample
-      - run: dart format --output=none --set-exit-if-changed frontend/ducdang_platform frontend/samples/flutter_platform_sample
+        working-directory: frontend/ducdang_platform/example
+      - run: dart format --output=none --set-exit-if-changed frontend/ducdang_platform
       - run: flutter analyze --fatal-infos
         working-directory: frontend/ducdang_platform
       - run: flutter test --coverage
         working-directory: frontend/ducdang_platform
       - run: node scripts/check-frontend-coverage.mjs --lcov frontend/ducdang_platform/coverage/lcov.info --threshold 80
       - run: flutter analyze --fatal-infos
-        working-directory: frontend/samples/flutter_platform_sample
+        working-directory: frontend/ducdang_platform/example
       - run: flutter test
-        working-directory: frontend/samples/flutter_platform_sample
+        working-directory: frontend/ducdang_platform/example
       - run: flutter build web --release --no-web-resources-cdn
-        working-directory: frontend/samples/flutter_platform_sample
+        working-directory: frontend/ducdang_platform/example
       - run: dart pub publish --dry-run
         working-directory: frontend/ducdang_platform
       - run: node scripts/smoke-test-frontend.mjs --package-dir frontend/ducdang_platform --mode both

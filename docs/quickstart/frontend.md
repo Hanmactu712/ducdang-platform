@@ -8,7 +8,7 @@ Install `ducdang_platform` (Dart `>=3.13.0 <4.0.0`, Flutter `>=3.47.0`, `android
 
 ```yaml
 dependencies:
-  ducdang_platform: ^1.0.0
+  ducdang_platform: ^1.0.1
 ```
 
 ### GitHub Version Tag
@@ -19,7 +19,7 @@ dependencies:
     git:
       url: https://github.com/Hanmactu712/ducdang-platform.git
       path: frontend/ducdang_platform
-      ref: frontend-v1.0.0
+      ref: frontend-v1.0.1
 ```
 
 ## 2. Wire Unified Localizations (Optional — Safe English Fallback)
