@@ -1,6 +1,6 @@
 name: ducdang_platform
 description: Unified tri-platform Flutter package providing core utilities, Material 3 design system, security, Firebase Auth, Vietnamese MoIT compliance, payments, notifications, and opt-in Crashlytics.
-version: 0.0.0-dev
+version: 1.0.0
 repository: https://github.com/Hanmactu712/ducdang-platform
 homepage: https://hanmactu712.github.io/ducdang-platform/
 issue_tracker: https://github.com/Hanmactu712/ducdang-platform/issues

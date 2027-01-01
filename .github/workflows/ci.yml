@@ -138,7 +138,7 @@ jobs:
       - run: dotnet test backend/DucDang.Platform.sln -c Release --no-build --collect:"XPlat Code Coverage" --settings backend/coverlet.runsettings
       - run: node scripts/check-backend-coverage.mjs --threshold 80
       - run: dotnet pack backend/src/DucDang.Platform/DucDang.Platform.csproj -c Release --no-build -o artifacts/nupkg
-      - run: node scripts/smoke-test-backend.mjs --feed artifacts/nupkg --version 0.0.0-dev
+      - run: node scripts/smoke-test-backend.mjs --feed artifacts/nupkg
 
   frontend:
     name: Frontend (ducdang_platform)

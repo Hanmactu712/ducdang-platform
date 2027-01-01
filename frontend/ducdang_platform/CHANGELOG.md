@@ -6,7 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
-- Ready for initial `1.0.0` public release PR.
+## [1.0.0] - 2027-01-01
+
+- Initial public release of unified tri-platform `ducdang_platform` (`android`, `ios`, `web`) targeting Dart `>=3.13.0 <4.0.0` and Flutter `>=3.47.0`, consolidating 8 modular Clean Architecture capabilities (`core`, `design_system`, `security`, `auth`, `compliance_vn`, `payments`, `notifications`, `observability_firebase`).
+- Committed unified EN/VI `DucDangPlatformLocalizations` (`synthetic-package: false`) with safe English fallback via `resolveDucDangPlatformLocalizations`.
+- Web-safe conditional `dart.library.io` exports isolating `firebase_crashlytics` and mobile IAP from Web builds.
+- Material 3 design system tokens, adaptive layouts, accessible `Platform*` widgets, Firebase Auth with MFA and single-flight refresh, MoIT compliance widgets with self-hosted `moit_badge.png`, and FCM service worker template.
 
 ## [0.0.0-dev] - 2026-12-30
 
