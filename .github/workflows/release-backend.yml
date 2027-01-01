@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'backend/**'
+      - "backend/**"
   workflow_dispatch:
 
 permissions:
@@ -30,7 +30,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-node@cdca7365b2dadb8aad0a33bc7601856ffabcc48e # v4.3.0
         with:
-          node-version: '26'
+          node-version: "26"
       - id: ver
         run: node scripts/validate-version-changelog.mjs --stack backend --write-github-output
 
@@ -45,10 +45,10 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4.3.1
         with:
-          dotnet-version: '10.0.x'
+          dotnet-version: "10.0.x"
       - uses: actions/setup-node@cdca7365b2dadb8aad0a33bc7601856ffabcc48e # v4.3.0
         with:
-          node-version: '26'
+          node-version: "26"
       - run: dotnet restore backend/DucDang.Platform.sln --locked-mode
       - run: dotnet format backend/DucDang.Platform.sln --verify-no-changes
       - run: dotnet build backend/DucDang.Platform.sln -c Release --no-restore
@@ -78,7 +78,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4.3.1
         with:
-          dotnet-version: '10.0.x'
+          dotnet-version: "10.0.x"
       - run: dotnet pack backend/src/DucDang.Platform/DucDang.Platform.csproj -c Release -o artifacts/nupkg
       - name: Push to GitHub Packages (idempotent)
         env:
@@ -113,26 +113,30 @@ jobs:
           fi
 
   publish-nuget:
-    name: Publish to NuGet.org
+    name: Publish to NuGet.org (OIDC)
     needs: [detect-version, publish-github-packages]
     runs-on: ubuntu-latest
     environment: nuget-production
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           fetch-depth: 0
       - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4.3.1
         with:
-          dotnet-version: '10.0.x'
-      - name: Push to NuGet.org or gracefully skip
+          dotnet-version: "10.0.x"
+      - run: dotnet pack backend/src/DucDang.Platform/DucDang.Platform.csproj -c Release -o artifacts/nupkg
+      - name: NuGet login (OIDC)
+        id: login
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
+        with:
+          user: hanmactu712
+      - name: Push to NuGet.org (idempotent)
         env:
-          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
         run: |
-          if [ -z "$NUGET_API_KEY" ]; then
-            echo "NUGET_API_KEY is not configured; skipping NuGet.org publish gracefully." >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          dotnet pack backend/src/DucDang.Platform/DucDang.Platform.csproj -c Release -o artifacts/nupkg
           dotnet nuget push "artifacts/nupkg/*.nupkg" \
             --source "https://api.nuget.org/v3/index.json" \
             --api-key "$NUGET_API_KEY" \
