@@ -1557,7 +1557,7 @@
       "sample.contracts": {
         "type": "Project",
         "dependencies": {
-          "DucDang.Platform": "[0.0.0-dev, )"
+          "DucDang.Platform": "[1.0.0, )"
         }
       },
       "AspNetCore.HealthChecks.Rabbitmq": {

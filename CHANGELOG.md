@@ -7,7 +7,10 @@ All notable repository-level changes are documented here. Per-package release no
 
 ## [Unreleased]
 
-- Initial repository bootstrap for unified `DucDang.Platform` (.NET 9) and `ducdang_platform` (Flutter) public packages.
+## [1.0.0] - 2027-01-01
+
+- Initial public release of `DucDang.Platform` (`1.0.0`, `.NET 10`) and `ducdang_platform` (`1.0.0`, Flutter `>=3.47.0`).
+- See stack-specific release notes in [`backend/CHANGELOG.md`](backend/CHANGELOG.md) and [`frontend/ducdang_platform/CHANGELOG.md`](frontend/ducdang_platform/CHANGELOG.md).
 
 ## [0.0.0-dev] - 2026-12-30
 

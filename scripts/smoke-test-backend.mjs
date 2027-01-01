@@ -8,12 +8,24 @@ function parseArg(args, flag, fallback) {
   return idx !== -1 && args[idx + 1] ? args[idx + 1] : fallback;
 }
 
+function readBackendVersion(rootDir) {
+  const csproj = fs.readFileSync(
+    path.join(rootDir, 'backend', 'src', 'DucDang.Platform', 'DucDang.Platform.csproj'),
+    'utf8',
+  );
+  const match = /<Version>([^<]+)<\/Version>/.exec(csproj);
+  if (!match) {
+    throw new Error('Could not find <Version> in backend/src/DucDang.Platform/DucDang.Platform.csproj');
+  }
+  return match[1].trim();
+}
+
 const startMs = Date.now();
 const args = process.argv.slice(2);
 const scriptDir = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
 const repoRoot = path.resolve(scriptDir, '..');
 const feedDir = path.resolve(parseArg(args, '--feed', path.join(repoRoot, 'artifacts', 'nupkg')));
-const version = parseArg(args, '--version', '0.0.0-dev');
+const version = parseArg(args, '--version', null) ?? readBackendVersion(repoRoot);
 
 if (!fs.existsSync(feedDir)) {
   console.error(`Local NuGet feed directory not found: ${feedDir}`);

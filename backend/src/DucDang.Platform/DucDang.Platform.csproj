@@ -4,7 +4,7 @@
     <PackageId>DucDang.Platform</PackageId>
     <AssemblyName>DucDang.Platform</AssemblyName>
     <RootNamespace>DucDang.Platform</RootNamespace>
-    <Version>0.0.0-dev</Version>
+    <Version>1.0.0</Version>
     <Description>Unified opt-in .NET 10 application platform providing primitives, thin-host ASP.NET Core pipeline, Wolverine messaging, GraphQL read host, multi-cloud storage/secrets, payments, and Vietnam e-invoicing.</Description>
     <PackageTags>ducdang;platform;dotnet;aspnetcore;wolverine;graphql;opentelemetry;payments;vietnam-einvoice</PackageTags>
     <Authors>Hanmactu712</Authors>
