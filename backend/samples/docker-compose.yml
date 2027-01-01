@@ -1,0 +1,107 @@
+name: ducdang-platform-samples
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ducdang_sample
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - sample_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d ducdang_sample"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  rabbitmq:
+    image: rabbitmq:4-management-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  sample-writehost:
+    build:
+      context: ..
+      dockerfile: samples/Sample.WriteHost/Dockerfile
+    ports:
+      - "5101:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__DefaultConnection: Host=postgres;Port=5432;Database=ducdang_sample;Username=postgres;Password=postgres_dev_password
+      ConnectionStrings__RabbitMq: amqp://guest:guest@rabbitmq:5672/
+      ConnectionStrings__Redis: redis:6379
+      Messaging__Transport__Provider: RabbitMq
+      Messaging__Transport__PreDeclareTopologyOnStartup: "true"
+      Firebase__ProjectId: ducdang-sample-dev
+      Storage__Provider: Local
+      Storage__StorageRoot: /app/storage
+      Storage__Namespace: sample-write
+      Sample__AutoCreateSchema: "true"
+      # Optional opt-in cloud adapter switches (default off for zero-credential local runs):
+      # Secrets__Provider: AwsSecretsManager | GcpSecretManager
+      # Secrets__GcpProjectId: your-gcp-project
+      # Storage__Provider: S3 | Firebase
+      # Storage__BucketName: your-bucket
+      # Sample__CloudAdapters__EnableAwsMessaging: "true"
+      # Sample__CloudAdapters__EnableGcpMessaging: "true"
+    volumes:
+      - sample_storage:/app/storage
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  sample-readhost:
+    build:
+      context: ..
+      dockerfile: samples/Sample.ReadHost/Dockerfile
+    ports:
+      - "5102:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__DefaultConnection: Host=postgres;Port=5432;Database=ducdang_sample;Username=postgres;Password=postgres_dev_password
+      ConnectionStrings__RabbitMq: amqp://guest:guest@rabbitmq:5672/
+      ConnectionStrings__Redis: redis:6379
+      Messaging__Transport__Provider: RabbitMq
+      Messaging__Transport__PreDeclareTopologyOnStartup: "true"
+      Firebase__ProjectId: ducdang-sample-dev
+      Sample__AutoCreateSchema: "true"
+      Sample__SeedInitialData: "true"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+volumes:
+  sample_pgdata:
+  sample_storage:
