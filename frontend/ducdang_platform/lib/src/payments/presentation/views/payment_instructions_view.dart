@@ -10,7 +10,7 @@ import '../widgets/direct_qr_payment_panel.dart';
 ///
 class PaymentInstructionsView extends StatelessWidget {
   /// Creates a [PaymentInstructionsView].
-  const PaymentInstructionsView({
+  const new({
     required this.instruction,
     required this.onCopyReference,
     this.onOpenHostedCheckout,

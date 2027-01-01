@@ -4,7 +4,7 @@ import 'package:ducdang_platform/core.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 class _TestCubit extends SafeCubit<int> {
-  _TestCubit() : super(0);
+  new() : super(0);
 
   void increment() => safeEmit(state + 1);
   void emitViaOverride(int value) => emit(value);
@@ -14,15 +14,15 @@ class _TestCubit extends SafeCubit<int> {
   ) => runGuarded(fn);
 }
 
-sealed class _TestEvent {}
+sealed class _TestEvent;
 
 class _IncEvent extends _TestEvent {
-  _IncEvent(this.value);
+  new(this.value);
   final int value;
 }
 
 class _TestBloc extends SafeBloc<_TestEvent, int> {
-  _TestBloc({EventTransformer<_IncEvent>? transformer}) : super(0) {
+  new({EventTransformer<_IncEvent>? transformer}) : super(0) {
     onSafe<_IncEvent>(
       (event, emit) async {
         safeEmit(emit, event.value);

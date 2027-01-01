@@ -12,7 +12,7 @@ import '../../domain/entities/payment_entities.dart';
 ///
 class StoreKitPlayIapAdapter implements IapStoreAdapter {
   /// Creates a [StoreKitPlayIapAdapter].
-  StoreKitPlayIapAdapter({this._plugin});
+  new({InAppPurchase? plugin}) : _plugin = plugin;
 
   InAppPurchase? _plugin;
   final Map<String, ProductDetails> _productCache = <String, ProductDetails>{};

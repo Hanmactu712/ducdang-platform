@@ -9,7 +9,7 @@ import '../domain/security_domain.dart';
 ///
 class ScreenProtectionGate extends StatefulWidget {
   /// Creates a [ScreenProtectionGate].
-  const ScreenProtectionGate({
+  const new({
     required this.service,
     required this.child,
     this.enabled = true,

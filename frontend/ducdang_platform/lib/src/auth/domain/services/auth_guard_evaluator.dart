@@ -8,7 +8,7 @@ import '../entities/auth_entities.dart';
 @immutable
 class AuthGuardRoutes extends Equatable {
   /// Creates an [AuthGuardRoutes].
-  const AuthGuardRoutes({
+  const new({
     required this.login,
     required this.emailVerification,
     required this.mfaEnrollment,
@@ -49,7 +49,7 @@ class AuthGuardRoutes extends Equatable {
 /// Sealed routing decision produced by [AuthGuardEvaluator].
 ///
 sealed class AuthGuardDecision extends Equatable {
-  const AuthGuardDecision();
+  const new();
 
   @override
   List<Object?> get props => const [];
@@ -58,13 +58,13 @@ sealed class AuthGuardDecision extends Equatable {
 /// Permits navigation to the requested route.
 final class AllowAccess extends AuthGuardDecision {
   /// Creates an [AllowAccess] decision.
-  const AllowAccess();
+  const new();
 }
 
 /// Redirects unauthenticated visitors to login preserving sanitized [returnUri].
 final class RedirectToLogin extends AuthGuardDecision {
   /// Creates a [RedirectToLogin] decision.
-  const RedirectToLogin(this.returnUri);
+  const new(this.returnUri);
 
   /// Target return URI to restore post-login.
   final String returnUri;
@@ -76,31 +76,31 @@ final class RedirectToLogin extends AuthGuardDecision {
 /// Redirects unverified permanent users to email verification.
 final class RedirectToEmailVerification extends AuthGuardDecision {
   /// Creates a [RedirectToEmailVerification] decision.
-  const RedirectToEmailVerification();
+  const new();
 }
 
 /// Redirects verified users without factors to 2FA enrollment.
 final class RedirectToMfaEnrollment extends AuthGuardDecision {
   /// Creates a [RedirectToMfaEnrollment] decision.
-  const RedirectToMfaEnrollment();
+  const new();
 }
 
 /// Redirects users with an active second-factor sign-in challenge.
 final class RedirectToMfaChallenge extends AuthGuardDecision {
   /// Creates a [RedirectToMfaChallenge] decision.
-  const RedirectToMfaChallenge();
+  const new();
 }
 
 /// Redirects anonymous users when `mandatory` 2FA requires a permanent account.
 final class RedirectToPermanentAccountRequired extends AuthGuardDecision {
   /// Creates a [RedirectToPermanentAccountRequired] decision.
-  const RedirectToPermanentAccountRequired();
+  const new();
 }
 
 /// Redirects accounts in `pendingDeletion` grace state when enabled.
 final class RedirectToPendingDeletionGate extends AuthGuardDecision {
   /// Creates a [RedirectToPendingDeletionGate] decision.
-  const RedirectToPendingDeletionGate();
+  const new();
 }
 
 /// Deterministic ordered route guard evaluator for auth, 2FA, deletion, and
@@ -112,7 +112,7 @@ final class RedirectToPendingDeletionGate extends AuthGuardDecision {
 ///
 class AuthGuardEvaluator {
   /// Creates an [AuthGuardEvaluator].
-  const AuthGuardEvaluator({
+  const new({
     required this.mfaPolicy,
     required this.routes,
     this.publicLegalPrefixes = const <String>{'/legal'},

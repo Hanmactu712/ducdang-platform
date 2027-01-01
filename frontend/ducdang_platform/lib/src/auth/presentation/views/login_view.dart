@@ -10,7 +10,7 @@ import '../widgets/auth_provider_button_stack.dart';
 ///
 class LoginView extends StatefulWidget {
   /// Creates a [LoginView].
-  const LoginView({
+  const new({
     required this.onSignInWithEmail,
     this.enabledProviders = const <AuthProviderType>{
       AuthProviderType.emailPassword,

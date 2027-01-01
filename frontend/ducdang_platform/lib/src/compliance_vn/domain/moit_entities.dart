@@ -39,7 +39,7 @@ enum DisclosureType {
   /// Contact, business hours & escalation (`/legal/contact`).
   contactInformation('/legal/contact', 'Contact Information');
 
-  const DisclosureType(this.routePath, this.defaultTitle);
+  new(this.routePath, this.defaultTitle);
 
   /// Public route path bypassing auth/2FA/deletion/inactivity guards.
   final String routePath;
@@ -53,7 +53,7 @@ enum DisclosureType {
 @immutable
 class LegalEntityProfile extends Equatable {
   /// Creates a [LegalEntityProfile].
-  const LegalEntityProfile({
+  const new({
     this.legalName = '',
     this.enterpriseCode = '',
     this.issuedDate = '',
@@ -126,7 +126,7 @@ class LegalEntityProfile extends Equatable {
 @immutable
 class PolicyDocument extends Equatable {
   /// Creates a [PolicyDocument].
-  const PolicyDocument({
+  const new({
     required this.type,
     required this.localeCode,
     required this.title,
@@ -178,7 +178,7 @@ class PolicyDocument extends Equatable {
 ///
 class MoitConfigValidationException implements Exception {
   /// Creates a [MoitConfigValidationException].
-  const MoitConfigValidationException(this.missingOrInvalidFields);
+  const new(this.missingOrInvalidFields);
 
   /// Field-level failure descriptions.
   final List<String> missingOrInvalidFields;

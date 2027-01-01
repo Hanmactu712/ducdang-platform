@@ -10,7 +10,7 @@ import 'notification_category_tile.dart';
 ///
 class NotificationPreferencesView extends StatelessWidget {
   /// Creates a [NotificationPreferencesView].
-  const NotificationPreferencesView({
+  const new({
     required this.state,
     required this.onRetry,
     required this.onToggle,

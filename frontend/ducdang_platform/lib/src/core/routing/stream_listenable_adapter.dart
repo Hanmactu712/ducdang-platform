@@ -6,7 +6,7 @@ import 'package:flutter/foundation.dart';
 ///
 class StreamListenableAdapter extends ChangeNotifier {
   /// Creates a [StreamListenableAdapter] subscribing to [stream].
-  StreamListenableAdapter(Stream<Object?> stream) {
+  new(Stream<Object?> stream) {
     _subscription = stream.listen(
       (_) => notifyListeners(),
       onError: (_) => notifyListeners(),

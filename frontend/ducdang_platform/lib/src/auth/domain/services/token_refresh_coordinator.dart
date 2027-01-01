@@ -3,23 +3,28 @@ import 'dart:async';
 import '../../../../core.dart';
 
 /// Fetches fresh token metadata from the active auth SDK.
-typedef TokenMetadataFetcher = Future<TokenMetadata?> Function({
-  required bool forceRefresh,
-});
+typedef TokenMetadataFetcher =
+    Future<TokenMetadata?> Function({
+      required bool forceRefresh,
+    });
 
 /// Single-flight reactive & proactive token refresh coordinator with
 /// cross-tab external sign-out / revocation teardown protection.
 ///
 class TokenRefreshCoordinator implements TokenRefresher {
   /// Creates a [TokenRefreshCoordinator].
-  TokenRefreshCoordinator({
-    required this._fetcher,
+  new({
+    required TokenMetadataFetcher fetcher,
     this.preExpiryBuffer = const Duration(minutes: 5),
-    this._clock = defaultSystemClock,
-    this._vault,
-    this._lifecycleNotifier,
-    this._onExternalSignOutOrRevocation,
-  });
+    ClockProvider clock = defaultSystemClock,
+    SecureStorageVault? vault,
+    SessionLifecycleNotifier? lifecycleNotifier,
+    Future<void> Function()? onExternalSignOutOrRevocation,
+  }) : _fetcher = fetcher,
+       _clock = clock,
+       _vault = vault,
+       _lifecycleNotifier = lifecycleNotifier,
+       _onExternalSignOutOrRevocation = onExternalSignOutOrRevocation;
 
   final TokenMetadataFetcher _fetcher;
   final ClockProvider _clock;
@@ -38,10 +43,8 @@ class TokenRefreshCoordinator implements TokenRefresher {
   @override
   Future<String?> getFreshToken({bool forceRefresh = false}) {
     final cached = _cached;
-    if (!forceRefresh &&
-        cached != null &&
-        cached.expirationTime.isAfter(_clock().add(preExpiryBuffer))) {
-      return Future<String?>.value(cached.token);
+    if (!forceRefresh && cached != null && cached.expirationTime.isAfter(_clock().add(preExpiryBuffer))) {
+      return Future<String?>.syncValue(cached.token);
     }
 
     final existing = _inFlight;

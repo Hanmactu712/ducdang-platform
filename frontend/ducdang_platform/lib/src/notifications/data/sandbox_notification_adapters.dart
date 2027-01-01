@@ -12,7 +12,7 @@ import '../domain/notification_entities.dart';
 class DefaultForegroundNotificationPresenter
     implements ForegroundNotificationPresenter {
   /// Creates a [DefaultForegroundNotificationPresenter].
-  const DefaultForegroundNotificationPresenter({
+  const new({
     this.localNotifications,
     this.onWebBanner,
     this.isWebOverride,

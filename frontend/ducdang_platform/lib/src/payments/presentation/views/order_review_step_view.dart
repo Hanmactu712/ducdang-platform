@@ -12,7 +12,7 @@ import '../widgets/terms_consent_checkbox.dart';
 ///
 class OrderReviewStepView extends StatelessWidget {
   /// Creates an [OrderReviewStepView].
-  const OrderReviewStepView({
+  const new({
     required this.quote,
     required this.termsAccepted,
     required this.onTermsChanged,
@@ -127,7 +127,7 @@ class OrderReviewStepView extends StatelessWidget {
 }
 
 class _SummaryRow extends StatelessWidget {
-  const _SummaryRow({required this.label, required this.child});
+  const new({required this.label, required this.child});
 
   final String label;
   final Widget child;

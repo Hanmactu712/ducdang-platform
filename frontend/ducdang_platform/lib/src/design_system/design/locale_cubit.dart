@@ -12,7 +12,7 @@ enum SupportedLanguage {
   /// Vietnamese (`vi`).
   vietnamese('vi', 'Tiếng Việt');
 
-  const SupportedLanguage(this.languageCode, this.nativeLabel);
+  new(this.languageCode, this.nativeLabel);
 
   /// ISO 639-1 language code.
   final String languageCode;
@@ -29,7 +29,7 @@ enum SupportedLanguage {
 @immutable
 class LocaleState extends Equatable {
   /// Creates a [LocaleState].
-  const LocaleState({this.language = SupportedLanguage.english});
+  const new({this.language = SupportedLanguage.english});
 
   /// Active language.
   final SupportedLanguage language;
@@ -45,7 +45,7 @@ class LocaleState extends Equatable {
 ///
 class LocaleCubit extends SafeCubit<LocaleState> {
   /// Creates a [LocaleCubit].
-  LocaleCubit({SupportedLanguage initialLanguage = SupportedLanguage.english})
+  new({SupportedLanguage initialLanguage = SupportedLanguage.english})
     : super(LocaleState(language: initialLanguage));
 
   /// Updates the active UI language.

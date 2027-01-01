@@ -6,7 +6,7 @@ import 'package:ducdang_platform/core.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 class _FakeTokenRefresher implements TokenRefresher {
-  _FakeTokenRefresher(this.token);
+  new(this.token);
   final String token;
 
   @override
@@ -17,7 +17,7 @@ class _FakeTokenRefresher implements TokenRefresher {
 }
 
 class _StubAdapter implements HttpClientAdapter {
-  _StubAdapter(this.handler);
+  new(this.handler);
   final Future<ResponseBody> Function(RequestOptions options) handler;
 
   @override

@@ -6,7 +6,7 @@ import '../design/tokens.dart';
 ///
 class PlatformEmptyState extends StatelessWidget {
   /// Creates a [PlatformEmptyState].
-  const PlatformEmptyState({
+  const new({
     required this.title,
     this.subtitle,
     this.icon = Icons.inbox_outlined,

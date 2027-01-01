@@ -6,7 +6,7 @@ import '../../../../components.dart';
 ///
 class SessionVerificationBanner extends StatelessWidget {
   /// Creates a [SessionVerificationBanner].
-  const SessionVerificationBanner({
+  const new({
     this.message = 'Verifying your session…',
     super.key,
   });

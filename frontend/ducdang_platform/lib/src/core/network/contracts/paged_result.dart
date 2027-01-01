@@ -6,7 +6,7 @@ import 'package:meta/meta.dart';
 @immutable
 class PagedResult<T> extends Equatable {
   /// Creates a [PagedResult].
-  const PagedResult({
+  const new({
     required this.items,
     required this.totalCount,
     this.page = 1,

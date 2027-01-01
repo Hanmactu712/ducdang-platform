@@ -8,7 +8,7 @@ import '../../../core.dart';
 @immutable
 class ThemeState extends Equatable {
   /// Creates a [ThemeState].
-  const ThemeState({
+  const new({
     this.themeMode = ThemeMode.system,
     this.seedColor,
   });
@@ -33,7 +33,7 @@ class ThemeState extends Equatable {
 ///
 class ThemeCubit extends SafeCubit<ThemeState> {
   /// Creates a [ThemeCubit].
-  ThemeCubit({ThemeMode initialMode = ThemeMode.system})
+  new({ThemeMode initialMode = ThemeMode.system})
     : super(ThemeState(themeMode: initialMode));
 
   /// Updates the active [ThemeMode].

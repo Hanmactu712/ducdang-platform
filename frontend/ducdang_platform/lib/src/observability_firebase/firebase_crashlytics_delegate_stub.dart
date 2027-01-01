@@ -3,7 +3,7 @@ import 'crashlytics_delegate.dart';
 /// Web/unsupported no-op implementation of [CrashlyticsDelegate].
 class FirebaseCrashlyticsDelegate implements CrashlyticsDelegate {
   /// Creates a no-op [FirebaseCrashlyticsDelegate].
-  FirebaseCrashlyticsDelegate([Object? _]);
+  new([Object? _]);
 
   @override
   Future<void> recordError(

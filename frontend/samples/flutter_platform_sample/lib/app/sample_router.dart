@@ -122,7 +122,7 @@ Widget _notFound(BuildContext _, GoRouterState _) =>
     );
 
 class _SampleCheckoutPage extends StatefulWidget {
-  const _SampleCheckoutPage({
+  const new({
     required this.paymentRepo,
     required this.gatewayRegistry,
   });
@@ -182,7 +182,7 @@ class _SampleCheckoutPageState extends State<_SampleCheckoutPage> {
 }
 
 class _SampleHomeScreen extends StatelessWidget {
-  const _SampleHomeScreen({
+  const new({
     required this.moitMode,
     required this.legalEntity,
     required this.deepLinkStore,

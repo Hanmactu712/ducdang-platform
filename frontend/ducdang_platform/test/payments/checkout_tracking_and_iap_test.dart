@@ -62,7 +62,7 @@ class _FailingPaymentRepo implements PaymentRepository {
 }
 
 class _FakeIapAdapter implements IapStoreAdapter, IapReceiptVerificationPort {
-  _FakeIapAdapter({this.available = true, this.shouldFail = false});
+  new({this.available = true, this.shouldFail = false});
   final bool available;
   final bool shouldFail;
   final StreamController<IapPurchaseReceipt> ctrl =

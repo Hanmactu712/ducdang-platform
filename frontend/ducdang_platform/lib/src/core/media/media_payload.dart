@@ -8,7 +8,7 @@ import 'package:meta/meta.dart';
 @immutable
 class MediaPayload extends Equatable {
   /// Creates a [MediaPayload].
-  const MediaPayload({
+  const new({
     required this.bytes,
     required this.fileName,
     required this.mimeType,

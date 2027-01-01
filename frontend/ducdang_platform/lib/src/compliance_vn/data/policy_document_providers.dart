@@ -12,7 +12,7 @@ typedef BundledDocumentLoader = Future<PolicyDocument> Function(
 ///
 class BundledPolicyDocumentProvider implements PolicyDocumentProvider {
   /// Creates a [BundledPolicyDocumentProvider].
-  const BundledPolicyDocumentProvider({
+  const new({
     this.loader,
   });
 
@@ -26,12 +26,9 @@ class BundledPolicyDocumentProvider implements PolicyDocumentProvider {
     bool storeSafeMobile = false,
   }) async {
     if (loader != null) {
-      return loader!(type, localeCode, storeSafeMobile);
+      return await loader!(type, localeCode, storeSafeMobile);
     }
-    final body =
-        storeSafeMobile &&
-            (type == DisclosureType.paymentPolicy ||
-                type == DisclosureType.deliveryPolicy)
+    final body = storeSafeMobile && (type == DisclosureType.paymentPolicy || type == DisclosureType.deliveryPolicy)
         ? 'Manage and sync your account across platforms. Purchases are not performed inside this mobile companion app.'
         : '# ${type.defaultTitle}\n\nBaseline disclosure document pending legal review.';
     return PolicyDocument(
@@ -52,7 +49,7 @@ class BundledPolicyDocumentProvider implements PolicyDocumentProvider {
 ///
 class RemoteCmsPolicyDocumentProvider implements PolicyDocumentProvider {
   /// Creates a [RemoteCmsPolicyDocumentProvider].
-  const RemoteCmsPolicyDocumentProvider({
+  const new({
     required this.allowedOrigins,
     required this.fetcher,
     required this.fallback,
@@ -69,8 +66,7 @@ class RemoteCmsPolicyDocumentProvider implements PolicyDocumentProvider {
   final BundledPolicyDocumentProvider fallback;
 
   /// Optional resolver mapping `(type, localeCode)` to a remote [Uri].
-  final Uri? Function(DisclosureType type, String localeCode)?
-  remoteUrlResolver;
+  final Uri? Function(DisclosureType type, String localeCode)? remoteUrlResolver;
 
   static final RegExp _scriptBlock = RegExp(
     r'<script\b[^>]*>.*?</script>',
@@ -86,11 +82,7 @@ class RemoteCmsPolicyDocumentProvider implements PolicyDocumentProvider {
 
   /// Strips unsafe HTML blocks and tags from untrusted CMS Markdown.
   static String stripUnsafeHtml(String rawMarkdown) {
-    return rawMarkdown
-        .replaceAll(_scriptBlock, '')
-        .replaceAll(_iframeBlock, '')
-        .replaceAll(_anyHtmlTag, '')
-        .trim();
+    return rawMarkdown.replaceAll(_scriptBlock, '').replaceAll(_iframeBlock, '').replaceAll(_anyHtmlTag, '').trim();
   }
 
   /// Checks that [uri] uses HTTPS, contains no userinfo, and matches [allowedOrigins].
@@ -110,7 +102,7 @@ class RemoteCmsPolicyDocumentProvider implements PolicyDocumentProvider {
   }) async {
     final target = remoteUrl ?? remoteUrlResolver?.call(type, localeCode);
     if (target == null || !isTrustedOrigin(target)) {
-      return fallback.loadDocument(
+      return await fallback.loadDocument(
         type,
         localeCode: localeCode,
         storeSafeMobile: storeSafeMobile,
@@ -136,7 +128,7 @@ class RemoteCmsPolicyDocumentProvider implements PolicyDocumentProvider {
         isStoreSafeVariant: storeSafeMobile,
       );
     } on Object {
-      return fallback.loadDocument(
+      return await fallback.loadDocument(
         type,
         localeCode: localeCode,
         storeSafeMobile: storeSafeMobile,

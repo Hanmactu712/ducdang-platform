@@ -9,7 +9,7 @@ import '../domain/notification_entities.dart';
 ///
 class NotificationCenterPanel extends StatelessWidget {
   /// Creates a [NotificationCenterPanel].
-  const NotificationCenterPanel({
+  const new({
     required this.state,
     required this.onRetry,
     required this.onMarkRead,

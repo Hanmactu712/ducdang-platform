@@ -7,7 +7,7 @@ import 'platform_logger.dart';
 ///
 class ConsoleMonitoringSink implements MonitoringSink {
   /// Creates a [ConsoleMonitoringSink].
-  const ConsoleMonitoringSink(this._logger);
+  const new(this._logger);
 
   final PlatformLogger _logger;
 

@@ -5,9 +5,15 @@ Standalone multi-platform reference starter demonstrating all opt-in `apps/platf
 ## Quickstart (Sandbox Mode)
 
 ```powershell
-cd samples/flutter_platform_sample
+cd frontend/samples/flutter_platform_sample
 flutter pub get
-flutter run -d chrome
+flutter run -d chrome --no-web-resources-cdn
+```
+
+For production/release Web builds:
+
+```powershell
+flutter build web --release --no-web-resources-cdn
 ```
 
 ## Optional Live Mode

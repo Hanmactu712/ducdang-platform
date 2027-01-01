@@ -11,7 +11,7 @@ import 'moit_badge_button.dart';
 ///
 class MoitLegalFooter extends StatelessWidget {
   /// Creates a [MoitLegalFooter].
-  const MoitLegalFooter({
+  const new({
     required this.mode,
     required this.entity,
     required this.onOpenDisclosure,

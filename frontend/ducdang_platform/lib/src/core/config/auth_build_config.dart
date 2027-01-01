@@ -6,14 +6,14 @@ import 'environment_config.dart';
 ///
 class AuthBuildConfig {
   /// Creates an [AuthBuildConfig].
-  const AuthBuildConfig({
+  const new({
     required this.oauthServerClientId,
     this.webVapidKey,
   });
 
   /// Resolves build-time `--dart-define=OAUTH_SERVER_CLIENT_ID` and
   /// `--dart-define=FIREBASE_WEB_VAPID_KEY`.
-  factory AuthBuildConfig.fromEnvironment({
+  factory fromEnvironment({
     String? oauthServerClientIdOverride,
     String? webVapidKeyOverride,
     bool isDebugBuild = kDebugMode,

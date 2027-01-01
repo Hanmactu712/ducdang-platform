@@ -6,7 +6,7 @@ import '../design/tokens.dart';
 ///
 class PlatformTextField extends StatelessWidget {
   /// Creates a [PlatformTextField].
-  const PlatformTextField({
+  const new({
     required this.label,
     this.controller,
     this.hintText,

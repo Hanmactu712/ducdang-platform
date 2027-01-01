@@ -27,7 +27,7 @@ enum AuthStatus {
 ///
 class AuthState extends Equatable {
   /// Creates an [AuthState].
-  const AuthState({
+  const new({
     this.status = AuthStatus.unknown,
     this.account,
     this.isBusy = false,
@@ -79,12 +79,16 @@ class AuthState extends Equatable {
 ///
 class AuthCubit extends SafeCubit<AuthState> {
   /// Creates an [AuthCubit].
-  AuthCubit({
-    required this._repository,
-    this._syncHook,
-    this._lifecycleNotifier,
-    this._deferredDeepLinkStore,
-  }) : super(const AuthState()) {
+  new({
+    required AuthRepository repository,
+    AuthSyncHook? syncHook,
+    SessionLifecycleNotifier? lifecycleNotifier,
+    DeferredDeepLinkStore? deferredDeepLinkStore,
+  }) : _repository = repository,
+       _syncHook = syncHook,
+       _lifecycleNotifier = lifecycleNotifier,
+       _deferredDeepLinkStore = deferredDeepLinkStore,
+       super(const AuthState()) {
     trackSubscription(
       _repository.watchAuthStateChanges().listen(_onAuthChanged),
     );

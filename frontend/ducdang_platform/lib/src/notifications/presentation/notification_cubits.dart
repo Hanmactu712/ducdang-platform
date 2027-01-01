@@ -9,7 +9,7 @@ import '../domain/notification_entities.dart';
 /// State for [UnreadCountCubit].
 class UnreadCountState extends Equatable {
   /// Creates an [UnreadCountState].
-  const UnreadCountState({
+  const new({
     this.count = 0,
     this.isPollingFallback = false,
   });
@@ -29,11 +29,13 @@ class UnreadCountState extends Equatable {
 ///
 class UnreadCountCubit extends SafeCubit<UnreadCountState> {
   /// Creates an [UnreadCountCubit].
-  UnreadCountCubit({
-    required this._repository,
-    required this._liveChannel,
+  new({
+    required NotificationRepository repository,
+    required NotificationLiveChannel liveChannel,
     this.pollingInterval = const Duration(seconds: 30),
-  }) : super(const UnreadCountState());
+  }) : _repository = repository,
+       _liveChannel = liveChannel,
+       super(const UnreadCountState());
 
   final NotificationRepository _repository;
   final NotificationLiveChannel _liveChannel;
@@ -111,8 +113,9 @@ class UnreadCountCubit extends SafeCubit<UnreadCountState> {
 class NotificationCenterCubit
     extends SafeCubit<AsyncViewState<List<NotificationItem>>> {
   /// Creates a [NotificationCenterCubit].
-  NotificationCenterCubit({required this._repository})
-    : super(const AsyncViewState<List<NotificationItem>>());
+  new({required NotificationRepository repository})
+    : _repository = repository,
+      super(const AsyncViewState<List<NotificationItem>>());
 
   final NotificationRepository _repository;
   String? _cursor;
@@ -226,8 +229,9 @@ class NotificationCenterCubit
 class NotificationPreferencesCubit
     extends SafeCubit<AsyncViewState<List<NotificationPreference>>> {
   /// Creates a [NotificationPreferencesCubit].
-  NotificationPreferencesCubit({required this._repository})
-    : super(const AsyncViewState<List<NotificationPreference>>());
+  new({required NotificationRepository repository})
+    : _repository = repository,
+      super(const AsyncViewState<List<NotificationPreference>>());
 
   final NotificationRepository _repository;
 
@@ -297,8 +301,9 @@ class NotificationPreferencesCubit
 class ConnectedDevicesCubit
     extends SafeCubit<AsyncViewState<List<ConnectedPushDevice>>> {
   /// Creates a [ConnectedDevicesCubit].
-  ConnectedDevicesCubit({required this._repository})
-    : super(const AsyncViewState<List<ConnectedPushDevice>>());
+  new({required NotificationRepository repository})
+    : _repository = repository,
+      super(const AsyncViewState<List<ConnectedPushDevice>>());
 
   final NotificationRepository _repository;
 
@@ -358,14 +363,19 @@ class ConnectedDevicesCubit
 ///
 class PushRegistrationCubit extends SafeCubit<String?> {
   /// Creates a [PushRegistrationCubit].
-  PushRegistrationCubit({
-    required this._tokenSource,
-    required this._repository,
-    required this._routeMapper,
-    this._deferredDeepLinkStore,
-    this._foregroundPresenter,
+  new({
+    required PushTokenSource tokenSource,
+    required NotificationRepository repository,
+    required NotificationRouteMapper routeMapper,
+    DeferredDeepLinkStore? deferredDeepLinkStore,
+    ForegroundNotificationPresenter? foregroundPresenter,
     this.webVapidKey,
-  }) : super(null);
+  }) : _tokenSource = tokenSource,
+       _repository = repository,
+       _routeMapper = routeMapper,
+       _deferredDeepLinkStore = deferredDeepLinkStore,
+       _foregroundPresenter = foregroundPresenter,
+       super(null);
 
   final PushTokenSource _tokenSource;
   final NotificationRepository _repository;

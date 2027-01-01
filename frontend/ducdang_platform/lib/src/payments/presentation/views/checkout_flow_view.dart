@@ -13,7 +13,7 @@ import 'payment_instructions_view.dart';
 ///
 class CheckoutFlowView extends StatelessWidget {
   /// Creates a [CheckoutFlowView].
-  const CheckoutFlowView({
+  const new({
     required this.state,
     required this.onTermsChanged,
     required this.onSubmit,

@@ -14,7 +14,7 @@ enum WebInactivityPolicy {
 ///
 class ScreenProtectionConfig {
   /// Creates a [ScreenProtectionConfig].
-  const ScreenProtectionConfig({
+  const new({
     this.methodChannelName = defaultMethodChannelName,
     this.eventChannelName = defaultEventChannelName,
   });

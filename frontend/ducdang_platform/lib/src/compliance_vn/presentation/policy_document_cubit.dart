@@ -7,8 +7,9 @@ import '../domain/moit_entities.dart';
 ///
 class PolicyDocumentCubit extends SafeCubit<AsyncViewState<PolicyDocument>> {
   /// Creates a [PolicyDocumentCubit].
-  PolicyDocumentCubit({required this._provider})
-    : super(const AsyncViewState<PolicyDocument>());
+  new({required PolicyDocumentProvider provider})
+    : _provider = provider,
+      super(const AsyncViewState<PolicyDocument>());
 
   final PolicyDocumentProvider _provider;
 

@@ -7,7 +7,7 @@ import '../../../../components.dart';
 ///
 class SessionExpiredDialog extends StatelessWidget {
   /// Creates a [SessionExpiredDialog].
-  const SessionExpiredDialog({
+  const new({
     required this.onSignInAgain,
     this.title = 'Session expired',
     this.message = 'Your session is no longer active. Please sign in again.',

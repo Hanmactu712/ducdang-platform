@@ -7,7 +7,7 @@ import '../../../../components.dart';
 ///
 class IapSubscriptionDisclosure extends StatelessWidget {
   /// Creates an [IapSubscriptionDisclosure].
-  const IapSubscriptionDisclosure({
+  const new({
     required this.disclosureText,
     this.managementUrl,
     this.onManageSubscription,

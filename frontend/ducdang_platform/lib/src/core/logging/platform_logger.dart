@@ -8,15 +8,16 @@ import 'pii_sanitizer.dart';
 ///
 class PlatformLogger {
   /// Creates a [PlatformLogger].
-  PlatformLogger({
+  new({
     this.name = 'platform',
     List<LogSink>? sinks,
     this.correlationIdProvider,
     this.traceIdProvider,
     this.spanIdProvider,
     this.userIdProvider,
-    this._clock = defaultSystemClock,
-  }) : _sinks = List<LogSink>.unmodifiable(sinks ?? const [ConsoleLogSink()]);
+    ClockProvider clock = defaultSystemClock,
+  }) : _sinks = List<LogSink>.unmodifiable(sinks ?? const [ConsoleLogSink()]),
+       _clock = clock;
 
   /// Logical logger name.
   final String name;

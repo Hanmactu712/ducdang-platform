@@ -4,7 +4,7 @@ import 'package:flutter/foundation.dart' show kDebugMode;
 ///
 class SecureTransportConfigurationException implements Exception {
   /// Creates a [SecureTransportConfigurationException].
-  const SecureTransportConfigurationException(this.message);
+  const new(this.message);
 
   /// Safe diagnostic message identifying the misconfigured endpoint field.
   final String message;

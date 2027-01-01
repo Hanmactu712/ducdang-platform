@@ -5,7 +5,7 @@ import 'package:equatable/equatable.dart';
 ///
 class AppException extends Equatable implements Exception {
   /// Creates an [AppException].
-  const AppException(
+  const new(
     this.message, {
     this.code,
     this.correlationId,

@@ -41,19 +41,19 @@ enum ClipboardRejectionReason {
 
 /// Outcome returned by [PlatformClipboardService.copyText].
 sealed class ClipboardCopyResult {
-  const ClipboardCopyResult();
+  const new();
 }
 
 /// Clipboard write succeeded after passing screening.
 final class ClipboardCopySuccess extends ClipboardCopyResult {
   /// Creates a [ClipboardCopySuccess].
-  const ClipboardCopySuccess();
+  const new();
 }
 
 /// Clipboard write was blocked before touching the OS clipboard.
 final class ClipboardCopyRejected extends ClipboardCopyResult {
   /// Creates a [ClipboardCopyRejected].
-  const ClipboardCopyRejected(this.reason);
+  const new(this.reason);
 
   /// Rejection classification.
   final ClipboardRejectionReason reason;
@@ -74,10 +74,11 @@ abstract interface class PlatformClipboardService {
 ///
 class DefaultPlatformClipboardService implements PlatformClipboardService {
   /// Creates a [DefaultPlatformClipboardService].
-  DefaultPlatformClipboardService({
-    this._disallowedValuesProvider,
+  new({
+    Iterable<String> Function()? disallowedValuesProvider,
     Future<void> Function(String text)? writePlainText,
-  }) : _writePlainText = writePlainText ?? _defaultWritePlainText;
+  }) : _disallowedValuesProvider = disallowedValuesProvider,
+       _writePlainText = writePlainText ?? _defaultWritePlainText;
 
   final Iterable<String> Function()? _disallowedValuesProvider;
   final Future<void> Function(String text) _writePlainText;

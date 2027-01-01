@@ -23,7 +23,7 @@ enum AsyncStatus {
 ///
 class AsyncViewState<T> extends Equatable {
   /// Creates an [AsyncViewState].
-  const AsyncViewState({
+  const new({
     this.status = AsyncStatus.initial,
     this.data,
     this.errorCode,

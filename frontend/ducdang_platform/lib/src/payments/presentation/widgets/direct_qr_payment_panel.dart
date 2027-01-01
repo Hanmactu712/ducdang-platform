@@ -9,7 +9,7 @@ import '../../domain/entities/payment_entities.dart';
 ///
 class DirectQrPaymentPanel extends StatelessWidget {
   /// Creates a [DirectQrPaymentPanel].
-  const DirectQrPaymentPanel({
+  const new({
     required this.instruction,
     required this.onCopyReference,
     super.key,

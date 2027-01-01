@@ -3,7 +3,7 @@ import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
-class _MockFirebaseCrashlytics extends Mock implements FirebaseCrashlytics {}
+class _MockFirebaseCrashlytics extends Mock implements FirebaseCrashlytics;
 
 void main() {
   setUpAll(() {

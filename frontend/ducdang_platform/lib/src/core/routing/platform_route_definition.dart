@@ -21,7 +21,7 @@ typedef PlatformTransitionPageBuilder = Page<dynamic> Function(
 ///
 class PlatformRouteParamRule<T> {
   /// Creates a [PlatformRouteParamRule].
-  const PlatformRouteParamRule({
+  const new({
     required this.name,
     required this.parse,
     this.isRequired = true,
@@ -41,7 +41,7 @@ class PlatformRouteParamRule<T> {
 ///
 class PlatformValidatedRouteData {
   /// Creates a [PlatformValidatedRouteData].
-  const PlatformValidatedRouteData({
+  const new({
     required this.state,
     required this.pathParams,
     required this.queryParams,
@@ -75,7 +75,7 @@ class PlatformValidatedRouteData {
 ///
 class PlatformRouteDefinition {
   /// Creates a [PlatformRouteDefinition].
-  const PlatformRouteDefinition({
+  const new({
     required this.path,
     required this.name,
     required this.pageBuilder,

@@ -17,7 +17,7 @@ import 'sample_router.dart';
 ///
 class SampleApp extends StatefulWidget {
   /// Creates a [SampleApp].
-  const SampleApp({super.key});
+  const new({super.key});
 
   @override
   State<SampleApp> createState() => _SampleAppState();

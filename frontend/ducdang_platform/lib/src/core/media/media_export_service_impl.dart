@@ -9,7 +9,7 @@ import 'media_payload.dart';
 ///
 class DefaultMediaExportService implements MediaExportService {
   /// Creates a [DefaultMediaExportService].
-  const DefaultMediaExportService();
+  const new();
 
   @override
   Future<void> share(MediaPayload payload) async {
@@ -34,11 +34,9 @@ class DefaultMediaExportService implements MediaExportService {
   @override
   Future<String?> save(MediaPayload payload) async {
     final dotIndex = payload.fileName.lastIndexOf('.');
-    final name = dotIndex > 0
-        ? payload.fileName.substring(0, dotIndex)
-        : payload.fileName;
+    final name = dotIndex > 0 ? payload.fileName.substring(0, dotIndex) : payload.fileName;
     final ext = dotIndex > 0 ? payload.fileName.substring(dotIndex + 1) : 'txt';
-    return FileSaver.instance.saveFile(
+    return await FileSaver.instance.saveFile(
       name: name,
       bytes: payload.bytes,
       fileExtension: ext,

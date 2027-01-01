@@ -6,7 +6,7 @@ import '../design/tokens.dart';
 ///
 class PlatformCard extends StatelessWidget {
   /// Creates a [PlatformCard].
-  const PlatformCard({
+  const new({
     required this.child,
     this.padding = const EdgeInsets.all(PlatformSpacing.lg),
     this.onTap,

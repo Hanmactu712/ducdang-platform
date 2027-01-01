@@ -6,7 +6,7 @@ import 'package:meta/meta.dart';
 @immutable
 class SseEvent extends Equatable {
   /// Creates an [SseEvent].
-  const SseEvent({
+  const new({
     required this.data,
     this.event,
     this.id,

@@ -17,7 +17,7 @@ import 'token_refresher.dart';
 ///
 class ApiClient {
   /// Creates an [ApiClient] validating HTTPS transport for [baseUrl].
-  ApiClient({
+  new({
     required String baseUrl,
     required TokenRefresher tokenRefresher,
     required String clientPlatform,

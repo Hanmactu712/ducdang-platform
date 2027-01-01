@@ -6,7 +6,7 @@ import '../../../../components.dart';
 ///
 class PendingDeletionBanner extends StatelessWidget {
   /// Creates a [PendingDeletionBanner].
-  const PendingDeletionBanner({
+  const new({
     required this.message,
     this.onRestore,
     this.restoreLabel = 'Restore account',

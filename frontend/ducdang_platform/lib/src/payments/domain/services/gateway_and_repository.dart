@@ -9,7 +9,7 @@ import '../entities/payment_entities.dart';
 ///
 class GatewayAllowList {
   /// Creates a [GatewayAllowList].
-  const GatewayAllowList({required this.allowedHosts});
+  const new({required this.allowedHosts});
 
   /// Exact hostnames or leading `*.` subdomain wildcard patterns.
   final Set<String> allowedHosts;

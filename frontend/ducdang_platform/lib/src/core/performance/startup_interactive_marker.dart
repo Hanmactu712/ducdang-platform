@@ -6,7 +6,7 @@ import 'startup_performance_tracker.dart';
 ///
 class StartupInteractiveMarker extends StatefulWidget {
   /// Creates a [StartupInteractiveMarker].
-  const StartupInteractiveMarker({
+  const new({
     required this.tracker,
     required this.label,
     required this.child,

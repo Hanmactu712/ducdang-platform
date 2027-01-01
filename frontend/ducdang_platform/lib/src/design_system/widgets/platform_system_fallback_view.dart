@@ -6,7 +6,7 @@ import 'platform_button.dart';
 ///
 class PlatformSystemFallbackView extends StatelessWidget {
   /// Creates a [PlatformSystemFallbackView].
-  const PlatformSystemFallbackView({
+  const new({
     required this.title,
     required this.message,
     this.icon = Icons.info_outline,

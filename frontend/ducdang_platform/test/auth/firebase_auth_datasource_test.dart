@@ -5,15 +5,15 @@ import 'package:firebase_auth/firebase_auth.dart' as fb;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
-class _MockFirebaseAuth extends Mock implements fb.FirebaseAuth {}
+class _MockFirebaseAuth extends Mock implements fb.FirebaseAuth;
 
-class _MockUser extends Mock implements fb.User {}
+class _MockUser extends Mock implements fb.User;
 
-class _MockUserCredential extends Mock implements fb.UserCredential {}
+class _MockUserCredential extends Mock implements fb.UserCredential;
 
-class _MockMultiFactor extends Mock implements fb.MultiFactor {}
+class _MockMultiFactor extends Mock implements fb.MultiFactor;
 
-class _MockMultiFactorInfo extends Mock implements fb.MultiFactorInfo {}
+class _MockMultiFactorInfo extends Mock implements fb.MultiFactorInfo;
 
 void main() {
   late _MockFirebaseAuth mockAuth;

@@ -33,7 +33,7 @@ abstract final class PlatformColors {
 @immutable
 class PlatformSemanticColors extends ThemeExtension<PlatformSemanticColors> {
   /// Creates a [PlatformSemanticColors] theme extension.
-  const PlatformSemanticColors({
+  const new({
     required this.success,
     required this.warning,
     required this.danger,

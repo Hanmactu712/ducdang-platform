@@ -6,7 +6,7 @@ import 'breakpoints.dart';
 ///
 class ResponsiveLayoutBuilder extends StatelessWidget {
   /// Creates a [ResponsiveLayoutBuilder].
-  const ResponsiveLayoutBuilder({
+  const new({
     required this.builder,
     super.key,
   });

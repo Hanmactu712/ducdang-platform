@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 ///
 class MoitCompactLegalEntry extends StatelessWidget {
   /// Creates a [MoitCompactLegalEntry].
-  const MoitCompactLegalEntry({
+  const new({
     required this.onTap,
     this.label = 'Legal & Info',
     super.key,

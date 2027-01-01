@@ -8,7 +8,7 @@ import '../../domain/entities/auth_entities.dart';
 ///
 class AccountLinkingSheet extends StatelessWidget {
   /// Creates an [AccountLinkingSheet].
-  const AccountLinkingSheet({
+  const new({
     required this.providers,
     required this.onLinkProvider,
     this.title = 'Link a permanent account',

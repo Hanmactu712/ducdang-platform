@@ -7,7 +7,7 @@ import '../design/tokens.dart';
 ///
 class PlatformQrTile extends StatelessWidget {
   /// Creates a [PlatformQrTile].
-  const PlatformQrTile({
+  const new({
     required this.data,
     this.size = 200,
     this.semanticsLabel = 'QR code',

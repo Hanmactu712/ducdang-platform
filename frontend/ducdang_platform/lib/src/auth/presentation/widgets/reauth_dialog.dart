@@ -7,7 +7,7 @@ import '../../../../components.dart';
 ///
 class ReauthDialog extends StatelessWidget {
   /// Creates a [ReauthDialog].
-  const ReauthDialog({
+  const new({
     required this.onReauthenticate,
     this.title = 'Confirm your identity',
     this.message = 'For your security, please sign in again before changing two-factor settings.',

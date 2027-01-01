@@ -6,7 +6,7 @@ import '../../../../core.dart';
 ///
 class AuthRouteModule implements PlatformRouteModule {
   /// Creates an [AuthRouteModule].
-  const AuthRouteModule({
+  const new({
     required this.loginBuilder,
     this.registerBuilder,
     this.passwordResetBuilder,

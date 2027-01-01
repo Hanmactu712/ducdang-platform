@@ -36,7 +36,7 @@ enum NotificationChannelKey {
 @immutable
 class NotificationItem extends Equatable {
   /// Creates a [NotificationItem].
-  const NotificationItem({
+  const new({
     required this.id,
     required this.title,
     required this.body,
@@ -101,7 +101,7 @@ class NotificationItem extends Equatable {
 @immutable
 class NotificationEvent extends Equatable {
   /// Creates a [NotificationEvent].
-  const NotificationEvent({
+  const new({
     required this.kind,
     this.item,
     this.notificationId,
@@ -128,7 +128,7 @@ class NotificationEvent extends Equatable {
 @immutable
 class NotificationPage extends Equatable {
   /// Creates a [NotificationPage].
-  const NotificationPage({
+  const new({
     required this.items,
     required this.hasMore,
     this.nextCursor,
@@ -151,7 +151,7 @@ class NotificationPage extends Equatable {
 @immutable
 class NotificationPreference extends Equatable {
   /// Creates a [NotificationPreference].
-  const NotificationPreference({
+  const new({
     required this.categoryKey,
     required this.channelKey,
     required this.isEnabled,
@@ -186,7 +186,7 @@ class NotificationPreference extends Equatable {
 @immutable
 class ConnectedPushDevice extends Equatable {
   /// Creates a [ConnectedPushDevice].
-  const ConnectedPushDevice({
+  const new({
     required this.deviceId,
     required this.platform,
     required this.displayLabel,
@@ -218,7 +218,7 @@ class ConnectedPushDevice extends Equatable {
 @immutable
 class RemoteNotificationPayload extends Equatable {
   /// Creates a [RemoteNotificationPayload].
-  const RemoteNotificationPayload({
+  const new({
     required this.id,
     required this.title,
     required this.body,
@@ -249,7 +249,7 @@ class RemoteNotificationPayload extends Equatable {
 @immutable
 class NotificationFailure extends Equatable {
   /// Creates a [NotificationFailure].
-  const NotificationFailure({
+  const new({
     required this.code,
     required this.message,
   });

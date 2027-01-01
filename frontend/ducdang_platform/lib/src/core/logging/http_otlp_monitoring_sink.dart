@@ -18,7 +18,7 @@ typedef OtlpPayloadSender = Future<void> Function(
 ///
 class HttpOtlpMonitoringSink implements MonitoringSink {
   /// Creates an [HttpOtlpMonitoringSink], rejecting cleartext HTTP when `!isDebugBuild`.
-  HttpOtlpMonitoringSink({
+  new({
     required this.endpoint,
     required this.sender,
     this.isDebugBuild = kDebugMode,

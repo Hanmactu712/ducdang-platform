@@ -8,7 +8,7 @@ import 'tokens.dart';
 @immutable
 class BrandThemeConfig extends Equatable {
   /// Creates a [BrandThemeConfig].
-  const BrandThemeConfig({
+  const new({
     required this.brandName,
     this.primaryColor = PlatformColors.primary,
     this.secondaryColor,
@@ -59,7 +59,7 @@ class BrandThemeConfig extends Equatable {
 @immutable
 class PlatformBrandExtension extends ThemeExtension<PlatformBrandExtension> {
   /// Creates a [PlatformBrandExtension].
-  const PlatformBrandExtension({
+  const new({
     required this.brandName,
     required this.fontFamilyMono,
     this.logoBuilder,

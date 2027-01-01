@@ -8,7 +8,7 @@ import 'pii_sanitizer.dart';
 ///
 class RingBufferMonitoringSink implements MonitoringSink {
   /// Creates a [RingBufferMonitoringSink].
-  RingBufferMonitoringSink({this.capacity = 200})
+  new({this.capacity = 200})
     : assert(capacity > 0, 'capacity must be > 0');
 
   /// Maximum entries retained per ring buffer.

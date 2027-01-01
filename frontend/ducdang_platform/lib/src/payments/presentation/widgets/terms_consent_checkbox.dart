@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 ///
 class TermsConsentCheckbox extends StatelessWidget {
   /// Creates a [TermsConsentCheckbox].
-  const TermsConsentCheckbox({
+  const new({
     required this.value,
     required this.onChanged,
     this.label =

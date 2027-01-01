@@ -11,12 +11,12 @@ import '../token_refresher.dart';
 ///
 class PlatformGraphQlClient {
   /// Creates a [PlatformGraphQlClient], validating HTTPS/WSS in non-debug builds.
-  PlatformGraphQlClient({
+  new({
     required String httpEndpoint,
     required this.tokenRefresher,
     required this.clientPlatform,
     String? wsEndpoint,
-    this._connectivityMonitor,
+    ConnectivityRestoredMonitor? connectivityMonitor,
     bool? isDebugBuild,
   }) : httpEndpoint = SecureTransportPolicy.validateUrl(
          httpEndpoint,
@@ -30,7 +30,8 @@ class PlatformGraphQlClient {
                name: 'graphqlWsEndpoint',
                isDebugBuild: isDebugBuild,
              )
-           : null {
+           : null,
+       _connectivityMonitor = connectivityMonitor {
     _connectivitySub = _connectivityMonitor?.onRestored.listen((_) {
       unawaited(triggerReconnect());
     });

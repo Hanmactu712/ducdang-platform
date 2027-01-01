@@ -7,7 +7,7 @@ import 'secure_storage_vault.dart';
 ///
 class InMemorySecureStorageVault implements SecureStorageVault {
   /// Creates an [InMemorySecureStorageVault].
-  InMemorySecureStorageVault({this.authTokenKey = 'auth_token'});
+  new({this.authTokenKey = 'auth_token'});
 
   /// Key used by [getAuthToken].
   final String authTokenKey;

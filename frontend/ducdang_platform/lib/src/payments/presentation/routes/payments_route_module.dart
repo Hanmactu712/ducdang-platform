@@ -6,7 +6,7 @@ import '../../../../core.dart';
 ///
 class PaymentsRouteModule implements PlatformRouteModule {
   /// Creates a [PaymentsRouteModule].
-  const PaymentsRouteModule({
+  const new({
     required this.returnBuilder,
     required this.orderDetailBuilder,
   });

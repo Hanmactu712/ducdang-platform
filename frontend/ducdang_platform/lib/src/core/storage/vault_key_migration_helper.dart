@@ -6,7 +6,7 @@ import 'secure_storage_vault.dart';
 ///
 class VaultKeyMigrationPolicy extends Equatable {
   /// Creates a [VaultKeyMigrationPolicy].
-  const VaultKeyMigrationPolicy({
+  const new({
     required this.namespace,
     required this.currentVersion,
     this.legacyPrefixes = const <String>[],
@@ -35,7 +35,7 @@ class VaultKeyMigrationPolicy extends Equatable {
 ///
 class VaultKeyMigrationHelper {
   /// Creates a [VaultKeyMigrationHelper].
-  const VaultKeyMigrationHelper({
+  const new({
     required this.vault,
     required this.policy,
   });

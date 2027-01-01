@@ -8,7 +8,7 @@ import 'responsive_layout_builder.dart';
 ///
 class CanonicalSplitAuthLayout extends StatelessWidget {
   /// Creates a [CanonicalSplitAuthLayout].
-  const CanonicalSplitAuthLayout({
+  const new({
     required this.form,
     this.brandPanel,
     this.footer,

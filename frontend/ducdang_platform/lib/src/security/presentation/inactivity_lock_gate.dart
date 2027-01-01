@@ -13,7 +13,7 @@ import '../domain/security_domain.dart';
 ///
 class InactivityLockGate extends StatefulWidget {
   /// Creates an [InactivityLockGate].
-  const InactivityLockGate({
+  const new({
     required this.isAuthenticated,
     required this.localAuth,
     required this.onForceRelogin,

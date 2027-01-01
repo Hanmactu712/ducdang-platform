@@ -11,7 +11,7 @@ import '../widgets/order_status_badge.dart';
 ///
 class OrderHistoryView extends StatelessWidget {
   /// Creates an [OrderHistoryView].
-  const OrderHistoryView({
+  const new({
     required this.orders,
     required this.onSelectOrder,
     super.key,

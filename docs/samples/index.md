@@ -21,5 +21,5 @@ Self-contained Android/iOS/Web sample demonstrating Material 3 theming, locale s
 ```bash
 cd frontend/samples/flutter_platform_sample
 flutter test
-flutter build web --release
+flutter build web --release --no-web-resources-cdn
 ```

@@ -9,7 +9,7 @@ import '../../domain/entities/payment_entities.dart';
 ///
 class B2bInvoiceFields extends StatefulWidget {
   /// Creates a [B2bInvoiceFields] form section.
-  const B2bInvoiceFields({
+  const new({
     required this.onChanged,
     this.initialValue,
     super.key,

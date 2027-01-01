@@ -7,7 +7,7 @@ import '../domain/moit_entities.dart';
 ///
 class PolicyDisclosureView extends StatelessWidget {
   /// Creates a [PolicyDisclosureView].
-  const PolicyDisclosureView({
+  const new({
     required this.document,
     this.entity,
     super.key,
