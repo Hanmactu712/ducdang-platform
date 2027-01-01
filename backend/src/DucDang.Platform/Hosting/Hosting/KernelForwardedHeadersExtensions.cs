@@ -54,7 +54,7 @@ public static class KernelForwardedHeadersExtensions
         {
             forwarded.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
             forwarded.ForwardLimit = Math.Clamp(opts.ForwardLimit, 1, 10);
-            forwarded.KnownNetworks.Clear();
+            forwarded.KnownIPNetworks.Clear();
             forwarded.KnownProxies.Clear();
 
             foreach (var proxy in opts.KnownProxies)
@@ -69,7 +69,7 @@ public static class KernelForwardedHeadersExtensions
             {
                 if (!string.IsNullOrWhiteSpace(network) && System.Net.IPNetwork.TryParse(network.Trim(), out var cidr))
                 {
-                    forwarded.KnownNetworks.Add(new Microsoft.AspNetCore.HttpOverrides.IPNetwork(cidr.BaseAddress, cidr.PrefixLength));
+                    forwarded.KnownIPNetworks.Add(cidr);
                 }
             }
         });

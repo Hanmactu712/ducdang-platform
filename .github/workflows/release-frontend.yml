@@ -30,7 +30,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-node@cdca7365b2dadb8aad0a33bc7601856ffabcc48e # v4.3.0
         with:
-          node-version: '22'
+          node-version: '26'
       - id: ver
         run: node scripts/validate-version-changelog.mjs --stack frontend --write-github-output
 
@@ -45,12 +45,12 @@ jobs:
           fetch-depth: 0
       - uses: subosito/flutter-action@0264f70feca84c2c7236a4c0d81a002f3eea37d0 # v2.20.0
         with:
-          flutter-version: '3.35.3'
+          flutter-version: '3.50.4'
           channel: stable
           cache: true
       - uses: actions/setup-node@cdca7365b2dadb8aad0a33bc7601856ffabcc48e # v4.3.0
         with:
-          node-version: '22'
+          node-version: '26'
       - run: dart format --output=none --set-exit-if-changed frontend/ducdang_platform frontend/samples/flutter_platform_sample
       - run: flutter pub get
         working-directory: frontend/ducdang_platform

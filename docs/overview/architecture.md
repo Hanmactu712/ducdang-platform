@@ -1,6 +1,6 @@
 # Architecture Overview
 
-`ducdang-platform` consolidates 12 backend capabilities into **one** single-assembly .NET 9 NuGet package (`DucDang.Platform`) and 8 Flutter capabilities into **one** tri-platform Dart/Flutter package (`ducdang_platform`).
+`ducdang-platform` consolidates 12 backend capabilities into **one** single-assembly .NET 10 NuGet package (`DucDang.Platform`) and 8 Flutter capabilities into **one** tri-platform Dart/Flutter package (`ducdang_platform`).
 
 ```mermaid
 flowchart LR
@@ -9,7 +9,7 @@ flowchart LR
     UI["Flutter Mobile & Web Apps"]
   end
   subgraph Platform["ducdang-platform (MIT)"]
-    BE["DucDang.Platform (.NET 9)
+    BE["DucDang.Platform (.NET 10)
 12 opt-in capabilities"]
     FE["ducdang_platform (Flutter)
 8 opt-in capabilities"]

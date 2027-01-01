@@ -1,6 +1,6 @@
 # DucDang.Platform
 
-Unified, opt-in **.NET 9** application platform consolidating 12 modular capabilities under the `DucDang.Platform.*` namespace hierarchy.
+Unified, opt-in **.NET 10** application platform consolidating 12 modular capabilities under the `DucDang.Platform.*` namespace hierarchy.
 
 ## Included Capabilities
 

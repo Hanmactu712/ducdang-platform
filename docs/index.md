@@ -3,7 +3,7 @@ layout: home
 
 hero:
   name: ducdang-platform
-  text: Unified .NET 9 & Flutter Application Platform
+  text: Unified .NET 10 & Flutter Application Platform
   tagline: Single public package per stack. Opt-in Clean Architecture. Zero vendor lock-in. MIT licensed.
   actions:
     - theme: brand
@@ -17,7 +17,7 @@ hero:
       link: https://github.com/Hanmactu712/ducdang-platform
 
 features:
-  - title: DucDang.Platform (.NET 9)
+  - title: DucDang.Platform (.NET 10)
     details: 12 modular opt-in backend capabilities in one NU5104-clean assembly with namespace-level NetArchTest isolation.
   - title: ducdang_platform (Flutter)
     details: 8 tri-platform (Android, iOS, Web) capabilities with committed EN/VI localizations and safe English fallback.
@@ -33,5 +33,5 @@ import { data as versions } from './versions.data.ts';
 
 | Stack | Package | Current Version | External API Docs |
 | --- | --- | --- | --- |
-| Backend (`.NET 9`) | `DucDang.Platform` | `{{ versions.backend }}` | [NuGet.org](https://www.nuget.org/packages/DucDang.Platform) (XML IntelliSense bundled) |
+| Backend (`.NET 10`) | `DucDang.Platform` | `{{ versions.backend }}` | [NuGet.org](https://www.nuget.org/packages/DucDang.Platform) (XML IntelliSense bundled) |
 | Frontend (`Flutter >=3.27.0`) | `ducdang_platform` | `{{ versions.frontend }}` | [pub.dev dartdoc](https://pub.dev/documentation/ducdang_platform/latest/) |

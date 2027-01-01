@@ -68,7 +68,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-node@cdca7365b2dadb8aad0a33bc7601856ffabcc48e # v4.3.0
         with:
-          node-version: '22'
+          node-version: '26'
       - run: node scripts/validate-version-changelog.mjs --stack backend
       - run: node scripts/validate-version-changelog.mjs --stack frontend
 
@@ -81,7 +81,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-node@cdca7365b2dadb8aad0a33bc7601856ffabcc48e # v4.3.0
         with:
-          node-version: '22'
+          node-version: '26'
       - run: node --test scripts/check-isolation.test.mjs scripts/validate-version-changelog.test.mjs
       - run: node scripts/check-isolation.mjs
       - run: node scripts/validate-workflows.mjs
@@ -107,7 +107,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4.3.1
         with:
-          dotnet-version: '9.0.x'
+          dotnet-version: '10.0.x'
       - uses: github/codeql-action/init@ff0a06e83cb2de871e5a09832bc6a81e7276941f # v3.28.18
         with:
           languages: csharp
@@ -127,10 +127,10 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4.3.1
         with:
-          dotnet-version: '9.0.x'
+          dotnet-version: '10.0.x'
       - uses: actions/setup-node@cdca7365b2dadb8aad0a33bc7601856ffabcc48e # v4.3.0
         with:
-          node-version: '22'
+          node-version: '26'
       - run: dotnet restore backend/DucDang.Platform.sln --locked-mode
       - run: dotnet format backend/DucDang.Platform.sln --verify-no-changes
       - run: dotnet build backend/DucDang.Platform.sln -c Release --no-restore
@@ -151,12 +151,12 @@ jobs:
           fetch-depth: 0
       - uses: subosito/flutter-action@0264f70feca84c2c7236a4c0d81a002f3eea37d0 # v2.20.0
         with:
-          flutter-version: '3.35.3'
+          flutter-version: '3.50.4'
           channel: stable
           cache: true
       - uses: actions/setup-node@cdca7365b2dadb8aad0a33bc7601856ffabcc48e # v4.3.0
         with:
-          node-version: '22'
+          node-version: '26'
       - run: dart format --output=none --set-exit-if-changed frontend/ducdang_platform frontend/samples/flutter_platform_sample
       - run: flutter pub get
         working-directory: frontend/ducdang_platform
@@ -188,7 +188,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-node@cdca7365b2dadb8aad0a33bc7601856ffabcc48e # v4.3.0
         with:
-          node-version: '22'
+          node-version: '26'
       - run: npm --prefix docs-site ci
       - run: node --test scripts/check-mermaid.test.mjs
       - run: npm --prefix docs-site run docs:lint

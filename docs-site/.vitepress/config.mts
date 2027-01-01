@@ -6,7 +6,7 @@ import { withMermaid } from 'vitepress-plugin-mermaid';
 export default withMermaid(
   defineConfig({
     title: 'ducdang-platform',
-    description: 'Unified DucDang.Platform (.NET 9) and ducdang_platform (Flutter) documentation portal.',
+    description: 'Unified DucDang.Platform (.NET 10) and ducdang_platform (Flutter) documentation portal.',
     base: '/ducdang-platform/',
     srcDir: '../docs',
     ignoreDeadLinks: false,
@@ -18,7 +18,7 @@ export default withMermaid(
       nav: [
         { text: 'Overview', link: '/overview/architecture' },
         { text: 'Quick Start', link: '/quickstart/backend' },
-        { text: 'Backend (.NET 9)', link: '/backend/modular-composition' },
+        { text: 'Backend (.NET 10)', link: '/backend/modular-composition' },
         { text: 'Frontend (Flutter)', link: '/frontend/flutter-core-architecture' },
         { text: 'Samples', link: '/samples/' },
         { text: 'Releases', link: '/releases/changelog' },

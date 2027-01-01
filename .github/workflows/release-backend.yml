@@ -30,7 +30,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-node@cdca7365b2dadb8aad0a33bc7601856ffabcc48e # v4.3.0
         with:
-          node-version: '22'
+          node-version: '26'
       - id: ver
         run: node scripts/validate-version-changelog.mjs --stack backend --write-github-output
 
@@ -45,10 +45,10 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4.3.1
         with:
-          dotnet-version: '9.0.x'
+          dotnet-version: '10.0.x'
       - uses: actions/setup-node@cdca7365b2dadb8aad0a33bc7601856ffabcc48e # v4.3.0
         with:
-          node-version: '22'
+          node-version: '26'
       - run: dotnet restore backend/DucDang.Platform.sln --locked-mode
       - run: dotnet format backend/DucDang.Platform.sln --verify-no-changes
       - run: dotnet build backend/DucDang.Platform.sln -c Release --no-restore
@@ -78,7 +78,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4.3.1
         with:
-          dotnet-version: '9.0.x'
+          dotnet-version: '10.0.x'
       - run: dotnet pack backend/src/DucDang.Platform/DucDang.Platform.csproj -c Release -o artifacts/nupkg
       - name: Push to GitHub Packages (idempotent)
         env:
@@ -123,7 +123,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4.3.1
         with:
-          dotnet-version: '9.0.x'
+          dotnet-version: '10.0.x'
       - name: Push to NuGet.org or gracefully skip
         env:
           NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}

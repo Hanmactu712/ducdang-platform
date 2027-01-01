@@ -1,10 +1,10 @@
 # ducdang-platform
 
-Unified, product-agnostic, MIT-licensed application platform distributing **one** public .NET 9 package and **one** public Flutter package from a single repository.
+Unified, product-agnostic, MIT-licensed application platform distributing **one** public .NET 10 package and **one** public Flutter package from a single repository.
 
 | Stack | Package | Channels | Docs |
 | --- | --- | --- | --- |
-| Backend (.NET 9) | `DucDang.Platform` | [NuGet.org](https://www.nuget.org/packages/DucDang.Platform) · [GitHub Packages](https://nuget.pkg.github.com/Hanmactu712/index.json) | [Backend Quick Start](https://hanmactu712.github.io/ducdang-platform/quickstart/backend) |
+| Backend (.NET 10) | `DucDang.Platform` | [NuGet.org](https://www.nuget.org/packages/DucDang.Platform) · [GitHub Packages](https://nuget.pkg.github.com/Hanmactu712/index.json) | [Backend Quick Start](https://hanmactu712.github.io/ducdang-platform/quickstart/backend) |
 | Frontend (Flutter `>=3.27.0`) | `ducdang_platform` | [pub.dev](https://pub.dev/packages/ducdang_platform) · Git tag `frontend-vX.Y.Z` | [Flutter Quick Start](https://hanmactu712.github.io/ducdang-platform/quickstart/frontend) |
 
 ## Repository Layout

@@ -2,7 +2,7 @@
 
 | Stack | Runtime / SDK Floor | Supported Platforms | License |
 | --- | --- | --- | --- |
-| `DucDang.Platform` | `.NET 9.0` (`net9.0`, `Microsoft.AspNetCore.App`) | Linux, Windows, macOS (RID-agnostic) | MIT |
+| `DucDang.Platform` | `.NET 10.0` (`net10.0`, `Microsoft.AspNetCore.App`) | Linux, Windows, macOS (RID-agnostic) | MIT |
 | `ducdang_platform` | Dart `>=3.6.0 <4.0.0`, Flutter `>=3.27.0` | `android`, `ios`, `web` | MIT |
 
 ## Backend Capability Inventory (12)
