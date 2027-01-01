@@ -51,6 +51,7 @@ services:
       ASPNETCORE_ENVIRONMENT: Development
       ASPNETCORE_URLS: http://+:8080
       ConnectionStrings__DefaultConnection: Host=postgres;Port=5432;Database=ducdang_sample;Username=postgres;Password=postgres_dev_password
+      Database__MigrationConnectionString: Host=postgres;Port=5432;Database=ducdang_sample;Username=postgres;Password=postgres_dev_password
       ConnectionStrings__RabbitMq: amqp://guest:guest@rabbitmq:5672/
       ConnectionStrings__Redis: redis:6379
       Messaging__Transport__Provider: RabbitMq
@@ -87,6 +88,7 @@ services:
       ASPNETCORE_ENVIRONMENT: Development
       ASPNETCORE_URLS: http://+:8080
       ConnectionStrings__DefaultConnection: Host=postgres;Port=5432;Database=ducdang_sample;Username=postgres;Password=postgres_dev_password
+      Database__MigrationConnectionString: Host=postgres;Port=5432;Database=ducdang_sample;Username=postgres;Password=postgres_dev_password
       ConnectionStrings__RabbitMq: amqp://guest:guest@rabbitmq:5672/
       ConnectionStrings__Redis: redis:6379
       Messaging__Transport__Provider: RabbitMq

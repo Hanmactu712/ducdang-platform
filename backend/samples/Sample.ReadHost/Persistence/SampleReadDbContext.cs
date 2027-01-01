@@ -1,6 +1,8 @@
 using DucDang.Platform.Hosting.Persistence;
 using DucDang.Platform.Primitives.Application.Admin;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Storage;
 
 namespace Sample.ReadHost.Persistence;
 
@@ -214,15 +216,65 @@ public static class SampleReadPersistenceExtensions
         var db = scope.ServiceProvider.GetRequiredService<SampleReadDbContext>();
         var logger = scope.ServiceProvider.GetRequiredService<ILoggerFactory>().CreateLogger("Sample.ReadHost.Schema");
 
-        if (!db.Database.IsRelational() || configuration.GetValue("Sample:AutoCreateSchema", true))
+        if (!db.Database.IsRelational())
         {
             await db.Database.EnsureCreatedAsync(ct).ConfigureAwait(false);
+        }
+        else if (configuration.GetValue("Sample:AutoCreateSchema", true))
+        {
+            // EnsureCreatedAsync skips creation when another service's schema already has tables in the shared DB.
+            await db.Database.ExecuteSqlRawAsync("CREATE SCHEMA IF NOT EXISTS \"sample_read\";", ct).ConfigureAwait(false);
+            if (!await TableExistsAsync(db, SampleReadDbContext.SchemaName, "order_projections", ct).ConfigureAwait(false))
+            {
+                var creator = db.Database.GetService<IRelationalDatabaseCreator>();
+                await creator.CreateTablesAsync(ct).ConfigureAwait(false);
+            }
+
+            logger.LogInformation("Ensured PostgreSQL schema '{Schema}' exists for Sample.ReadHost.", SampleReadDbContext.SchemaName);
         }
 
         if (configuration.GetValue("Sample:SeedInitialData", true))
         {
             var timeProvider = scope.ServiceProvider.GetService<TimeProvider>() ?? TimeProvider.System;
             await SampleReadDataSeeder.SeedAsync(db, timeProvider, logger, ct).ConfigureAwait(false);
+        }
+    }
+
+    private static async Task<bool> TableExistsAsync(
+        DbContext db,
+        string schemaName,
+        string tableName,
+        CancellationToken ct)
+    {
+        var conn = db.Database.GetDbConnection();
+        var shouldClose = conn.State != System.Data.ConnectionState.Open;
+        if (shouldClose)
+        {
+            await conn.OpenAsync(ct).ConfigureAwait(false);
+        }
+
+        try
+        {
+            await using var cmd = conn.CreateCommand();
+            cmd.CommandText = "SELECT EXISTS (SELECT 1 FROM information_schema.tables WHERE table_schema = @schema AND table_name = @table);";
+            var schemaParam = cmd.CreateParameter();
+            schemaParam.ParameterName = "@schema";
+            schemaParam.Value = schemaName;
+            cmd.Parameters.Add(schemaParam);
+
+            var tableParam = cmd.CreateParameter();
+            tableParam.ParameterName = "@table";
+            tableParam.Value = tableName;
+            cmd.Parameters.Add(tableParam);
+
+            return await cmd.ExecuteScalarAsync(ct).ConfigureAwait(false) is true;
+        }
+        finally
+        {
+            if (shouldClose && conn.State == System.Data.ConnectionState.Open)
+            {
+                await conn.CloseAsync().ConfigureAwait(false);
+            }
         }
     }
 }

@@ -5,6 +5,8 @@ using DucDang.Platform.Hosting.Persistence;
 using DucDang.Platform.Primitives.Application.Admin;
 using DucDang.Platform.Primitives.Application.Idempotency;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Storage;
 
 namespace Sample.WriteHost.Persistence;
 
@@ -340,8 +342,53 @@ public static class SampleWritePersistenceExtensions
 
         if (configuration.GetValue("Sample:AutoCreateSchema", true))
         {
-            await db.Database.EnsureCreatedAsync(ct).ConfigureAwait(false);
+            // EnsureCreatedAsync skips creation when another service's schema already has tables in the shared DB.
+            await db.Database.ExecuteSqlRawAsync("CREATE SCHEMA IF NOT EXISTS \"sample_write\";", ct).ConfigureAwait(false);
+            if (!await TableExistsAsync(db, SampleWriteDbContext.SchemaName, "service_config_overrides", ct).ConfigureAwait(false))
+            {
+                var creator = db.Database.GetService<IRelationalDatabaseCreator>();
+                await creator.CreateTablesAsync(ct).ConfigureAwait(false);
+            }
+
             logger.LogInformation("Ensured PostgreSQL schema '{Schema}' exists for Sample.WriteHost.", SampleWriteDbContext.SchemaName);
+        }
+    }
+
+    private static async Task<bool> TableExistsAsync(
+        DbContext db,
+        string schemaName,
+        string tableName,
+        CancellationToken ct)
+    {
+        var conn = db.Database.GetDbConnection();
+        var shouldClose = conn.State != System.Data.ConnectionState.Open;
+        if (shouldClose)
+        {
+            await conn.OpenAsync(ct).ConfigureAwait(false);
+        }
+
+        try
+        {
+            await using var cmd = conn.CreateCommand();
+            cmd.CommandText = "SELECT EXISTS (SELECT 1 FROM information_schema.tables WHERE table_schema = @schema AND table_name = @table);";
+            var schemaParam = cmd.CreateParameter();
+            schemaParam.ParameterName = "@schema";
+            schemaParam.Value = schemaName;
+            cmd.Parameters.Add(schemaParam);
+
+            var tableParam = cmd.CreateParameter();
+            tableParam.ParameterName = "@table";
+            tableParam.Value = tableName;
+            cmd.Parameters.Add(tableParam);
+
+            return await cmd.ExecuteScalarAsync(ct).ConfigureAwait(false) is true;
+        }
+        finally
+        {
+            if (shouldClose && conn.State == System.Data.ConnectionState.Open)
+            {
+                await conn.CloseAsync().ConfigureAwait(false);
+            }
         }
     }
 }
