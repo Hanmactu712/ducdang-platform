@@ -1,12 +1,13 @@
 import 'package:ducdang_platform/core.dart';
 import 'package:ducdang_platform/design_system.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
-  testWidgets('renders Platform* catalog widgets and snack bar',
-      (tester) async {
+  testWidgets('renders Platform* catalog widgets and snack bar', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       MaterialApp(
         theme: ThemeFactory.buildLight(
@@ -62,13 +63,15 @@ void main() {
                   label: 'Email',
                 ),
                 PlatformAsyncStateView<String>(
-                  state:
-                      const AsyncViewState<String>(status: AsyncStatus.loading),
+                  state: const AsyncViewState<String>(
+                    status: AsyncStatus.loading,
+                  ),
                   builder: (_, data) => Text(data),
                 ),
                 PlatformAsyncStateView<String>(
-                  state:
-                      const AsyncViewState<String>(status: AsyncStatus.empty),
+                  state: const AsyncViewState<String>(
+                    status: AsyncStatus.empty,
+                  ),
                   builder: (_, data) => Text(data),
                 ),
                 PlatformAsyncStateView<String>(
@@ -115,106 +118,109 @@ void main() {
     expect(find.text('Saved'), findsOneWidget);
   });
 
-  testWidgets('renders AppearanceSettingsView and remaining canonical layouts',
-      (tester) async {
-    tester.view.physicalSize = const Size(1280, 1200);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-    await tester.pumpWidget(
-      MultiBlocProvider(
-        providers: [
-          BlocProvider(create: (_) => ThemeCubit()),
-          BlocProvider(create: (_) => LocaleCubit()),
-        ],
-        child: const MaterialApp(
-          home: Scaffold(
-            body: SingleChildScrollView(
-              child: Column(
-                children: [
-                  SizedBox(
-                    height: 220,
-                    child: AppearanceSettingsView(),
-                  ),
-                  SizedBox(
-                    height: 220,
-                    child: CanonicalListDetailLayout(
-                      listPane: Text('List'),
-                      detailPane: Text('Detail'),
+  testWidgets(
+    'renders AppearanceSettingsView and remaining canonical layouts',
+    (tester) async {
+      tester.view.physicalSize = const Size(1280, 1200);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      await tester.pumpWidget(
+        MultiBlocProvider(
+          providers: [
+            BlocProvider(create: (_) => ThemeCubit()),
+            BlocProvider(create: (_) => LocaleCubit()),
+          ],
+          child: const MaterialApp(
+            home: Scaffold(
+              body: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    SizedBox(
+                      height: 220,
+                      child: AppearanceSettingsView(),
                     ),
-                  ),
-                  SizedBox(
-                    height: 220,
-                    child: CanonicalSplitAuthLayout(
-                      brandPanel: Text('Brand'),
-                      form: Text('Form'),
+                    SizedBox(
+                      height: 220,
+                      child: CanonicalListDetailLayout(
+                        listPane: Text('List'),
+                        detailPane: Text('Detail'),
+                      ),
                     ),
-                  ),
-                  SizedBox(
-                    height: 220,
-                    child: CanonicalThreePaneCanvas(
-                      leftPane: Text('Nav'),
-                      centerPane: Text('Center'),
-                      rightPane: Text('Inspect'),
+                    SizedBox(
+                      height: 220,
+                      child: CanonicalSplitAuthLayout(
+                        brandPanel: Text('Brand'),
+                        form: Text('Form'),
+                      ),
                     ),
-                  ),
-                ],
+                    SizedBox(
+                      height: 220,
+                      child: CanonicalThreePaneCanvas(
+                        leftPane: Text('Nav'),
+                        centerPane: Text('Center'),
+                        rightPane: Text('Inspect'),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
         ),
-      ),
-    );
-    expect(find.text('List'), findsOneWidget);
-    expect(find.text('Form'), findsOneWidget);
-    expect(find.text('Center'), findsOneWidget);
-  });
+      );
+      expect(find.text('List'), findsOneWidget);
+      expect(find.text('Form'), findsOneWidget);
+      expect(find.text('Center'), findsOneWidget);
+    },
+  );
 
   testWidgets(
-      'covers PlatformButton variants and PlatformSemanticColors extension',
-      (tester) async {
-    final light = ThemeFactory.buildLight(
-      brand: const BrandThemeConfig(
-        brandName: 'Acme',
-        primaryColor: Color(0xFF0F766E),
-      ),
-    );
-    final semantic = light.extension<PlatformSemanticColors>()!;
-    expect(semantic.copyWith().success, semantic.success);
-    expect(semantic.lerp(semantic, 0.5).warning, semantic.warning);
+    'covers PlatformButton variants and PlatformSemanticColors extension',
+    (tester) async {
+      final light = ThemeFactory.buildLight(
+        brand: const BrandThemeConfig(
+          brandName: 'Acme',
+          primaryColor: Color(0xFF0F766E),
+        ),
+      );
+      final semantic = light.extension<PlatformSemanticColors>()!;
+      expect(semantic.copyWith().success, semantic.success);
+      expect(semantic.lerp(semantic, 0.5).warning, semantic.warning);
 
-    await tester.pumpWidget(
-      MaterialApp(
-        theme: light,
-        home: Scaffold(
-          body: Column(
-            children: [
-              PlatformButton(
-                label: 'Primary',
-                onPressed: () {},
-              ),
-              PlatformButton(
-                label: 'Secondary',
-                variant: PlatformButtonVariant.secondary,
-                onPressed: () {},
-              ),
-              PlatformButton(
-                label: 'Text',
-                variant: PlatformButtonVariant.text,
-                onPressed: () {},
-              ),
-              PlatformButton(
-                label: 'Loading',
-                isLoading: true,
-                onPressed: () {},
-              ),
-            ],
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: light,
+          home: Scaffold(
+            body: Column(
+              children: [
+                PlatformButton(
+                  label: 'Primary',
+                  onPressed: () {},
+                ),
+                PlatformButton(
+                  label: 'Secondary',
+                  variant: PlatformButtonVariant.secondary,
+                  onPressed: () {},
+                ),
+                PlatformButton(
+                  label: 'Text',
+                  variant: PlatformButtonVariant.text,
+                  onPressed: () {},
+                ),
+                PlatformButton(
+                  label: 'Loading',
+                  isLoading: true,
+                  onPressed: () {},
+                ),
+              ],
+            ),
           ),
         ),
-      ),
-    );
-    expect(find.text('Primary'), findsOneWidget);
-    expect(find.text('Secondary'), findsOneWidget);
-    expect(find.text('Text'), findsOneWidget);
-  });
+      );
+      expect(find.text('Primary'), findsOneWidget);
+      expect(find.text('Secondary'), findsOneWidget);
+      expect(find.text('Text'), findsOneWidget);
+    },
+  );
 }

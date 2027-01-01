@@ -30,13 +30,16 @@ class _DeferredRouteGateState extends State<DeferredRouteGate> {
   @override
   void initState() {
     super.initState();
-    widget.loader().then((_) {
-      if (mounted) {
-        setState(() => _loaded = true);
-      }
-    }).catchError((Object _) {
-      // Leave loading state intact on deferred load error; host handles retry/fallback.
-    });
+    widget
+        .loader()
+        .then((_) {
+          if (mounted) {
+            setState(() => _loaded = true);
+          }
+        })
+        .catchError((Object _) {
+          // Leave loading state intact on deferred load error; host handles retry/fallback.
+        });
   }
 
   @override

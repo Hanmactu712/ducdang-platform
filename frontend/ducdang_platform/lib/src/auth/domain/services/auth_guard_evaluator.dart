@@ -37,13 +37,13 @@ class AuthGuardRoutes extends Equatable {
 
   @override
   List<Object?> get props => [
-        login,
-        emailVerification,
-        mfaEnrollment,
-        mfaChallenge,
-        permanentAccountRequired,
-        pendingDeletion,
-      ];
+    login,
+    emailVerification,
+    mfaEnrollment,
+    mfaChallenge,
+    permanentAccountRequired,
+    pendingDeletion,
+  ];
 }
 
 /// Sealed routing decision produced by [AuthGuardEvaluator].
@@ -133,8 +133,8 @@ class AuthGuardEvaluator {
 
   /// Returns `true` when [path] is a publicly accessible MoIT legal route.
   bool isPublicLegalRoute(String path) => publicLegalPrefixes.any(
-        (prefix) => path == prefix || path.startsWith('$prefix/'),
-      );
+    (prefix) => path == prefix || path.startsWith('$prefix/'),
+  );
 
   /// Evaluates guard rules in strict priority order. Returns `null` when
   /// the computed target already matches [currentPath] (anti-loop guarantee).

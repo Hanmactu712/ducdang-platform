@@ -24,8 +24,10 @@ class VnPayGatewayAdapter implements WebPaymentGatewayAdapter {
     PaymentOrder order,
   ) async {
     final rawUrl = order.rawGatewayPayload['checkoutUrl'] as String?;
-    final validated =
-        GatewayRedirectValidator.validate(rawUrl, redirectAllowList);
+    final validated = GatewayRedirectValidator.validate(
+      rawUrl,
+      redirectAllowList,
+    );
     if (validated == null) {
       return const Result.error(
         PaymentFailure(
@@ -69,8 +71,10 @@ class SePayGatewayAdapter implements WebPaymentGatewayAdapter {
     final payload = order.rawGatewayPayload;
     final rawUrl = payload['checkoutUrl'] as String?;
     if (rawUrl != null && rawUrl.trim().isNotEmpty) {
-      final validated =
-          GatewayRedirectValidator.validate(rawUrl, redirectAllowList);
+      final validated = GatewayRedirectValidator.validate(
+        rawUrl,
+        redirectAllowList,
+      );
       if (validated == null) {
         return const Result.error(
           PaymentFailure(
@@ -136,8 +140,10 @@ class StripeGatewayAdapter implements WebPaymentGatewayAdapter {
     PaymentOrder order,
   ) async {
     final rawUrl = order.rawGatewayPayload['checkoutUrl'] as String?;
-    final validated =
-        GatewayRedirectValidator.validate(rawUrl, redirectAllowList);
+    final validated = GatewayRedirectValidator.validate(
+      rawUrl,
+      redirectAllowList,
+    );
     if (validated == null) {
       return const Result.error(
         PaymentFailure(

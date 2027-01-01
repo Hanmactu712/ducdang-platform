@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:meta/meta.dart';
+
 import '../../../../core.dart';
 
 import 'payment_entities.dart';
@@ -107,16 +108,16 @@ class IapStoreProduct extends Equatable {
 
   @override
   List<Object?> get props => [
-        productId,
-        title,
-        description,
-        productType,
-        localizedPriceDisplay,
-        currencyCode,
-        billingPeriod,
-        autoRenewalDisclosure,
-        managementUrl,
-      ];
+    productId,
+    title,
+    description,
+    productType,
+    localizedPriceDisplay,
+    currencyCode,
+    billingPeriod,
+    autoRenewalDisclosure,
+    managementUrl,
+  ];
 }
 
 /// Purchase receipt submitted to [IapReceiptVerificationPort].
@@ -153,13 +154,13 @@ class IapPurchaseReceipt extends Equatable {
 
   @override
   List<Object?> get props => [
-        platform,
-        productId,
-        transactionId,
-        originalTransactionId,
-        verificationData,
-        status,
-      ];
+    platform,
+    productId,
+    transactionId,
+    originalTransactionId,
+    verificationData,
+    status,
+  ];
 }
 
 /// Server verification result returned by [IapReceiptVerificationPort].

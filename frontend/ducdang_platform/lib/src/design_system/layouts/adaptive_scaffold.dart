@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'breakpoints.dart';
 import 'responsive_layout_builder.dart';
@@ -187,7 +187,7 @@ class AdaptiveScaffold extends StatelessWidget {
                 Expanded(
                   child: Column(
                     children: [
-                      if (appBar != null) appBar,
+                      ?appBar,
                       Expanded(child: body),
                     ],
                   ),

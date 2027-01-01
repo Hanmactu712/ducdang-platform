@@ -6,35 +6,35 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('TokenRefreshCoordinator', () {
-    test('deduplicates 5 concurrent force-refresh calls to exactly 1 fetch',
-        () async {
-      var fetchCount = 0;
-      final now = DateTime.utc(2026, 12, 27, 12);
-      final coordinator = TokenRefreshCoordinator(
-        clock: () => now,
-        fetcher: ({required bool forceRefresh}) async {
-          fetchCount++;
-          await Future<void>.delayed(const Duration(milliseconds: 20));
-          return TokenMetadata(
-            token: 'tok-$fetchCount',
-            expirationTime: now.add(const Duration(hours: 1)),
-          );
-        },
-      );
-
-      final results = await Future.wait([
-        for (var i = 0; i < 5; i++)
-          coordinator.getFreshToken(forceRefresh: true),
-      ]);
-
-      expect(fetchCount, 1);
-      expect(results, everyElement('tok-1'));
-      coordinator.dispose();
-    });
-
     test(
-        'external cross-tab sign-out cancels in-flight session and never resurrects stale token',
-        () async {
+      'deduplicates 5 concurrent force-refresh calls to exactly 1 fetch',
+      () async {
+        var fetchCount = 0;
+        final now = DateTime.utc(2026, 12, 27, 12);
+        final coordinator = TokenRefreshCoordinator(
+          clock: () => now,
+          fetcher: ({required bool forceRefresh}) async {
+            fetchCount++;
+            await Future<void>.delayed(const Duration(milliseconds: 20));
+            return TokenMetadata(
+              token: 'tok-$fetchCount',
+              expirationTime: now.add(const Duration(hours: 1)),
+            );
+          },
+        );
+
+        final results = await Future.wait([
+          for (var i = 0; i < 5; i++)
+            coordinator.getFreshToken(forceRefresh: true),
+        ]);
+
+        expect(fetchCount, 1);
+        expect(results, everyElement('tok-1'));
+        coordinator.dispose();
+      },
+    );
+
+    test('external cross-tab sign-out cancels in-flight session and never resurrects stale token', () async {
       var revoked = false;
       final vault = InMemorySecureStorageVault();
       await vault.write('auth_token', 'old-tok');

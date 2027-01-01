@@ -3,8 +3,8 @@ import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:ducdang_platform/core.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 class _FakeTokenRefresher implements TokenRefresher {
   @override
@@ -16,9 +16,7 @@ class _FakeTokenRefresher implements TokenRefresher {
 }
 
 void main() {
-  test(
-      'Result, IdempotencyKey, Debouncer, PagedResult, and AppException work cleanly',
-      () async {
+  test('Result, IdempotencyKey, Debouncer, PagedResult, and AppException work cleanly', () async {
     const ok = Result<int, String>.ok(42);
     const err = Result<int, String>.error('boom');
     expect(ok.isOk, isTrue);
@@ -47,9 +45,7 @@ void main() {
     expect(ex.toString(), contains('E'));
   });
 
-  test(
-      'Logging, monitoring sinks, observers, config, storage, and problem details',
-      () async {
+  test('Logging, monitoring sinks, observers, config, storage, and problem details', () async {
     final logger = PlatformLogger(sinks: const [ConsoleLogSink()]);
     final monSink = ConsoleMonitoringSink(logger);
     await monSink.recordError('err', StackTrace.current);
@@ -112,13 +108,14 @@ void main() {
     final routeDef = PlatformRouteDefinition(
       path: '/x',
       name: 'x',
-      pageBuilder: (_, __) => const SizedBox.shrink(),
+      pageBuilder: (_, _) => const SizedBox.shrink(),
     );
     expect(routeDef.path, '/x');
   });
 
-  testWidgets('DeferredRouteGate and StartupInteractiveMarker render cleanly',
-      (tester) async {
+  testWidgets('DeferredRouteGate and StartupInteractiveMarker render cleanly', (
+    tester,
+  ) async {
     final tracker = StartupPerformanceTracker();
     await tester.pumpWidget(
       MaterialApp(

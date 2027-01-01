@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+
 import '../../../core.dart';
 
 /// Declarative route module contributing inbox, preferences, and connected
@@ -35,22 +36,22 @@ class NotificationsRouteModule implements PlatformRouteModule {
 
   @override
   List<PlatformRouteDefinition> get routes => [
-        PlatformRouteDefinition(
-          path: inboxPath,
-          name: 'notifications_inbox',
-          pageBuilder: (context, _) => inboxBuilder(context),
-        ),
-        if (preferencesBuilder != null)
-          PlatformRouteDefinition(
-            path: preferencesPath,
-            name: 'notifications_preferences',
-            pageBuilder: (context, _) => preferencesBuilder!(context),
-          ),
-        if (devicesBuilder != null)
-          PlatformRouteDefinition(
-            path: devicesPath,
-            name: 'notifications_devices',
-            pageBuilder: (context, _) => devicesBuilder!(context),
-          ),
-      ];
+    PlatformRouteDefinition(
+      path: inboxPath,
+      name: 'notifications_inbox',
+      pageBuilder: (context, _) => inboxBuilder(context),
+    ),
+    if (preferencesBuilder != null)
+      PlatformRouteDefinition(
+        path: preferencesPath,
+        name: 'notifications_preferences',
+        pageBuilder: (context, _) => preferencesBuilder!(context),
+      ),
+    if (devicesBuilder != null)
+      PlatformRouteDefinition(
+        path: devicesPath,
+        name: 'notifications_devices',
+        pageBuilder: (context, _) => devicesBuilder!(context),
+      ),
+  ];
 }

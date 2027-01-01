@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../../core.dart';
 
 import '../domain/notification_entities.dart';
@@ -29,40 +30,40 @@ class NotificationPreferencesView extends StatelessWidget {
   Widget build(BuildContext context) {
     return switch (state.status) {
       AsyncStatus.initial || AsyncStatus.loading => const Center(
-          child: CircularProgressIndicator(),
-        ),
+        child: CircularProgressIndicator(),
+      ),
       AsyncStatus.empty => const Center(
-          child: Text('No notification preferences configured.'),
-        ),
+        child: Text('No notification preferences configured.'),
+      ),
       AsyncStatus.failure => Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(state.errorMessage ?? 'Unable to load preferences.'),
-              const SizedBox(height: 8),
-              FilledButton(onPressed: onRetry, child: const Text('Retry')),
-            ],
-          ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(state.errorMessage ?? 'Unable to load preferences.'),
+            const SizedBox(height: 8),
+            FilledButton(onPressed: onRetry, child: const Text('Retry')),
+          ],
         ),
+      ),
       AsyncStatus.success => Builder(
-          builder: (context) {
-            final grouped = <String, List<NotificationPreference>>{};
-            for (final pref in state.data ?? const <NotificationPreference>[]) {
-              grouped.putIfAbsent(pref.categoryKey, () => []).add(pref);
-            }
-            return ListView(
-              padding: const EdgeInsets.all(16),
-              children: [
-                for (final entry in grouped.entries)
-                  NotificationCategoryTile(
-                    categoryTitle: entry.key,
-                    preferences: entry.value,
-                    onToggle: onToggle,
-                  ),
-              ],
-            );
-          },
-        ),
+        builder: (context) {
+          final grouped = <String, List<NotificationPreference>>{};
+          for (final pref in state.data ?? const <NotificationPreference>[]) {
+            grouped.putIfAbsent(pref.categoryKey, () => []).add(pref);
+          }
+          return ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              for (final entry in grouped.entries)
+                NotificationCategoryTile(
+                  categoryTitle: entry.key,
+                  preferences: entry.value,
+                  onToggle: onToggle,
+                ),
+            ],
+          );
+        },
+      ),
     };
   }
 }

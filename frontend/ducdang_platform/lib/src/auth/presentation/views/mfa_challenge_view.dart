@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../../../components.dart';
 
 import '../../domain/entities/auth_entities.dart';
@@ -57,8 +58,9 @@ class _MfaChallengeViewState extends State<MfaChallengeView> {
 
   @override
   Widget build(BuildContext context) {
-    final selected =
-        widget.enrolledFactors.where((f) => f.uid == _selectedUid).firstOrNull;
+    final selected = widget.enrolledFactors
+        .where((f) => f.uid == _selectedUid)
+        .firstOrNull;
     return Padding(
       padding: const EdgeInsets.all(24),
       child: Column(

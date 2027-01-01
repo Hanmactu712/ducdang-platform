@@ -27,9 +27,12 @@ dependencies:
 `ducdang_platform` ships committed generated localizations (`synthetic-package: false`). You never need to run `gen-l10n`.
 
 ```dart
+import 'package:cupertino_ui/cupertino_ui.dart'
+    show GlobalCupertinoLocalizations;
 import 'package:ducdang_platform/ducdang_platform.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
+import 'package:material_ui/material_ui.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});

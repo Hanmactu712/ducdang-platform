@@ -15,9 +15,9 @@ class MethodChannelScreenProtectionService implements ScreenProtectionService {
   MethodChannelScreenProtectionService({
     this.config = const ScreenProtectionConfig(),
     bool? isWebOverride,
-  })  : _methodChannel = MethodChannel(config.methodChannelName),
-        _eventChannel = EventChannel(config.eventChannelName),
-        _isWeb = isWebOverride ?? kIsWeb;
+  }) : _methodChannel = MethodChannel(config.methodChannelName),
+       _eventChannel = EventChannel(config.eventChannelName),
+       _isWeb = isWebOverride ?? kIsWeb;
 
   /// Active native channel name configuration.
   final ScreenProtectionConfig config;
@@ -47,8 +47,8 @@ class MethodChannelScreenProtectionService implements ScreenProtectionService {
           .receiveBroadcastStream()
           .map((event) => event == true)
           .handleError((Object _) {
-        // Ignore MissingPluginException or unsupported capture listeners cleanly.
-      });
+            // Ignore MissingPluginException or unsupported capture listeners cleanly.
+          });
     } on MissingPluginException {
       return const Stream<bool>.empty();
     }

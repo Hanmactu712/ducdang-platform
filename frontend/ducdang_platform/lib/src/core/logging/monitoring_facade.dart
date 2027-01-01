@@ -16,9 +16,8 @@ class MonitoringFacade {
   /// Creates a [MonitoringFacade].
   MonitoringFacade({
     required List<MonitoringSink> sinks,
-    ClockProvider clock = defaultSystemClock,
-  })  : _sinks = List<MonitoringSink>.unmodifiable(sinks),
-        _clock = clock;
+    this._clock = defaultSystemClock,
+  }) : _sinks = List<MonitoringSink>.unmodifiable(sinks);
 
   final List<MonitoringSink> _sinks;
   final ClockProvider _clock;

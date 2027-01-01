@@ -29,10 +29,10 @@ void main() {
     test('PlatformLogger writes sanitized entries to RingBufferLogSink', () {
       final sink = RingBufferLogSink(capacity: 2);
       PlatformLogger(
-        name: 'test',
-        sinks: [sink],
-        clock: () => DateTime.utc(2026, 12, 27),
-      )
+          name: 'test',
+          sinks: [sink],
+          clock: () => DateTime.utc(2026, 12, 27),
+        )
         ..info('Login for user@example.com')
         ..warning('Retry 1')
         ..error('Failure Bearer eyJaaa.bbb.ccc');

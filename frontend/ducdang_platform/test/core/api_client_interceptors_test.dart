@@ -28,15 +28,12 @@ class _StubAdapter implements HttpClientAdapter {
     RequestOptions options,
     Stream<Uint8List>? requestStream,
     Future<void>? cancelFuture,
-  ) =>
-      handler(options);
+  ) => handler(options);
 }
 
 void main() {
   group('ApiClient interceptors & SSE', () {
-    test(
-        'injects Bearer, traceparent, X-Correlation-Id, X-Client-Platform, Idempotency-Key',
-        () async {
+    test('injects Bearer, traceparent, X-Correlation-Id, X-Client-Platform, Idempotency-Key', () async {
       RequestOptions? captured;
       final client = ApiClient(
         baseUrl: 'https://api.example.com',
@@ -105,20 +102,22 @@ void main() {
       expect(events.last.data, 'world');
     });
 
-    test('maps RFC 7807 ProblemDetails and SyncFreshnessStore waits cleanly',
-        () async {
-      final details = ProblemDetails.fromJson(const {
-        'title': 'Bad Request',
-        'status': 400,
-        'errorCode': 'VALIDATION_ERROR',
-        'detail': 'Invalid input',
-      });
-      expect(details.errorCode, 'VALIDATION_ERROR');
-      expect(details.status, 400);
+    test(
+      'maps RFC 7807 ProblemDetails and SyncFreshnessStore waits cleanly',
+      () async {
+        final details = ProblemDetails.fromJson(const {
+          'title': 'Bad Request',
+          'status': 400,
+          'errorCode': 'VALIDATION_ERROR',
+          'detail': 'Invalid input',
+        });
+        expect(details.errorCode, 'VALIDATION_ERROR');
+        expect(details.status, 400);
 
-      final store = SyncFreshnessStore()..recordMutation();
-      await store.waitIfStale(const Duration(milliseconds: 5));
-      expect(store.lastMutationUtc, isNotNull);
-    });
+        final store = SyncFreshnessStore()..recordMutation();
+        await store.waitIfStale(const Duration(milliseconds: 5));
+        expect(store.lastMutationUtc, isNotNull);
+      },
+    );
   });
 }

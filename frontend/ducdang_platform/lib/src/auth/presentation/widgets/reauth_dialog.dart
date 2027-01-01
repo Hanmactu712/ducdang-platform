@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../../../components.dart';
 
 /// Modal dialog prompting recent re-authentication before sensitive security
@@ -9,8 +10,7 @@ class ReauthDialog extends StatelessWidget {
   const ReauthDialog({
     required this.onReauthenticate,
     this.title = 'Confirm your identity',
-    this.message =
-        'For your security, please sign in again before changing two-factor settings.',
+    this.message = 'For your security, please sign in again before changing two-factor settings.',
     this.confirmLabel = 'Re-authenticate',
     this.cancelLabel = 'Cancel',
     super.key,

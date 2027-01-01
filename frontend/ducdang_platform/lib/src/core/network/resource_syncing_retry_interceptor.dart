@@ -67,7 +67,8 @@ class ResourceSyncingRetryInterceptor extends Interceptor {
     }
 
     final isTransient = status == 503 || status == 504;
-    final isSafeMethod = options.method.toUpperCase() == 'GET' ||
+    final isSafeMethod =
+        options.method.toUpperCase() == 'GET' ||
         options.method.toUpperCase() == 'HEAD';
     if (isTransient && isSafeMethod && attempts < maxRetries) {
       options.extra[_retriedKey] = attempts + 1;

@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../../core.dart';
 
 /// Built-in supported languages for `ducdang_platform/design_system.dart`.
@@ -45,7 +46,7 @@ class LocaleState extends Equatable {
 class LocaleCubit extends SafeCubit<LocaleState> {
   /// Creates a [LocaleCubit].
   LocaleCubit({SupportedLanguage initialLanguage = SupportedLanguage.english})
-      : super(LocaleState(language: initialLanguage));
+    : super(LocaleState(language: initialLanguage));
 
   /// Updates the active UI language.
   void setLanguage(SupportedLanguage language) =>

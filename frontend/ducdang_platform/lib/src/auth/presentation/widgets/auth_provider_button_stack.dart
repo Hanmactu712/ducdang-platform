@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../../../components.dart';
 
 import '../../domain/entities/auth_entities.dart';
@@ -56,18 +57,16 @@ class AuthProviderButtonStack extends StatelessWidget {
   }
 
   String _labelFor(AuthProviderType provider) => switch (provider) {
-        AuthProviderType.google => 'Continue with Google',
-        AuthProviderType.facebook => 'Continue with Facebook',
-        AuthProviderType.apple => 'Continue with Apple',
-        AuthProviderType.emailPassword || AuthProviderType.anonymous => '',
-      };
+    AuthProviderType.google => 'Continue with Google',
+    AuthProviderType.facebook => 'Continue with Facebook',
+    AuthProviderType.apple => 'Continue with Apple',
+    AuthProviderType.emailPassword || AuthProviderType.anonymous => '',
+  };
 
   IconData _iconFor(AuthProviderType provider) => switch (provider) {
-        AuthProviderType.google => Icons.g_mobiledata,
-        AuthProviderType.facebook => Icons.facebook,
-        AuthProviderType.apple => Icons.apple,
-        AuthProviderType.emailPassword ||
-        AuthProviderType.anonymous =>
-          Icons.login,
-      };
+    AuthProviderType.google => Icons.g_mobiledata,
+    AuthProviderType.facebook => Icons.facebook,
+    AuthProviderType.apple => Icons.apple,
+    AuthProviderType.emailPassword || AuthProviderType.anonymous => Icons.login,
+  };
 }

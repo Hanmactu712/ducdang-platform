@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Per-route redirect guard evaluated before building a destination.
 ///
@@ -96,7 +96,7 @@ class PlatformRouteDefinition {
 
   /// Builder invoked after parameter validation succeeds.
   final Widget Function(BuildContext context, PlatformValidatedRouteData data)
-      pageBuilder;
+  pageBuilder;
 
   /// When `true`, route bypasses auth, 2FA, pending-deletion, and inactivity-lock guards.
   final bool isPublicLegalRoute;
@@ -125,8 +125,9 @@ class PlatformRouteDefinition {
     Map<String, String> queryParameters = const <String, String>{},
   }) {
     var resolvedPath = path;
-    resolvedPath =
-        resolvedPath.replaceAllMapped(RegExp(':([A-Za-z0-9_]+)'), (m) {
+    resolvedPath = resolvedPath.replaceAllMapped(RegExp(':([A-Za-z0-9_]+)'), (
+      m,
+    ) {
       final key = m.group(1)!;
       final raw = pathParameters[key];
       if (raw == null || raw.isEmpty) {

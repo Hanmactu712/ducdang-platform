@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../../../components.dart';
 
 import '../../domain/entities/payment_entities.dart';
@@ -33,8 +34,9 @@ class _B2bInvoiceFieldsState extends State<B2bInvoiceFields> {
   void initState() {
     super.initState();
     _taxCode = TextEditingController(text: widget.initialValue?.taxCode ?? '');
-    _legalName =
-        TextEditingController(text: widget.initialValue?.legalName ?? '');
+    _legalName = TextEditingController(
+      text: widget.initialValue?.legalName ?? '',
+    );
     _address = TextEditingController(
       text: widget.initialValue?.registeredAddress ?? '',
     );

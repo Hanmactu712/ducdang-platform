@@ -2,16 +2,16 @@ import 'package:ducdang_platform/compliance_vn.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 LegalEntityProfile _validEntity({Uri? verificationUrl}) => LegalEntityProfile(
-      legalName: 'Example LLC',
-      enterpriseCode: '0123456789',
-      issuedDate: '2026-01-01',
-      issuingAuthority: 'DPI HCMC',
-      registeredAddress: '123 Test St, HCMC',
-      hotline: '+842800000000',
-      supportEmail: 'support@example.invalid',
-      copyrightHolder: 'Example LLC',
-      moitVerificationUrl: verificationUrl,
-    );
+  legalName: 'Example LLC',
+  enterpriseCode: '0123456789',
+  issuedDate: '2026-01-01',
+  issuingAuthority: 'DPI HCMC',
+  registeredAddress: '123 Test St, HCMC',
+  hotline: '+842800000000',
+  supportEmail: 'support@example.invalid',
+  copyrightHolder: 'Example LLC',
+  moitVerificationUrl: verificationUrl,
+);
 
 void main() {
   group('MoitConfigValidator', () {
@@ -27,9 +27,7 @@ void main() {
       );
     });
 
-    test(
-        'pendingReview validates all entity fields and 7 disclosures without verification URL',
-        () {
+    test('pendingReview validates all entity fields and 7 disclosures without verification URL', () {
       expect(
         () => MoitConfigValidator.validate(
           mode: MoitComplianceMode.pendingReview,
@@ -68,8 +66,9 @@ void main() {
         () => MoitConfigValidator.validate(
           mode: MoitComplianceMode.approved,
           entity: _validEntity(
-            verificationUrl:
-                Uri.parse('https://online.gov.vn/Home/WebDetails/12345'),
+            verificationUrl: Uri.parse(
+              'https://online.gov.vn/Home/WebDetails/12345',
+            ),
           ),
           availableDisclosures: DisclosureType.values.toSet(),
           isDebugBuild: false,
@@ -80,9 +79,7 @@ void main() {
   });
 
   group('RemoteCmsPolicyDocumentProvider & store-safe fallback', () {
-    test(
-        'rejects non-HTTPS or non-allow-listed origin and falls back to bundled asset',
-        () async {
+    test('rejects non-HTTPS or non-allow-listed origin and falls back to bundled asset', () async {
       final bundled = BundledPolicyDocumentProvider(
         loader: (type, localeCode, storeSafeMobile) async => PolicyDocument(
           type: type,

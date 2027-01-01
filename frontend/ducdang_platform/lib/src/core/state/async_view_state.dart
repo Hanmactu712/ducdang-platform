@@ -49,13 +49,12 @@ class AsyncViewState<T> extends Equatable {
     String? errorCode,
     String? errorMessage,
     bool clearError = false,
-  }) =>
-      AsyncViewState<T>(
-        status: status ?? this.status,
-        data: data ?? this.data,
-        errorCode: clearError ? null : (errorCode ?? this.errorCode),
-        errorMessage: clearError ? null : (errorMessage ?? this.errorMessage),
-      );
+  }) => AsyncViewState<T>(
+    status: status ?? this.status,
+    data: data ?? this.data,
+    errorCode: clearError ? null : (errorCode ?? this.errorCode),
+    errorMessage: clearError ? null : (errorMessage ?? this.errorMessage),
+  );
 
   @override
   List<Object?> get props => [status, data, errorCode, errorMessage];

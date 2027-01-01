@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+
 import '../../../../core.dart';
 
 import '../../domain/entities/payment_entities.dart';
@@ -42,9 +43,8 @@ class OrderTrackingState extends Equatable {
 ///
 class OrderTrackingCubit extends SafeCubit<OrderTrackingState> {
   /// Creates an [OrderTrackingCubit].
-  OrderTrackingCubit({required PaymentRepository repository})
-      : _repository = repository,
-        super(const OrderTrackingState());
+  OrderTrackingCubit({required this._repository})
+    : super(const OrderTrackingState());
 
   final PaymentRepository _repository;
 

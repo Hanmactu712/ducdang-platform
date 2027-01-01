@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../../core.dart';
 
 import '../domain/notification_entities.dart';
@@ -40,59 +41,59 @@ class NotificationCenterPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     return switch (state.status) {
       AsyncStatus.initial || AsyncStatus.loading => const Center(
-          child: CircularProgressIndicator(),
-        ),
+        child: CircularProgressIndicator(),
+      ),
       AsyncStatus.empty => const Center(
-          child: Text('You are all caught up.'),
-        ),
+        child: Text('You are all caught up.'),
+      ),
       AsyncStatus.failure => Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(state.errorMessage ?? 'Unable to load notifications.'),
-              const SizedBox(height: 8),
-              FilledButton(onPressed: onRetry, child: const Text('Retry')),
-            ],
-          ),
-        ),
-      AsyncStatus.success => Column(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
           children: [
-            if (onMarkAllRead != null)
-              Align(
-                alignment: Alignment.centerRight,
-                child: TextButton(
-                  onPressed: onMarkAllRead,
-                  child: const Text('Mark all read'),
-                ),
-              ),
-            Expanded(
-              child: ListView.builder(
-                itemCount: state.data?.length ?? 0,
-                itemBuilder: (context, index) {
-                  final item = state.data![index];
-                  return ListTile(
-                    leading: Icon(
-                      item.isRead
-                          ? Icons.notifications_none
-                          : Icons.notifications_active,
-                    ),
-                    title: Text(item.title),
-                    subtitle: Text(item.body),
-                    onTap: () {
-                      if (!item.isRead) onMarkRead(item.id);
-                      onOpenItem?.call(item);
-                    },
-                    trailing: IconButton(
-                      tooltip: 'Delete notification',
-                      icon: const Icon(Icons.delete_outline),
-                      onPressed: () => onDelete(item.id),
-                    ),
-                  );
-                },
-              ),
-            ),
+            Text(state.errorMessage ?? 'Unable to load notifications.'),
+            const SizedBox(height: 8),
+            FilledButton(onPressed: onRetry, child: const Text('Retry')),
           ],
         ),
+      ),
+      AsyncStatus.success => Column(
+        children: [
+          if (onMarkAllRead != null)
+            Align(
+              alignment: Alignment.centerRight,
+              child: TextButton(
+                onPressed: onMarkAllRead,
+                child: const Text('Mark all read'),
+              ),
+            ),
+          Expanded(
+            child: ListView.builder(
+              itemCount: state.data?.length ?? 0,
+              itemBuilder: (context, index) {
+                final item = state.data![index];
+                return ListTile(
+                  leading: Icon(
+                    item.isRead
+                        ? Icons.notifications_none
+                        : Icons.notifications_active,
+                  ),
+                  title: Text(item.title),
+                  subtitle: Text(item.body),
+                  onTap: () {
+                    if (!item.isRead) onMarkRead(item.id);
+                    onOpenItem?.call(item);
+                  },
+                  trailing: IconButton(
+                    tooltip: 'Delete notification',
+                    icon: const Icon(Icons.delete_outline),
+                    onPressed: () => onDelete(item.id),
+                  ),
+                );
+              },
+            ),
+          ),
+        ],
+      ),
     };
   }
 }

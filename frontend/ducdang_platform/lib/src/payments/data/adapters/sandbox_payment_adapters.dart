@@ -11,8 +11,7 @@ import '../../domain/services/gateway_and_repository.dart';
 ///
 class SandboxPaymentRepository implements PaymentRepository {
   /// Creates a [SandboxPaymentRepository].
-  SandboxPaymentRepository({ClockProvider clock = defaultSystemClock})
-      : _clock = clock;
+  SandboxPaymentRepository({this._clock = defaultSystemClock});
 
   final ClockProvider _clock;
   final Map<String, PaymentOrder> _orders = <String, PaymentOrder>{};
@@ -39,8 +38,10 @@ class SandboxPaymentRepository implements PaymentRepository {
       currencyCode: unit.currencyCode,
       scale: unit.scale,
     );
-    final zero =
-        Money.zero(currencyCode: unit.currencyCode, scaleOverride: unit.scale);
+    final zero = Money.zero(
+      currencyCode: unit.currencyCode,
+      scaleOverride: unit.scale,
+    );
     return Result.ok(
       OrderQuote(
         quoteId: 'qt-$_nextNumber',
@@ -126,8 +127,7 @@ class SandboxPaymentRepository implements PaymentRepository {
   Future<Result<List<PaymentOrder>, PaymentFailure>> getOrderHistory({
     int page = 1,
     int pageSize = 20,
-  }) async =>
-      Result.ok(List<PaymentOrder>.unmodifiable(_orders.values));
+  }) async => Result.ok(List<PaymentOrder>.unmodifiable(_orders.values));
 
   @override
   Future<Result<PaymentOrder, PaymentFailure>> cancelPendingOrder(
@@ -209,22 +209,19 @@ class SandboxIapStoreAdapter
   @override
   Future<Result<List<IapStoreProduct>, PaymentFailure>> loadProducts(
     Set<String> productIds,
-  ) async =>
-      Result.ok([
-        IapStoreProduct(
-          productId: productIds.isNotEmpty ? productIds.first : 'pro_monthly',
-          title: 'Pro Monthly (Sandbox)',
-          description: 'Sandbox auto-renewing subscription.',
-          productType: IapProductType.subscription,
-          localizedPriceDisplay: r'$9.99',
-          currencyCode: 'USD',
-          billingPeriod: 'month',
-          autoRenewalDisclosure:
-              'Auto-renews monthly until cancelled at least 24 hours before renewal.',
-          managementUrl:
-              Uri.parse('https://apps.apple.com/account/subscriptions'),
-        ),
-      ]);
+  ) async => Result.ok([
+    IapStoreProduct(
+      productId: productIds.isNotEmpty ? productIds.first : 'pro_monthly',
+      title: 'Pro Monthly (Sandbox)',
+      description: 'Sandbox auto-renewing subscription.',
+      productType: IapProductType.subscription,
+      localizedPriceDisplay: r'$9.99',
+      currencyCode: 'USD',
+      billingPeriod: 'month',
+      autoRenewalDisclosure: 'Auto-renews monthly until cancelled at least 24 hours before renewal.',
+      managementUrl: Uri.parse('https://apps.apple.com/account/subscriptions'),
+    ),
+  ]);
 
   @override
   Future<Result<void, PaymentFailure>> buyProduct(
@@ -252,13 +249,12 @@ class SandboxIapStoreAdapter
   @override
   Future<Result<IapVerificationResult, PaymentFailure>> verifyReceipt(
     IapPurchaseReceipt receipt,
-  ) async =>
-      const Result.ok(
-        IapVerificationResult(
-          outcome: IapVerificationOutcome.verified,
-          orderId: 'iap-ord-1',
-        ),
-      );
+  ) async => const Result.ok(
+    IapVerificationResult(
+      outcome: IapVerificationOutcome.verified,
+      orderId: 'iap-ord-1',
+    ),
+  );
 
   /// Disposes stream resources.
   Future<void> dispose() => _purchases.close();

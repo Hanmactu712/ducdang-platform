@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Badge indicating a notification category is mandatory and cannot be muted.
 ///
@@ -26,8 +26,8 @@ class MandatoryCategoryBadge extends StatelessWidget {
         child: Text(
           label,
           style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                color: scheme.onSecondaryContainer,
-              ),
+            color: scheme.onSecondaryContainer,
+          ),
         ),
       ),
     );

@@ -72,8 +72,9 @@ abstract final class PiiSanitizer {
           lowerKey.contains('private_key')) {
         result[entry.key] = _redacted;
       } else if (entry.value is Map<String, Object?>) {
-        result[entry.key] =
-            sanitizeAttributes(entry.value! as Map<String, Object?>);
+        result[entry.key] = sanitizeAttributes(
+          entry.value! as Map<String, Object?>,
+        );
       } else if (entry.value is List<Object?>) {
         result[entry.key] = (entry.value! as List<Object?>)
             .map((e) => e is String ? sanitizeText(e) : e)

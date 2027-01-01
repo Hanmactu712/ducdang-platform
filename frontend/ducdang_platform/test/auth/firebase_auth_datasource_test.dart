@@ -62,9 +62,7 @@ void main() {
     await tokenStream.close();
   });
 
-  test(
-      'signs in/up with email, anon, password reset, email verification, and sign out',
-      () async {
+  test('signs in/up with email, anon, password reset, email verification, and sign out', () async {
     when(
       () => mockAuth.signInWithEmailAndPassword(
         email: 'alice@example.com',
@@ -111,9 +109,7 @@ void main() {
     await sub.cancel();
   });
 
-  test(
-      'maps FirebaseAuthException codes across password reset and unenroll/MFA guard paths',
-      () async {
+  test('maps FirebaseAuthException codes across password reset and unenroll/MFA guard paths', () async {
     when(() => mockAuth.sendPasswordResetEmail(email: 'rl@example.com'))
         .thenThrow(fb.FirebaseAuthException(code: 'too-many-requests'));
     final rl = await ds.sendPasswordResetEmail('rl@example.com');
@@ -127,8 +123,7 @@ void main() {
     expect((await ds.unenrollFactor('x')).isError, isTrue);
   });
 
-  test('covers federated sign-in, linking, and FirebaseAuthException mappings',
-      () async {
+  test('covers federated sign-in, linking, and FirebaseAuthException mappings', () async {
     when(() => mockAuth.signInWithPopup(any()))
         .thenAnswer((_) async => mockCred);
     when(() => mockAuth.signInWithProvider(any()))

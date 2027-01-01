@@ -5,8 +5,9 @@ import 'package:integration_test/integration_test.dart';
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('boots sample home and opens public /legal/terms route',
-      (tester) async {
+  testWidgets('boots sample home and opens public /legal/terms route', (
+    tester,
+  ) async {
     await tester.pumpWidget(const SampleApp());
     await tester.pumpAndSettle();
 

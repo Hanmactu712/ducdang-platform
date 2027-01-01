@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:firebase_auth/firebase_auth.dart' as fb;
 import 'package:flutter/foundation.dart' show kIsWeb;
+
 import '../../../../core.dart';
 
 import '../../domain/entities/auth_entities.dart';
@@ -315,9 +316,9 @@ class FirebaseAuthDatasource implements AuthRepository {
       final secret = setup.sessionHandle as fb.TotpSecret;
       final assertion =
           await fb.TotpMultiFactorGenerator.getAssertionForEnrollment(
-        secret,
-        code,
-      );
+            secret,
+            code,
+          );
       await user.multiFactor.enroll(assertion, displayName: 'Authenticator');
       return const Result.ok(
         MfaFactorInfo(
@@ -584,8 +585,7 @@ class FirebaseAuthDatasource implements AuthRepository {
         AuthProviderType.google => fb.GoogleAuthProvider(),
         AuthProviderType.facebook => fb.FacebookAuthProvider(),
         AuthProviderType.apple => fb.AppleAuthProvider(),
-        AuthProviderType.emailPassword ||
-        AuthProviderType.anonymous =>
+        AuthProviderType.emailPassword || AuthProviderType.anonymous =>
           throw UnsupportedError('Not a federated provider: $provider'),
       };
 
@@ -617,32 +617,31 @@ class FirebaseAuthDatasource implements AuthRepository {
   }
 
   AuthFailure _mapException(fb.FirebaseAuthException e) => switch (e.code) {
-        'invalid-credential' ||
-        'wrong-password' ||
-        'user-not-found' =>
-          const AuthFailure(
-            code: AuthFailureCode.invalidCredentials,
-            message: 'Invalid email or password.',
-          ),
-        'invalid-verification-code' || 'session-expired' => const AuthFailure(
-            code: AuthFailureCode.invalidOtpCode,
-            message: 'Verification code is invalid or expired.',
-          ),
-        'requires-recent-login' => const AuthFailure(
-            code: AuthFailureCode.requiresRecentLogin,
-            message: 'Please re-authenticate before modifying 2FA settings.',
-          ),
-        'too-many-requests' => const AuthFailure(
-            code: AuthFailureCode.rateLimited,
-            message: 'Too many attempts. Please try again later.',
-          ),
-        'network-request-failed' => const AuthFailure(
-            code: AuthFailureCode.networkError,
-            message: 'Network error while communicating with auth service.',
-          ),
-        _ => AuthFailure(
-            code: AuthFailureCode.unknown,
-            message: e.message ?? 'Authentication failed.',
-          ),
-      };
+    'invalid-credential' ||
+    'wrong-password' ||
+    'user-not-found' => const AuthFailure(
+      code: AuthFailureCode.invalidCredentials,
+      message: 'Invalid email or password.',
+    ),
+    'invalid-verification-code' || 'session-expired' => const AuthFailure(
+      code: AuthFailureCode.invalidOtpCode,
+      message: 'Verification code is invalid or expired.',
+    ),
+    'requires-recent-login' => const AuthFailure(
+      code: AuthFailureCode.requiresRecentLogin,
+      message: 'Please re-authenticate before modifying 2FA settings.',
+    ),
+    'too-many-requests' => const AuthFailure(
+      code: AuthFailureCode.rateLimited,
+      message: 'Too many attempts. Please try again later.',
+    ),
+    'network-request-failed' => const AuthFailure(
+      code: AuthFailureCode.networkError,
+      message: 'Network error while communicating with auth service.',
+    ),
+    _ => AuthFailure(
+      code: AuthFailureCode.unknown,
+      message: e.message ?? 'Authentication failed.',
+    ),
+  };
 }

@@ -54,8 +54,9 @@ abstract interface class ScreenProtectionService {
 /// Pure Dart input validators reusable across auth, checkout, and legal forms.
 ///
 abstract final class PlatformInputValidators {
-  static final RegExp _email =
-      RegExp(r'^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$');
+  static final RegExp _email = RegExp(
+    r'^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$',
+  );
   static final RegExp _vnHotline = RegExp(r'^(?:\+84|0)[1-9]\d{7,9}$');
   static final RegExp _vnMst = RegExp(r'^\d{10}(-\d{3})?$');
   static final RegExp _totp = RegExp(r'^\d{6}$');

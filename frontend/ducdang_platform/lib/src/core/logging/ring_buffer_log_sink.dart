@@ -8,7 +8,7 @@ import 'log_sink.dart';
 class RingBufferLogSink implements LogSink {
   /// Creates a [RingBufferLogSink] with maximum [capacity] entries.
   RingBufferLogSink({this.capacity = 200})
-      : assert(capacity > 0, 'capacity must be > 0');
+    : assert(capacity > 0, 'capacity must be > 0');
 
   /// Maximum number of retained entries.
   final int capacity;

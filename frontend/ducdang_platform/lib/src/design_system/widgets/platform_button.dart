@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../design/tokens.dart';
 
@@ -75,33 +75,35 @@ class PlatformButton extends StatelessWidget {
             ],
           );
 
-    const minSize =
-        Size(PlatformSpacing.minTouchTarget, PlatformSpacing.minTouchTarget);
+    const minSize = Size(
+      PlatformSpacing.minTouchTarget,
+      PlatformSpacing.minTouchTarget,
+    );
     final Widget button = switch (variant) {
       PlatformButtonVariant.primary => FilledButton(
-          style: FilledButton.styleFrom(minimumSize: minSize),
-          onPressed: effectiveOnPressed,
-          child: child,
-        ),
+        style: FilledButton.styleFrom(minimumSize: minSize),
+        onPressed: effectiveOnPressed,
+        child: child,
+      ),
       PlatformButtonVariant.secondary => OutlinedButton(
-          style: OutlinedButton.styleFrom(minimumSize: minSize),
-          onPressed: effectiveOnPressed,
-          child: child,
-        ),
+        style: OutlinedButton.styleFrom(minimumSize: minSize),
+        onPressed: effectiveOnPressed,
+        child: child,
+      ),
       PlatformButtonVariant.text => TextButton(
-          style: TextButton.styleFrom(minimumSize: minSize),
-          onPressed: effectiveOnPressed,
-          child: child,
-        ),
+        style: TextButton.styleFrom(minimumSize: minSize),
+        onPressed: effectiveOnPressed,
+        child: child,
+      ),
       PlatformButtonVariant.danger => FilledButton(
-          style: FilledButton.styleFrom(
-            minimumSize: minSize,
-            backgroundColor: scheme.error,
-            foregroundColor: scheme.onError,
-          ),
-          onPressed: effectiveOnPressed,
-          child: child,
+        style: FilledButton.styleFrom(
+          minimumSize: minSize,
+          backgroundColor: scheme.error,
+          foregroundColor: scheme.onError,
         ),
+        onPressed: effectiveOnPressed,
+        child: child,
+      ),
     };
 
     return Semantics(

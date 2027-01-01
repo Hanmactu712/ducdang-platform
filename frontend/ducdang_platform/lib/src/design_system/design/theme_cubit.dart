@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../../core.dart';
 
 /// Immutable theme state managed by [ThemeCubit].
@@ -20,9 +21,9 @@ class ThemeState extends Equatable {
 
   /// Returns a copy with updated fields.
   ThemeState copyWith({ThemeMode? themeMode, Color? seedColor}) => ThemeState(
-        themeMode: themeMode ?? this.themeMode,
-        seedColor: seedColor ?? this.seedColor,
-      );
+    themeMode: themeMode ?? this.themeMode,
+    seedColor: seedColor ?? this.seedColor,
+  );
 
   @override
   List<Object?> get props => [themeMode, seedColor];
@@ -33,7 +34,7 @@ class ThemeState extends Equatable {
 class ThemeCubit extends SafeCubit<ThemeState> {
   /// Creates a [ThemeCubit].
   ThemeCubit({ThemeMode initialMode = ThemeMode.system})
-      : super(ThemeState(themeMode: initialMode));
+    : super(ThemeState(themeMode: initialMode));
 
   /// Updates the active [ThemeMode].
   void setThemeMode(ThemeMode mode) =>

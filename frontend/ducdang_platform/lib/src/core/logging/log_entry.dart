@@ -77,16 +77,16 @@ class LogEntry extends Equatable {
 
   @override
   List<Object?> get props => [
-        timestampUtc,
-        level,
-        message,
-        loggerName,
-        correlationId,
-        traceId,
-        spanId,
-        userId,
-        attributes,
-        error,
-        stackTrace,
-      ];
+    timestampUtc,
+    level,
+    message,
+    loggerName,
+    correlationId,
+    traceId,
+    spanId,
+    userId,
+    attributes,
+    error,
+    stackTrace,
+  ];
 }

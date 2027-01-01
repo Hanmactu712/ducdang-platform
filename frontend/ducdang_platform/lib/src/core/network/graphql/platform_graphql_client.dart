@@ -16,22 +16,21 @@ class PlatformGraphQlClient {
     required this.tokenRefresher,
     required this.clientPlatform,
     String? wsEndpoint,
-    ConnectivityRestoredMonitor? connectivityMonitor,
+    this._connectivityMonitor,
     bool? isDebugBuild,
-  })  : httpEndpoint = SecureTransportPolicy.validateUrl(
-          httpEndpoint,
-          name: 'graphqlHttpEndpoint',
-          isDebugBuild: isDebugBuild,
-          allowWebSocket: false,
-        ),
-        wsEndpoint = wsEndpoint != null
-            ? SecureTransportPolicy.validateUrl(
-                wsEndpoint,
-                name: 'graphqlWsEndpoint',
-                isDebugBuild: isDebugBuild,
-              )
-            : null,
-        _connectivityMonitor = connectivityMonitor {
+  }) : httpEndpoint = SecureTransportPolicy.validateUrl(
+         httpEndpoint,
+         name: 'graphqlHttpEndpoint',
+         isDebugBuild: isDebugBuild,
+         allowWebSocket: false,
+       ),
+       wsEndpoint = wsEndpoint != null
+           ? SecureTransportPolicy.validateUrl(
+               wsEndpoint,
+               name: 'graphqlWsEndpoint',
+               isDebugBuild: isDebugBuild,
+             )
+           : null {
     _connectivitySub = _connectivityMonitor?.onRestored.listen((_) {
       unawaited(triggerReconnect());
     });

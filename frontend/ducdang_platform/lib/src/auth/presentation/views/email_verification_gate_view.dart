@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../../../components.dart';
 
 /// Gate view prompting the user to verify their email address before accessing

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:equatable/equatable.dart';
+
 import '../../../core.dart';
 
 import '../domain/notification_entities.dart';
@@ -29,12 +30,10 @@ class UnreadCountState extends Equatable {
 class UnreadCountCubit extends SafeCubit<UnreadCountState> {
   /// Creates an [UnreadCountCubit].
   UnreadCountCubit({
-    required NotificationRepository repository,
-    required NotificationLiveChannel liveChannel,
+    required this._repository,
+    required this._liveChannel,
     this.pollingInterval = const Duration(seconds: 30),
-  })  : _repository = repository,
-        _liveChannel = liveChannel,
-        super(const UnreadCountState());
+  }) : super(const UnreadCountState());
 
   final NotificationRepository _repository;
   final NotificationLiveChannel _liveChannel;
@@ -57,8 +56,10 @@ class UnreadCountCubit extends SafeCubit<UnreadCountState> {
             return;
           }
           if (event.unreadCountDelta != null) {
-            final next =
-                (state.count + event.unreadCountDelta!).clamp(0, 999999);
+            final next = (state.count + event.unreadCountDelta!).clamp(
+              0,
+              999999,
+            );
             safeEmit(UnreadCountState(count: next));
           } else if (event.kind == NotificationEventKind.created) {
             safeEmit(UnreadCountState(count: state.count + 1));
@@ -110,9 +111,8 @@ class UnreadCountCubit extends SafeCubit<UnreadCountState> {
 class NotificationCenterCubit
     extends SafeCubit<AsyncViewState<List<NotificationItem>>> {
   /// Creates a [NotificationCenterCubit].
-  NotificationCenterCubit({required NotificationRepository repository})
-      : _repository = repository,
-        super(const AsyncViewState<List<NotificationItem>>());
+  NotificationCenterCubit({required this._repository})
+    : super(const AsyncViewState<List<NotificationItem>>());
 
   final NotificationRepository _repository;
   String? _cursor;
@@ -133,8 +133,9 @@ class NotificationCenterCubit
         _hasMore = page.hasMore;
         safeEmit(
           AsyncViewState<List<NotificationItem>>(
-            status:
-                page.items.isEmpty ? AsyncStatus.empty : AsyncStatus.success,
+            status: page.items.isEmpty
+                ? AsyncStatus.empty
+                : AsyncStatus.success,
             data: page.items,
           ),
         );
@@ -197,8 +198,9 @@ class NotificationCenterCubit
   /// Optimistically deletes [notificationId] and rolls back on failure.
   Future<void> delete(String notificationId) async {
     final previous = state.data ?? const <NotificationItem>[];
-    final updated =
-        previous.where((i) => i.id != notificationId).toList(growable: false);
+    final updated = previous
+        .where((i) => i.id != notificationId)
+        .toList(growable: false);
     safeEmit(
       AsyncViewState<List<NotificationItem>>(
         status: updated.isEmpty ? AsyncStatus.empty : AsyncStatus.success,
@@ -224,9 +226,8 @@ class NotificationCenterCubit
 class NotificationPreferencesCubit
     extends SafeCubit<AsyncViewState<List<NotificationPreference>>> {
   /// Creates a [NotificationPreferencesCubit].
-  NotificationPreferencesCubit({required NotificationRepository repository})
-      : _repository = repository,
-        super(const AsyncViewState<List<NotificationPreference>>());
+  NotificationPreferencesCubit({required this._repository})
+    : super(const AsyncViewState<List<NotificationPreference>>());
 
   final NotificationRepository _repository;
 
@@ -270,7 +271,8 @@ class NotificationPreferencesCubit
           status: AsyncStatus.success,
           data: previous
               .map(
-                (p) => p.categoryKey == saved.categoryKey &&
+                (p) =>
+                    p.categoryKey == saved.categoryKey &&
                         p.channelKey == saved.channelKey
                     ? saved
                     : p,
@@ -295,9 +297,8 @@ class NotificationPreferencesCubit
 class ConnectedDevicesCubit
     extends SafeCubit<AsyncViewState<List<ConnectedPushDevice>>> {
   /// Creates a [ConnectedDevicesCubit].
-  ConnectedDevicesCubit({required NotificationRepository repository})
-      : _repository = repository,
-        super(const AsyncViewState<List<ConnectedPushDevice>>());
+  ConnectedDevicesCubit({required this._repository})
+    : super(const AsyncViewState<List<ConnectedPushDevice>>());
 
   final NotificationRepository _repository;
 
@@ -329,8 +330,9 @@ class ConnectedDevicesCubit
   /// Removes [deviceId] optimistically and rolls back on failure.
   Future<void> removeDevice(String deviceId) async {
     final previous = state.data ?? const <ConnectedPushDevice>[];
-    final next =
-        previous.where((d) => d.deviceId != deviceId).toList(growable: false);
+    final next = previous
+        .where((d) => d.deviceId != deviceId)
+        .toList(growable: false);
     safeEmit(
       AsyncViewState<List<ConnectedPushDevice>>(
         status: next.isEmpty ? AsyncStatus.empty : AsyncStatus.success,
@@ -357,18 +359,13 @@ class ConnectedDevicesCubit
 class PushRegistrationCubit extends SafeCubit<String?> {
   /// Creates a [PushRegistrationCubit].
   PushRegistrationCubit({
-    required PushTokenSource tokenSource,
-    required NotificationRepository repository,
-    required NotificationRouteMapper routeMapper,
-    DeferredDeepLinkStore? deferredDeepLinkStore,
-    ForegroundNotificationPresenter? foregroundPresenter,
+    required this._tokenSource,
+    required this._repository,
+    required this._routeMapper,
+    this._deferredDeepLinkStore,
+    this._foregroundPresenter,
     this.webVapidKey,
-  })  : _tokenSource = tokenSource,
-        _repository = repository,
-        _routeMapper = routeMapper,
-        _deferredDeepLinkStore = deferredDeepLinkStore,
-        _foregroundPresenter = foregroundPresenter,
-        super(null);
+  }) : super(null);
 
   final PushTokenSource _tokenSource;
   final NotificationRepository _repository;

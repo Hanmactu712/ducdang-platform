@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+
 import '../../../../core.dart';
 
 import '../../domain/entities/iap_entities.dart';
@@ -33,12 +34,12 @@ class IapState extends Equatable {
 
   @override
   List<Object?> get props => [
-        isAvailable,
-        isLoading,
-        products,
-        lastVerification,
-        failure,
-      ];
+    isAvailable,
+    isLoading,
+    products,
+    lastVerification,
+    failure,
+  ];
 }
 
 /// Cubit managing mobile IAP store loading, purchase/restore, interrupted resume
@@ -47,11 +48,9 @@ class IapState extends Equatable {
 class IapCubit extends SafeCubit<IapState> {
   /// Creates an [IapCubit].
   IapCubit({
-    required IapStoreAdapter storeAdapter,
-    required IapReceiptVerificationPort verificationPort,
-  })  : _storeAdapter = storeAdapter,
-        _verificationPort = verificationPort,
-        super(const IapState()) {
+    required this._storeAdapter,
+    required this._verificationPort,
+  }) : super(const IapState()) {
     trackSubscription(
       _storeAdapter.watchPurchaseUpdates().listen(_onPurchaseUpdate),
     );

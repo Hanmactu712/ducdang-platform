@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Base neutral and accent color tokens for `ducdang_platform/design_system.dart`.
 ///
@@ -74,13 +74,12 @@ class PlatformSemanticColors extends ThemeExtension<PlatformSemanticColors> {
     Color? warning,
     Color? danger,
     Color? info,
-  }) =>
-      PlatformSemanticColors(
-        success: success ?? this.success,
-        warning: warning ?? this.warning,
-        danger: danger ?? this.danger,
-        info: info ?? this.info,
-      );
+  }) => PlatformSemanticColors(
+    success: success ?? this.success,
+    warning: warning ?? this.warning,
+    danger: danger ?? this.danger,
+    info: info ?? this.info,
+  );
 
   @override
   PlatformSemanticColors lerp(

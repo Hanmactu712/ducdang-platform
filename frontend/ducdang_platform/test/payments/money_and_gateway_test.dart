@@ -21,9 +21,7 @@ void main() {
       expect(usdt.minorUnits, 550);
     });
 
-    test(
-        'rejects excess precision, scientific notation, whitespace, and currency mismatch',
-        () {
+    test('rejects excess precision, scientific notation, whitespace, and currency mismatch', () {
       expect(
         () => Money.parseDecimalString('1.234', currencyCode: 'USD'),
         throwsFormatException,
@@ -137,9 +135,7 @@ void main() {
       );
     }
 
-    test(
-        'returns hostedRedirect when checkoutUrl present and directQr when qrPayload present',
-        () async {
+    test('returns hostedRedirect when checkoutUrl present and directQr when qrPayload present', () async {
       const adapter = SePayGatewayAdapter();
       final hosted = await adapter.initiateCheckout(
         orderWith({'checkoutUrl': 'https://pay.sepay.vn/checkout/1'}),

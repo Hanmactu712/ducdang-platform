@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../../../components.dart';
 
 import '../../domain/entities/payment_entities.dart';
@@ -24,9 +25,9 @@ class OrderStatusBadge extends StatelessWidget {
       PaymentOrderStatus.processing => ('Processing', scheme.primary),
       PaymentOrderStatus.fulfilled => ('Fulfilled', Colors.green),
       PaymentOrderStatus.underpaidRequiresReview => (
-          'Underpaid review',
-          Colors.deepOrange
-        ),
+        'Underpaid review',
+        Colors.deepOrange,
+      ),
       PaymentOrderStatus.expired => ('Expired', scheme.outline),
       PaymentOrderStatus.cancelled => ('Cancelled', scheme.outline),
       PaymentOrderStatus.refunded => ('Refunded', Colors.blueGrey),

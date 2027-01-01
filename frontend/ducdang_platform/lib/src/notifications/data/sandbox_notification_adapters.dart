@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart' show kIsWeb;
+
 import '../../../core.dart';
 
 import '../domain/notification_entities.dart';
@@ -114,13 +115,12 @@ class SandboxNotificationRepository implements NotificationRepository {
   Future<Result<NotificationPage, NotificationFailure>> getPage({
     String? cursor,
     int pageSize = 20,
-  }) async =>
-      Result.ok(
-        NotificationPage(
-          items: List<NotificationItem>.unmodifiable(_items),
-          hasMore: false,
-        ),
-      );
+  }) async => Result.ok(
+    NotificationPage(
+      items: List<NotificationItem>.unmodifiable(_items),
+      hasMore: false,
+    ),
+  );
 
   @override
   Future<Result<void, NotificationFailure>> markRead(
@@ -158,8 +158,8 @@ class SandboxNotificationRepository implements NotificationRepository {
 
   @override
   Future<Result<List<NotificationPreference>, NotificationFailure>>
-      getPreferences() async =>
-          Result.ok(List<NotificationPreference>.unmodifiable(_prefs));
+  getPreferences() async =>
+      Result.ok(List<NotificationPreference>.unmodifiable(_prefs));
 
   @override
   Future<Result<NotificationPreference, NotificationFailure>> updatePreference(
@@ -186,14 +186,13 @@ class SandboxNotificationRepository implements NotificationRepository {
 
   @override
   Future<Result<List<ConnectedPushDevice>, NotificationFailure>>
-      getDevices() async =>
-          Result.ok(List<ConnectedPushDevice>.unmodifiable(_devices));
+  getDevices() async =>
+      Result.ok(List<ConnectedPushDevice>.unmodifiable(_devices));
 
   @override
   Future<Result<void, NotificationFailure>> registerDeviceToken(
     String token,
-  ) async =>
-      const Result.ok(null);
+  ) async => const Result.ok(null);
 
   @override
   Future<Result<void, NotificationFailure>> removeDevice(

@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:meta/meta.dart';
+
 import '../../../core.dart';
 
 /// Live notification stream event kinds.
@@ -72,27 +73,27 @@ class NotificationItem extends Equatable {
 
   /// Returns a copy with updated read flag.
   NotificationItem copyWith({bool? isRead}) => NotificationItem(
-        id: id,
-        title: title,
-        body: body,
-        categoryKey: categoryKey,
-        isRead: isRead ?? this.isRead,
-        createdAtUtc: createdAtUtc,
-        routeKey: routeKey,
-        routeParams: routeParams,
-      );
+    id: id,
+    title: title,
+    body: body,
+    categoryKey: categoryKey,
+    isRead: isRead ?? this.isRead,
+    createdAtUtc: createdAtUtc,
+    routeKey: routeKey,
+    routeParams: routeParams,
+  );
 
   @override
   List<Object?> get props => [
-        id,
-        title,
-        body,
-        categoryKey,
-        isRead,
-        createdAtUtc,
-        routeKey,
-        routeParams,
-      ];
+    id,
+    title,
+    body,
+    categoryKey,
+    isRead,
+    createdAtUtc,
+    routeKey,
+    routeParams,
+  ];
 }
 
 /// Event delivered over transport-agnostic [NotificationLiveChannel].
@@ -171,11 +172,11 @@ class NotificationPreference extends Equatable {
 
   /// Returns a copy with updated enabled flag (ignored if [isMandatory]).
   NotificationPreference copyWith({bool? isEnabled}) => NotificationPreference(
-        categoryKey: categoryKey,
-        channelKey: channelKey,
-        isEnabled: isMandatory || (isEnabled ?? this.isEnabled),
-        isMandatory: isMandatory,
-      );
+    categoryKey: categoryKey,
+    channelKey: channelKey,
+    isEnabled: isMandatory || (isEnabled ?? this.isEnabled),
+    isMandatory: isMandatory,
+  );
 
   @override
   List<Object?> get props => [categoryKey, channelKey, isEnabled, isMandatory];
@@ -205,8 +206,12 @@ class ConnectedPushDevice extends Equatable {
   final DateTime lastActiveAtUtc;
 
   @override
-  List<Object?> get props =>
-      [deviceId, platform, displayLabel, lastActiveAtUtc];
+  List<Object?> get props => [
+    deviceId,
+    platform,
+    displayLabel,
+    lastActiveAtUtc,
+  ];
 }
 
 /// Normalized remote push message payload.
@@ -355,7 +360,7 @@ abstract interface class NotificationRepository {
 
   /// Loads notification preferences.
   Future<Result<List<NotificationPreference>, NotificationFailure>>
-      getPreferences();
+  getPreferences();
 
   /// Updates a preference (implementations must reject disabling mandatory categories).
   Future<Result<NotificationPreference, NotificationFailure>> updatePreference(

@@ -6,7 +6,7 @@ import 'crashlytics_delegate.dart';
 class FirebaseCrashlyticsDelegate implements CrashlyticsDelegate {
   /// Creates a [FirebaseCrashlyticsDelegate].
   FirebaseCrashlyticsDelegate([FirebaseCrashlytics? instance])
-      : _instance = instance;
+    : _instance = instance;
 
   FirebaseCrashlytics? _instance;
 
@@ -19,13 +19,12 @@ class FirebaseCrashlyticsDelegate implements CrashlyticsDelegate {
     StackTrace stackTrace, {
     bool fatal = false,
     List<Object> information = const <Object>[],
-  }) =>
-      _crashlytics.recordError(
-        error,
-        stackTrace,
-        fatal: fatal,
-        information: information,
-      );
+  }) => _crashlytics.recordError(
+    error,
+    stackTrace,
+    fatal: fatal,
+    information: information,
+  );
 
   @override
   void log(String message) => _crashlytics.log(message);

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Explicit, un-prechecked MoIT terms & policies consent checkbox required
 /// before order submission.

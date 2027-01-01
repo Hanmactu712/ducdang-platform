@@ -13,17 +13,13 @@ typedef TokenMetadataFetcher = Future<TokenMetadata?> Function({
 class TokenRefreshCoordinator implements TokenRefresher {
   /// Creates a [TokenRefreshCoordinator].
   TokenRefreshCoordinator({
-    required TokenMetadataFetcher fetcher,
+    required this._fetcher,
     this.preExpiryBuffer = const Duration(minutes: 5),
-    ClockProvider clock = defaultSystemClock,
-    SecureStorageVault? vault,
-    SessionLifecycleNotifier? lifecycleNotifier,
-    Future<void> Function()? onExternalSignOutOrRevocation,
-  })  : _fetcher = fetcher,
-        _clock = clock,
-        _vault = vault,
-        _lifecycleNotifier = lifecycleNotifier,
-        _onExternalSignOutOrRevocation = onExternalSignOutOrRevocation;
+    this._clock = defaultSystemClock,
+    this._vault,
+    this._lifecycleNotifier,
+    this._onExternalSignOutOrRevocation,
+  });
 
   final TokenMetadataFetcher _fetcher;
   final ClockProvider _clock;

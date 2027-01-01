@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:meta/meta.dart';
+
 import '../../../../compliance_vn.dart';
 
 import 'money.dart';
@@ -68,12 +69,12 @@ class PaymentInstruction extends Equatable {
   const PaymentInstruction.hostedRedirect({
     required Uri this.checkoutUrl,
     this.expiresAtUtc,
-  })  : kind = PaymentInstructionKind.hostedRedirect,
-        qrPayload = null,
-        bankName = null,
-        accountNumber = null,
-        accountHolder = null,
-        transferMemo = null;
+  }) : kind = PaymentInstructionKind.hostedRedirect,
+       qrPayload = null,
+       bankName = null,
+       accountNumber = null,
+       accountHolder = null,
+       transferMemo = null;
 
   /// Creates a direct VietQR / transfer instruction.
   const PaymentInstruction.directQr({
@@ -83,8 +84,8 @@ class PaymentInstruction extends Equatable {
     this.accountHolder,
     this.transferMemo,
     this.expiresAtUtc,
-  })  : kind = PaymentInstructionKind.directQr,
-        checkoutUrl = null;
+  }) : kind = PaymentInstructionKind.directQr,
+       checkoutUrl = null;
 
   /// Delivery mechanism.
   final PaymentInstructionKind kind;
@@ -112,15 +113,15 @@ class PaymentInstruction extends Equatable {
 
   @override
   List<Object?> get props => [
-        kind,
-        checkoutUrl,
-        qrPayload,
-        bankName,
-        accountNumber,
-        accountHolder,
-        transferMemo,
-        expiresAtUtc,
-      ];
+    kind,
+    checkoutUrl,
+    qrPayload,
+    bankName,
+    accountNumber,
+    accountHolder,
+    transferMemo,
+    expiresAtUtc,
+  ];
 }
 
 /// Optional B2B tax invoice information captured during generic core checkout.
@@ -156,8 +157,12 @@ class B2bInvoiceInfo extends Equatable {
   bool get isValidTaxCode => mstPattern.hasMatch(taxCode.trim());
 
   @override
-  List<Object?> get props =>
-      [taxCode, legalName, registeredAddress, recipientEmail];
+  List<Object?> get props => [
+    taxCode,
+    legalName,
+    registeredAddress,
+    recipientEmail,
+  ];
 }
 
 /// Explicit un-prechecked MoIT terms consent snapshot captured before order submit.
@@ -234,17 +239,17 @@ class OrderQuote extends Equatable {
 
   @override
   List<Object?> get props => [
-        quoteId,
-        itemId,
-        quantity,
-        unitPrice,
-        subtotal,
-        discount,
-        taxAmount,
-        feeAmount,
-        totalPayable,
-        expiresAtUtc,
-      ];
+    quoteId,
+    itemId,
+    quantity,
+    unitPrice,
+    subtotal,
+    discount,
+    taxAmount,
+    feeAmount,
+    totalPayable,
+    expiresAtUtc,
+  ];
 }
 
 /// Immutable payment order snapshot.
@@ -345,29 +350,29 @@ class PaymentOrder extends Equatable {
 
   @override
   List<Object?> get props => [
-        orderId,
-        orderNumber,
-        paymentMemo,
-        userId,
-        packageId,
-        packageTitle,
-        quote,
-        actualPaidAmount,
-        providerId,
-        network,
-        status,
-        rawGatewayPayload,
-        instruction,
-        b2bInvoice,
-        consent,
-        canCancel,
-        gatewayOrderRef,
-        gatewayTransactionId,
-        createdAtUtc,
-        expiresAtUtc,
-        fulfilledAtUtc,
-        refundedAtUtc,
-      ];
+    orderId,
+    orderNumber,
+    paymentMemo,
+    userId,
+    packageId,
+    packageTitle,
+    quote,
+    actualPaidAmount,
+    providerId,
+    network,
+    status,
+    rawGatewayPayload,
+    instruction,
+    b2bInvoice,
+    consent,
+    canCancel,
+    gatewayOrderRef,
+    gatewayTransactionId,
+    createdAtUtc,
+    expiresAtUtc,
+    fulfilledAtUtc,
+    refundedAtUtc,
+  ];
 }
 
 /// Checkout policy toggles controlling guest access, cancellation, and B2B fields.

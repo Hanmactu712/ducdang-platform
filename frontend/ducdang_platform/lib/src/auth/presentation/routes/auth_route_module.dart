@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+
 import '../../../../core.dart';
 
 /// Declarative route module contributing auth and 2FA screens to host routers.
@@ -66,46 +67,46 @@ class AuthRouteModule implements PlatformRouteModule {
 
   @override
   List<PlatformRouteDefinition> get routes => [
-        PlatformRouteDefinition(
-          path: loginPath,
-          name: 'auth_login',
-          pageBuilder: (context, _) => loginBuilder(context),
-        ),
-        if (registerBuilder != null)
-          PlatformRouteDefinition(
-            path: registerPath,
-            name: 'auth_register',
-            pageBuilder: (context, _) => registerBuilder!(context),
-          ),
-        if (passwordResetBuilder != null)
-          PlatformRouteDefinition(
-            path: passwordResetPath,
-            name: 'auth_password_reset',
-            pageBuilder: (context, _) => passwordResetBuilder!(context),
-          ),
-        if (verifyEmailBuilder != null)
-          PlatformRouteDefinition(
-            path: verifyEmailPath,
-            name: 'auth_verify_email',
-            pageBuilder: (context, _) => verifyEmailBuilder!(context),
-          ),
-        if (mfaChallengeBuilder != null)
-          PlatformRouteDefinition(
-            path: mfaChallengePath,
-            name: 'auth_mfa_challenge',
-            pageBuilder: (context, _) => mfaChallengeBuilder!(context),
-          ),
-        if (mfaEnrollBuilder != null)
-          PlatformRouteDefinition(
-            path: mfaEnrollPath,
-            name: 'auth_mfa_enroll',
-            pageBuilder: (context, _) => mfaEnrollBuilder!(context),
-          ),
-        if (mfaManageBuilder != null)
-          PlatformRouteDefinition(
-            path: mfaManagePath,
-            name: 'auth_mfa_manage',
-            pageBuilder: (context, _) => mfaManageBuilder!(context),
-          ),
-      ];
+    PlatformRouteDefinition(
+      path: loginPath,
+      name: 'auth_login',
+      pageBuilder: (context, _) => loginBuilder(context),
+    ),
+    if (registerBuilder != null)
+      PlatformRouteDefinition(
+        path: registerPath,
+        name: 'auth_register',
+        pageBuilder: (context, _) => registerBuilder!(context),
+      ),
+    if (passwordResetBuilder != null)
+      PlatformRouteDefinition(
+        path: passwordResetPath,
+        name: 'auth_password_reset',
+        pageBuilder: (context, _) => passwordResetBuilder!(context),
+      ),
+    if (verifyEmailBuilder != null)
+      PlatformRouteDefinition(
+        path: verifyEmailPath,
+        name: 'auth_verify_email',
+        pageBuilder: (context, _) => verifyEmailBuilder!(context),
+      ),
+    if (mfaChallengeBuilder != null)
+      PlatformRouteDefinition(
+        path: mfaChallengePath,
+        name: 'auth_mfa_challenge',
+        pageBuilder: (context, _) => mfaChallengeBuilder!(context),
+      ),
+    if (mfaEnrollBuilder != null)
+      PlatformRouteDefinition(
+        path: mfaEnrollPath,
+        name: 'auth_mfa_enroll',
+        pageBuilder: (context, _) => mfaEnrollBuilder!(context),
+      ),
+    if (mfaManageBuilder != null)
+      PlatformRouteDefinition(
+        path: mfaManagePath,
+        name: 'auth_mfa_manage',
+        pageBuilder: (context, _) => mfaManageBuilder!(context),
+      ),
+  ];
 }

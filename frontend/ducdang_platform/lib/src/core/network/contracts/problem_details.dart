@@ -72,25 +72,25 @@ class ProblemDetails extends Equatable {
 
   /// Serializes to a JSON map.
   Map<String, dynamic> toJson() => <String, dynamic>{
-        if (type != null) 'type': type,
-        'title': title,
-        'status': status,
-        if (detail != null) 'detail': detail,
-        if (instance != null) 'instance': instance,
-        if (errorCode != null) 'errorCode': errorCode,
-        if (correlationId != null) 'correlationId': correlationId,
-        if (errors != null) 'errors': errors,
-      };
+    if (type != null) 'type': type,
+    'title': title,
+    'status': status,
+    if (detail != null) 'detail': detail,
+    if (instance != null) 'instance': instance,
+    if (errorCode != null) 'errorCode': errorCode,
+    if (correlationId != null) 'correlationId': correlationId,
+    if (errors != null) 'errors': errors,
+  };
 
   @override
   List<Object?> get props => [
-        type,
-        title,
-        status,
-        detail,
-        instance,
-        errorCode,
-        correlationId,
-        errors,
-      ];
+    type,
+    title,
+    status,
+    detail,
+    instance,
+    errorCode,
+    correlationId,
+    errors,
+  ];
 }

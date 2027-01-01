@@ -12,8 +12,8 @@ topics:
   - design-system
 
 environment:
-  sdk: ">=3.6.0 <4.0.0"
-  flutter: ">=3.27.0"
+  sdk: ">=3.13.0 <4.0.0"
+  flutter: ">=3.47.0"
 
 platforms:
   android:
@@ -42,6 +42,8 @@ dependencies:
   firebase_auth: ^7.0.0
   firebase_crashlytics: ^6.0.0
   in_app_purchase: ^3.2.1
+  material_ui: ^1.14.0
+  cupertino_ui: ^1.1.8
 
 dev_dependencies:
   flutter_test:

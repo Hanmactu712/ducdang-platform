@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+
 import '../../../../core.dart';
 
 import '../../domain/entities/auth_entities.dart';
@@ -51,30 +52,29 @@ class MfaState extends Equatable {
     bool clearFailure = false,
     bool? reauthRequired,
     AuthAccount? challengeResolvedAccount,
-  }) =>
-      MfaState(
-        isLoading: isLoading ?? this.isLoading,
-        enrolledFactors: enrolledFactors ?? this.enrolledFactors,
-        totpSetup: clearTotpSetup ? null : (totpSetup ?? this.totpSetup),
-        pendingVerificationId: clearVerificationId
-            ? null
-            : (pendingVerificationId ?? this.pendingVerificationId),
-        failure: clearFailure ? null : (failure ?? this.failure),
-        reauthRequired: reauthRequired ?? this.reauthRequired,
-        challengeResolvedAccount:
-            challengeResolvedAccount ?? this.challengeResolvedAccount,
-      );
+  }) => MfaState(
+    isLoading: isLoading ?? this.isLoading,
+    enrolledFactors: enrolledFactors ?? this.enrolledFactors,
+    totpSetup: clearTotpSetup ? null : (totpSetup ?? this.totpSetup),
+    pendingVerificationId: clearVerificationId
+        ? null
+        : (pendingVerificationId ?? this.pendingVerificationId),
+    failure: clearFailure ? null : (failure ?? this.failure),
+    reauthRequired: reauthRequired ?? this.reauthRequired,
+    challengeResolvedAccount:
+        challengeResolvedAccount ?? this.challengeResolvedAccount,
+  );
 
   @override
   List<Object?> get props => [
-        isLoading,
-        enrolledFactors,
-        totpSetup,
-        pendingVerificationId,
-        failure,
-        reauthRequired,
-        challengeResolvedAccount,
-      ];
+    isLoading,
+    enrolledFactors,
+    totpSetup,
+    pendingVerificationId,
+    failure,
+    reauthRequired,
+    challengeResolvedAccount,
+  ];
 }
 
 /// Cubit coordinating TOTP/SMS 2FA enrollment, factor listing, unenrollment,
@@ -82,9 +82,7 @@ class MfaState extends Equatable {
 ///
 class MfaCubit extends SafeCubit<MfaState> {
   /// Creates an [MfaCubit].
-  MfaCubit({required AuthRepository repository})
-      : _repository = repository,
-        super(const MfaState());
+  MfaCubit({required this._repository}) : super(const MfaState());
 
   final AuthRepository _repository;
 

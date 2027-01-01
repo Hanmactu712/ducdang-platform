@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'breakpoints.dart';
 import 'responsive_layout_builder.dart';
@@ -28,7 +28,8 @@ class CanonicalSplitAuthLayout extends StatelessWidget {
   Widget build(BuildContext context) {
     return ResponsiveLayoutBuilder(
       builder: (context, sizeClass, _) {
-        final showSplit = brandPanel != null &&
+        final showSplit =
+            brandPanel != null &&
             (sizeClass == WindowSizeClass.expanded ||
                 sizeClass == WindowSizeClass.large ||
                 sizeClass == WindowSizeClass.extraLarge);

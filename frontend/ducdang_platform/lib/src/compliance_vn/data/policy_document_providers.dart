@@ -28,7 +28,8 @@ class BundledPolicyDocumentProvider implements PolicyDocumentProvider {
     if (loader != null) {
       return loader!(type, localeCode, storeSafeMobile);
     }
-    final body = storeSafeMobile &&
+    final body =
+        storeSafeMobile &&
             (type == DisclosureType.paymentPolicy ||
                 type == DisclosureType.deliveryPolicy)
         ? 'Manage and sync your account across platforms. Purchases are not performed inside this mobile companion app.'
@@ -69,7 +70,7 @@ class RemoteCmsPolicyDocumentProvider implements PolicyDocumentProvider {
 
   /// Optional resolver mapping `(type, localeCode)` to a remote [Uri].
   final Uri? Function(DisclosureType type, String localeCode)?
-      remoteUrlResolver;
+  remoteUrlResolver;
 
   static final RegExp _scriptBlock = RegExp(
     r'<script\b[^>]*>.*?</script>',
@@ -119,7 +120,7 @@ class RemoteCmsPolicyDocumentProvider implements PolicyDocumentProvider {
       final raw = await fetcher(target);
       final sanitized = stripUnsafeHtml(raw);
       if (sanitized.isEmpty) {
-        return fallback.loadDocument(
+        return await fallback.loadDocument(
           type,
           localeCode: localeCode,
           storeSafeMobile: storeSafeMobile,

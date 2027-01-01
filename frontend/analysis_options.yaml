@@ -7,6 +7,7 @@ analyzer:
     strict-raw-types: true
   errors:
     todo: ignore
+    one_member_abstracts: ignore
 
 linter:
   rules:
@@ -18,7 +19,6 @@ linter:
     public_member_api_docs: true
     sort_pub_dependencies: false
     avoid_positional_boolean_parameters: false
-    one_member_abstracts: false
     discarded_futures: false
     always_use_package_imports: false
     prefer_relative_imports: true

@@ -165,25 +165,25 @@ class AuthAccount extends Equatable {
 
   /// Whether the user has a verified federated identity provider linked.
   bool get hasVerifiedFederatedProvider => providers.any(
-        (p) =>
-            p == AuthProviderType.google ||
-            p == AuthProviderType.facebook ||
-            p == AuthProviderType.apple,
-      );
+    (p) =>
+        p == AuthProviderType.google ||
+        p == AuthProviderType.facebook ||
+        p == AuthProviderType.apple,
+  );
 
   @override
   List<Object?> get props => [
-        uid,
-        isAnonymous,
-        emailVerified,
-        maskedIdentifier,
-        displayName,
-        photoUrl,
-        providers,
-        enrolledFactors,
-        deletionStatus,
-        scheduledDeletionAtUtc,
-      ];
+    uid,
+    isAnonymous,
+    emailVerified,
+    maskedIdentifier,
+    displayName,
+    photoUrl,
+    providers,
+    enrolledFactors,
+    deletionStatus,
+    scheduledDeletionAtUtc,
+  ];
 }
 
 /// Configuration controlling 2FA/MFA factor availability and enforcement.
@@ -216,11 +216,11 @@ class MfaConfig extends Equatable {
 
   @override
   List<Object?> get props => [
-        policy,
-        enableTotpFactor,
-        enableSmsFactor,
-        supportResetUrl,
-      ];
+    policy,
+    enableTotpFactor,
+    enableSmsFactor,
+    supportResetUrl,
+  ];
 }
 
 /// Top-level authentication configuration.
@@ -248,8 +248,12 @@ class AuthConfig extends Equatable {
   final bool allowAnonymous;
 
   @override
-  List<Object?> get props =>
-      [enabledProviders, mfa, webPersistence, allowAnonymous];
+  List<Object?> get props => [
+    enabledProviders,
+    mfa,
+    webPersistence,
+    allowAnonymous,
+  ];
 }
 
 /// Typed authentication failure codes.

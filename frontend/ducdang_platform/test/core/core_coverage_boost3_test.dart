@@ -17,9 +17,7 @@ class _TestTokenRefresher implements TokenRefresher {
 }
 
 void main() {
-  test(
-      'DefaultPlatformClipboardService screens empty, secrets, disallowed, and PII',
-      () async {
+  test('DefaultPlatformClipboardService screens empty, secrets, disallowed, and PII', () async {
     final copied = <String>[];
     final svc = DefaultPlatformClipboardService(
       disallowedValuesProvider: () => const ['secret-name'],
@@ -75,9 +73,7 @@ void main() {
     expect(copied, ['REF-2026']);
   });
 
-  test(
-      'ManagedResourceMixin, Result, LogEntry, SecureTransportPolicy, and HttpOtlpMonitoringSink',
-      () async {
+  test('ManagedResourceMixin, Result, LogEntry, SecureTransportPolicy, and HttpOtlpMonitoringSink', () async {
     final res = _TestResources();
     final token = CancellableOperationToken();
     final timer = Timer(const Duration(seconds: 30), () {});
@@ -128,7 +124,7 @@ void main() {
     final sink = HttpOtlpMonitoringSink(
       endpoint: Uri.parse('https://otlp.example.com/v1/logs'),
       isDebugBuild: false,
-      sender: (_, __) async {},
+      sender: (_, _) async {},
     );
     await sink.recordError('alice@example.com', StackTrace.current);
     await sink.recordEvent(
@@ -143,9 +139,7 @@ void main() {
       ..setUserId('u-1');
   });
 
-  test(
-      'RedirectSafetyPolicy, ResourceSyncingRetryInterceptor, and PlatformRouteDefinition extra paths',
-      () async {
+  test('RedirectSafetyPolicy, ResourceSyncingRetryInterceptor, and PlatformRouteDefinition extra paths', () async {
     const policy = RedirectSafetyPolicy(
       allowedExactPaths: {'/home', '/wallet'},
       allowedPrefixes: ['/orders/'],
@@ -200,7 +194,7 @@ void main() {
     final guarded = PlatformRouteDefinition(
       path: '/secret',
       name: 'secret',
-      guards: [(_, __) => '/login'],
+      guards: [(_, _) => '/login'],
       queryParams: const [
         PlatformRouteParamRule<String>(
           name: 'tab',
@@ -212,14 +206,14 @@ void main() {
         PlatformRouteDefinition(
           path: 'sub',
           name: 'sub',
-          pageBuilder: (_, __) => const SizedBox.shrink(),
+          pageBuilder: (_, _) => const SizedBox.shrink(),
         ),
       ],
-      pageBuilder: (_, __) => const SizedBox.shrink(),
+      pageBuilder: (_, _) => const SizedBox.shrink(),
     );
     expect(
       guarded
-          .toGoRoute(notFoundBuilder: (_, __) => const SizedBox.shrink())
+          .toGoRoute(notFoundBuilder: (_, _) => const SizedBox.shrink())
           .routes
           .length,
       1,

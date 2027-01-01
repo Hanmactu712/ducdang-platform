@@ -15,7 +15,8 @@ class TelemetryInterceptor extends Interceptor {
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
     final trace = TraceContextGenerator.generate();
-    final correlationId = options.headers['X-Correlation-Id']?.toString() ??
+    final correlationId =
+        options.headers['X-Correlation-Id']?.toString() ??
         TraceContextGenerator.generateCorrelationId();
     options.headers['traceparent'] ??= trace.toTraceParent();
     options.headers['X-Correlation-Id'] = correlationId;

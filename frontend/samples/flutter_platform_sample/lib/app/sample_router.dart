@@ -4,9 +4,9 @@ import 'package:ducdang_platform/core.dart';
 import 'package:ducdang_platform/design_system.dart';
 import 'package:ducdang_platform/notifications.dart';
 import 'package:ducdang_platform/payments.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Builds the standalone sample [ManagedGoRouter] (`<= 300` lines).
 ///
@@ -28,8 +28,10 @@ ManagedGoRouter createSampleRouter({
       onOpenDisclosure: (type) => context.push(type.routePath),
     ),
     disclosureBuilder: (context, type) => FutureBuilder<PolicyDocument>(
-      future: const BundledPolicyDocumentProvider()
-          .loadDocument(type, localeCode: 'en'),
+      future: const BundledPolicyDocumentProvider().loadDocument(
+        type,
+        localeCode: 'en',
+      ),
       builder: (context, snap) => snap.hasData
           ? PolicyDisclosureView(document: snap.data!, entity: legalEntity)
           : const Scaffold(body: Center(child: CircularProgressIndicator())),
@@ -41,7 +43,7 @@ ManagedGoRouter createSampleRouter({
       appBar: AppBar(title: const Text('Sandbox Sign In')),
       body: SingleChildScrollView(
         child: LoginView(
-          onSignInWithEmail: (_, __) async {
+          onSignInWithEmail: (_, _) async {
             final pending = deepLinkStore.consumePendingRoute();
             if (context.mounted) context.go(pending ?? '/');
           },
@@ -113,7 +115,7 @@ ManagedGoRouter createSampleRouter({
   );
 }
 
-Widget _notFound(BuildContext _, GoRouterState __) =>
+Widget _notFound(BuildContext _, GoRouterState _) =>
     const PlatformSystemFallbackView(
       title: 'Page not found',
       message: 'The requested sample route does not exist.',
@@ -138,16 +140,17 @@ class _SampleCheckoutPageState extends State<_SampleCheckoutPage> {
   @override
   void initState() {
     super.initState();
-    _cubit = CheckoutCubit(
-      repository: widget.paymentRepo,
-      registry: widget.gatewayRegistry,
-      policy: const PaymentCheckoutPolicy(enableB2bInvoiceCapture: true),
-    )..prepareQuote(
-        itemId: 'pro',
-        quantity: 1,
-        providerId: 'SePay',
-        currencyCode: 'VND',
-      );
+    _cubit =
+        CheckoutCubit(
+          repository: widget.paymentRepo,
+          registry: widget.gatewayRegistry,
+          policy: const PaymentCheckoutPolicy(enableB2bInvoiceCapture: true),
+        )..prepareQuote(
+          itemId: 'pro',
+          quantity: 1,
+          providerId: 'SePay',
+          currencyCode: 'VND',
+        );
   }
 
   @override

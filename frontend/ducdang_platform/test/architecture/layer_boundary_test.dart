@@ -13,9 +13,7 @@ void main() {
       .where((f) => f.path.endsWith('.dart'))
       .toList();
 
-  test(
-      'firebase_crashlytics is imported only in firebase_crashlytics_delegate_io.dart',
-      () {
+  test('firebase_crashlytics is imported only in firebase_crashlytics_delegate_io.dart', () {
     final offenders = <String>[];
     for (final file in allDartFiles(libDir)) {
       final rel = file.path.replaceAll(r'\', '/');
@@ -28,8 +26,7 @@ void main() {
     expect(offenders, isEmpty);
   });
 
-  test('in_app_purchase is imported only in store_kit_play_iap_adapter_io.dart',
-      () {
+  test('in_app_purchase is imported only in store_kit_play_iap_adapter_io.dart', () {
     final offenders = <String>[];
     for (final file in allDartFiles(libDir)) {
       final rel = file.path.replaceAll(r'\', '/');
@@ -42,9 +39,7 @@ void main() {
     expect(offenders, isEmpty);
   });
 
-  test(
-      'lib contains zero legacy platform_*/app_* imports or pruned unused dependencies',
-      () {
+  test('lib contains zero legacy platform_*/app_* imports or pruned unused dependencies', () {
     const prunedPackages = <String>[
       'package:firebase_core/',
       'package:google_sign_in/',
@@ -72,35 +67,40 @@ void main() {
     expect(offenders, isEmpty);
   });
 
-  test('Clean Architecture layer rules: domain and presentation stay isolated',
-      () {
-    final offenders = <String>[];
-    for (final file in allDartFiles(libDir)) {
-      final rel = file.path.replaceAll(r'\', '/');
-      final lines = file.readAsLinesSync();
-      final imports =
-          lines.where((l) => l.trimLeft().startsWith('import ')).toList();
+  test(
+    'Clean Architecture layer rules: domain and presentation stay isolated',
+    () {
+      final offenders = <String>[];
+      for (final file in allDartFiles(libDir)) {
+        final rel = file.path.replaceAll(r'\', '/');
+        final lines = file.readAsLinesSync();
+        final imports = lines
+            .where((l) => l.trimLeft().startsWith('import '))
+            .toList();
 
-      if (rel.contains('/domain/')) {
-        for (final imp in imports) {
-          if (imp.contains('package:flutter/material.dart') ||
-              imp.contains('package:flutter/cupertino.dart') ||
-              imp.contains('package:flutter/widgets.dart') ||
-              imp.contains('/data/')) {
-            offenders.add('$rel -> $imp');
+        if (rel.contains('/domain/')) {
+          for (final imp in imports) {
+            if (imp.contains('package:flutter/material.dart') ||
+                imp.contains('package:flutter/cupertino.dart') ||
+                imp.contains('package:flutter/widgets.dart') ||
+                imp.contains('package:material_ui/') ||
+                imp.contains('package:cupertino_ui/') ||
+                imp.contains('/data/')) {
+              offenders.add('$rel -> $imp');
+            }
+          }
+        }
+        if (rel.contains('/presentation/')) {
+          for (final imp in imports) {
+            if (imp.contains('/data/')) {
+              offenders.add('$rel -> $imp');
+            }
           }
         }
       }
-      if (rel.contains('/presentation/')) {
-        for (final imp in imports) {
-          if (imp.contains('/data/')) {
-            offenders.add('$rel -> $imp');
-          }
-        }
-      }
-    }
-    expect(offenders, isEmpty);
-  });
+      expect(offenders, isEmpty);
+    },
+  );
 
   test('FirebaseCrashlyticsDelegate stub no-ops cleanly', () async {
     final delegate = stub.FirebaseCrashlyticsDelegate()

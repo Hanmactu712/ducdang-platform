@@ -106,19 +106,19 @@ class LegalEntityProfile extends Equatable {
 
   @override
   List<Object?> get props => [
-        legalName,
-        enterpriseCode,
-        issuedDate,
-        issuingAuthority,
-        registeredAddress,
-        legalRepresentative,
-        hotline,
-        supportEmail,
-        moitVerificationUrl,
-        copyrightHolder,
-        businessHours,
-        disputeResolutionTimeline,
-      ];
+    legalName,
+    enterpriseCode,
+    issuedDate,
+    issuingAuthority,
+    registeredAddress,
+    legalRepresentative,
+    hotline,
+    supportEmail,
+    moitVerificationUrl,
+    copyrightHolder,
+    businessHours,
+    disputeResolutionTimeline,
+  ];
 }
 
 /// Immutable disclosure document rendered strictly as sanitized Markdown.
@@ -163,15 +163,15 @@ class PolicyDocument extends Equatable {
 
   @override
   List<Object?> get props => [
-        type,
-        localeCode,
-        title,
-        version,
-        effectiveDateIso,
-        markdownBody,
-        isStoreSafeVariant,
-        needsLegalReview,
-      ];
+    type,
+    localeCode,
+    title,
+    version,
+    effectiveDateIso,
+    markdownBody,
+    isStoreSafeVariant,
+    needsLegalReview,
+  ];
 }
 
 /// Thrown when required MoIT entity fields, verification URLs, or disclosures fail validation.

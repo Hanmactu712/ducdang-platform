@@ -41,12 +41,12 @@ class MonitoringEvent extends Equatable {
 
   @override
   List<Object?> get props => [
-        name,
-        severity,
-        timestampUtc,
-        attributes,
-        breadcrumbs,
-        error,
-        stackTrace,
-      ];
+    name,
+    severity,
+    timestampUtc,
+    attributes,
+    breadcrumbs,
+    error,
+    stackTrace,
+  ];
 }

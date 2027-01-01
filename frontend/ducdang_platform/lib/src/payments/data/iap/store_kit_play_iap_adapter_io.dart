@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io' show Platform;
 
 import 'package:in_app_purchase/in_app_purchase.dart';
+
 import '../../../../core.dart';
 
 import '../../domain/entities/iap_entities.dart';
@@ -11,7 +12,7 @@ import '../../domain/entities/payment_entities.dart';
 ///
 class StoreKitPlayIapAdapter implements IapStoreAdapter {
   /// Creates a [StoreKitPlayIapAdapter].
-  StoreKitPlayIapAdapter({InAppPurchase? plugin}) : _plugin = plugin;
+  StoreKitPlayIapAdapter({this._plugin});
 
   InAppPurchase? _plugin;
   final Map<String, ProductDetails> _productCache = <String, ProductDetails>{};
@@ -96,7 +97,9 @@ class StoreKitPlayIapAdapter implements IapStoreAdapter {
     final platform = Platform.isIOS
         ? IapStorePlatform.appStore
         : IapStorePlatform.googlePlay;
-    return _iap.purchaseStream.expand((list) => list).map(
+    return _iap.purchaseStream
+        .expand((list) => list)
+        .map(
           (p) => IapPurchaseReceipt(
             platform: platform,
             productId: p.productID,

@@ -21,8 +21,8 @@ class AuthBuildConfig {
     const envClientId = String.fromEnvironment('OAUTH_SERVER_CLIENT_ID');
     const envVapidKey = String.fromEnvironment('FIREBASE_WEB_VAPID_KEY');
 
-    final resolvedClientId =
-        (oauthServerClientIdOverride ?? envClientId).trim();
+    final resolvedClientId = (oauthServerClientIdOverride ?? envClientId)
+        .trim();
     if (resolvedClientId.isEmpty && !isDebugBuild) {
       throw const PlatformConfigValidationException([
         'OAUTH_SERVER_CLIENT_ID --dart-define is required in non-debug builds.',

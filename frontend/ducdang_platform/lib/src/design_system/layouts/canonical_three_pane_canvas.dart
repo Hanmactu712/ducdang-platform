@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'breakpoints.dart';
 import 'responsive_layout_builder.dart';
@@ -35,11 +35,13 @@ class CanonicalThreePaneCanvas extends StatelessWidget {
   Widget build(BuildContext context) {
     return ResponsiveLayoutBuilder(
       builder: (context, sizeClass, _) {
-        final showLeft = leftPane != null &&
+        final showLeft =
+            leftPane != null &&
             (sizeClass == WindowSizeClass.expanded ||
                 sizeClass == WindowSizeClass.large ||
                 sizeClass == WindowSizeClass.extraLarge);
-        final showRight = rightPane != null &&
+        final showRight =
+            rightPane != null &&
             (sizeClass == WindowSizeClass.large ||
                 sizeClass == WindowSizeClass.extraLarge);
         return Row(

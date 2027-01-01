@@ -27,17 +27,17 @@ class ApiClient {
     Duration receiveTimeout = const Duration(seconds: 30),
     bool? isDebugBuild,
   }) : _dio = Dio(
-          BaseOptions(
-            baseUrl: SecureTransportPolicy.validateUrl(
-              baseUrl,
-              name: 'apiBaseUrl',
-              isDebugBuild: isDebugBuild,
-              allowWebSocket: false,
-            ),
-            connectTimeout: connectTimeout,
-            receiveTimeout: receiveTimeout,
-          ),
-        ) {
+         BaseOptions(
+           baseUrl: SecureTransportPolicy.validateUrl(
+             baseUrl,
+             name: 'apiBaseUrl',
+             isDebugBuild: isDebugBuild,
+             allowWebSocket: false,
+           ),
+           connectTimeout: connectTimeout,
+           receiveTimeout: receiveTimeout,
+         ),
+       ) {
     _dio.interceptors.addAll([
       AuthInterceptor(
         tokenRefresher: tokenRefresher,
@@ -62,12 +62,11 @@ class ApiClient {
     String path, {
     Map<String, dynamic>? queryParameters,
     CancelToken? cancelToken,
-  }) =>
-      _dio.get<T>(
-        path,
-        queryParameters: queryParameters,
-        cancelToken: cancelToken,
-      );
+  }) => _dio.get<T>(
+    path,
+    queryParameters: queryParameters,
+    cancelToken: cancelToken,
+  );
 
   /// Performs an HTTP POST request with optional [idempotencyKey].
   Future<Response<T>> post<T>(
@@ -75,15 +74,14 @@ class ApiClient {
     Object? data,
     String? idempotencyKey,
     CancelToken? cancelToken,
-  }) =>
-      _dio.post<T>(
-        path,
-        data: data,
-        options: idempotencyKey != null
-            ? Options(headers: {'Idempotency-Key': idempotencyKey})
-            : null,
-        cancelToken: cancelToken,
-      );
+  }) => _dio.post<T>(
+    path,
+    data: data,
+    options: idempotencyKey != null
+        ? Options(headers: {'Idempotency-Key': idempotencyKey})
+        : null,
+    cancelToken: cancelToken,
+  );
 
   /// Performs an HTTP PUT request with optional [idempotencyKey].
   Future<Response<T>> put<T>(
@@ -91,27 +89,25 @@ class ApiClient {
     Object? data,
     String? idempotencyKey,
     CancelToken? cancelToken,
-  }) =>
-      _dio.put<T>(
-        path,
-        data: data,
-        options: idempotencyKey != null
-            ? Options(headers: {'Idempotency-Key': idempotencyKey})
-            : null,
-        cancelToken: cancelToken,
-      );
+  }) => _dio.put<T>(
+    path,
+    data: data,
+    options: idempotencyKey != null
+        ? Options(headers: {'Idempotency-Key': idempotencyKey})
+        : null,
+    cancelToken: cancelToken,
+  );
 
   /// Performs an HTTP DELETE request.
   Future<Response<T>> delete<T>(
     String path, {
     Object? data,
     CancelToken? cancelToken,
-  }) =>
-      _dio.delete<T>(
-        path,
-        data: data,
-        cancelToken: cancelToken,
-      );
+  }) => _dio.delete<T>(
+    path,
+    data: data,
+    cancelToken: cancelToken,
+  );
 
   /// Opens an SSE stream and yields parsed [SseEvent] items until completion
   /// or [cancelToken] cancellation.

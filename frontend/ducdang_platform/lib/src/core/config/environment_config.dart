@@ -105,15 +105,15 @@ class EnvironmentConfig extends Equatable {
   /// Regex patterns rejected in client configuration (`Constitution VI.10`).
   static final List<RegExp> forbiddenSecretKeyPatterns =
       List<RegExp>.unmodifiable([
-    RegExp(r'_SECRET$', caseSensitive: false),
-    RegExp('^SECRET_', caseSensitive: false),
-    RegExp('PRIVATE_KEY', caseSensitive: false),
-    RegExp('API_SECRET', caseSensitive: false),
-    RegExp('SIGNING_KEY', caseSensitive: false),
-    RegExp('CLIENT_SECRET', caseSensitive: false),
-    RegExp('SERVICE_ROLE_KEY', caseSensitive: false),
-    RegExp('WEBHOOK_SECRET', caseSensitive: false),
-  ]);
+        RegExp(r'_SECRET$', caseSensitive: false),
+        RegExp('^SECRET_', caseSensitive: false),
+        RegExp('PRIVATE_KEY', caseSensitive: false),
+        RegExp('API_SECRET', caseSensitive: false),
+        RegExp('SIGNING_KEY', caseSensitive: false),
+        RegExp('CLIENT_SECRET', caseSensitive: false),
+        RegExp('SERVICE_ROLE_KEY', caseSensitive: false),
+        RegExp('WEBHOOK_SECRET', caseSensitive: false),
+      ]);
 
   /// Active environment flavor.
   final AppEnvironmentFlavor flavor;
@@ -131,6 +131,11 @@ class EnvironmentConfig extends Equatable {
   final bool isDebugBuild;
 
   @override
-  List<Object?> get props =>
-      [flavor, endpoints, topologyMode, flags, isDebugBuild];
+  List<Object?> get props => [
+    flavor,
+    endpoints,
+    topologyMode,
+    flags,
+    isDebugBuild,
+  ];
 }

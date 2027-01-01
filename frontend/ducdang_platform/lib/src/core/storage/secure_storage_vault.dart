@@ -32,12 +32,13 @@ class PlatformSecureStorageVault implements SecureStorageVault {
   const PlatformSecureStorageVault({
     FlutterSecureStorage? storage,
     this.authTokenKey = 'auth_token',
-  }) : _storage = storage ??
-            const FlutterSecureStorage(
-              iOptions: IOSOptions(
-                accessibility: KeychainAccessibility.first_unlock,
-              ),
-            );
+  }) : _storage =
+           storage ??
+           const FlutterSecureStorage(
+             iOptions: IOSOptions(
+               accessibility: KeychainAccessibility.first_unlock,
+             ),
+           );
 
   final FlutterSecureStorage _storage;
 

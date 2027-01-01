@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../../../components.dart';
 
 import '../../domain/entities/auth_entities.dart';
@@ -88,8 +89,9 @@ class _LoginViewState extends State<LoginView> {
             ),
             const SizedBox(height: 12),
           ],
-          if (widget.enabledProviders
-              .contains(AuthProviderType.emailPassword)) ...[
+          if (widget.enabledProviders.contains(
+            AuthProviderType.emailPassword,
+          )) ...[
             PlatformTextField(
               label: 'Email',
               controller: _email,
@@ -109,9 +111,9 @@ class _LoginViewState extends State<LoginView> {
               onPressed: widget.isBusy
                   ? null
                   : () => widget.onSignInWithEmail(
-                        _email.text.trim(),
-                        _password.text,
-                      ),
+                      _email.text.trim(),
+                      _password.text,
+                    ),
             ),
             if (widget.onOpenForgotPassword != null)
               Align(

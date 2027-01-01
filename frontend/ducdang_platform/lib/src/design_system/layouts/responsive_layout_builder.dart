@@ -16,18 +16,19 @@ class ResponsiveLayoutBuilder extends StatelessWidget {
     BuildContext context,
     WindowSizeClass sizeClass,
     BoxConstraints constraints,
-  ) builder;
+  )
+  builder;
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
-        builder: (context, constraints) => builder(
-          context,
-          Breakpoints.classify(
-            constraints.maxWidth.isFinite
-                ? constraints.maxWidth
-                : MediaQuery.sizeOf(context).width,
-          ),
-          constraints,
-        ),
-      );
+    builder: (context, constraints) => builder(
+      context,
+      Breakpoints.classify(
+        constraints.maxWidth.isFinite
+            ? constraints.maxWidth
+            : MediaQuery.sizeOf(context).width,
+      ),
+      constraints,
+    ),
+  );
 }

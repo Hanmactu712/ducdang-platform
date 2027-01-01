@@ -32,14 +32,16 @@ publish_to: "none"
 version: 0.0.1
 
 environment:
-  sdk: ">=3.6.0 <4.0.0"
-  flutter: ">=3.27.0"
+  sdk: ">=3.13.0 <4.0.0"
+  flutter: ">=3.47.0"
 
 dependencies:
+  cupertino_ui: ^1.1.8
   flutter:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
+  material_ui: ^1.14.0
 ${depBlock}
 
 dev_dependencies:
@@ -49,7 +51,7 @@ dev_dependencies:
 
     fs.mkdirSync(path.join(tmpDir, 'lib'), { recursive: true });
     fs.writeFileSync(path.join(tmpDir, 'lib', 'main.dart'), `import 'package:ducdang_platform/ducdang_platform.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   final sink = FirebaseCrashlyticsMonitoringSink(isWebOverride: true);
@@ -60,10 +62,13 @@ void main() {
 `);
 
     fs.mkdirSync(path.join(tmpDir, 'test'), { recursive: true });
-    fs.writeFileSync(path.join(tmpDir, 'test', 'smoke_test.dart'), `import 'package:ducdang_platform/ducdang_platform.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+    fs.writeFileSync(path.join(tmpDir, 'test', 'smoke_test.dart'), `import 'package:cupertino_ui/cupertino_ui.dart'
+    show GlobalCupertinoLocalizations;
+import 'package:ducdang_platform/ducdang_platform.dart';
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   testWidgets('falls back to English without DucDangPlatformLocalizations.delegate', (tester) async {

@@ -14,24 +14,22 @@ class StoreKitPlayIapAdapter implements IapStoreAdapter {
   @override
   Future<Result<List<IapStoreProduct>, PaymentFailure>> loadProducts(
     Set<String> productIds,
-  ) async =>
-      const Result.error(
-        PaymentFailure(
-          code: 'IAP_UNSUPPORTED_PLATFORM',
-          message: 'In-app purchases are not available on this platform.',
-        ),
-      );
+  ) async => const Result.error(
+    PaymentFailure(
+      code: 'IAP_UNSUPPORTED_PLATFORM',
+      message: 'In-app purchases are not available on this platform.',
+    ),
+  );
 
   @override
   Future<Result<void, PaymentFailure>> buyProduct(
     IapStoreProduct product,
-  ) async =>
-      const Result.error(
-        PaymentFailure(
-          code: 'IAP_UNSUPPORTED_PLATFORM',
-          message: 'In-app purchases are not available on this platform.',
-        ),
-      );
+  ) async => const Result.error(
+    PaymentFailure(
+      code: 'IAP_UNSUPPORTED_PLATFORM',
+      message: 'In-app purchases are not available on this platform.',
+    ),
+  );
 
   @override
   Future<Result<void, PaymentFailure>> restorePurchases() async =>

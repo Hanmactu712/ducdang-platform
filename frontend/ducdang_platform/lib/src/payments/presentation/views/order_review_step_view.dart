@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../../../components.dart';
 
 import '../../domain/entities/payment_entities.dart';
@@ -82,7 +83,10 @@ class OrderReviewStepView extends StatelessWidget {
             label: 'Tax / VAT',
             child: MoneyText(money: quote.taxAmount),
           ),
-          _SummaryRow(label: 'Fees', child: MoneyText(money: quote.feeAmount)),
+          _SummaryRow(
+            label: 'Fees',
+            child: MoneyText(money: quote.feeAmount),
+          ),
           const Divider(height: 24),
           _SummaryRow(
             label: 'Total payable',

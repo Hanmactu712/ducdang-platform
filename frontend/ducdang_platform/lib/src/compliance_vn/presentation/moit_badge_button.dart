@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// Self-hosted MoIT verification badge opening `https://online.gov.vn/...` externally.
@@ -25,7 +25,8 @@ class MoitBadgeButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final image = badgeImageProvider ??
+    final image =
+        badgeImageProvider ??
         const AssetImage(
           'assets/images/moit_badge.png',
           package: 'ducdang_platform',

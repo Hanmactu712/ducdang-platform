@@ -15,9 +15,8 @@ class PlatformLogger {
     this.traceIdProvider,
     this.spanIdProvider,
     this.userIdProvider,
-    ClockProvider clock = defaultSystemClock,
-  })  : _sinks = List<LogSink>.unmodifiable(sinks ?? const [ConsoleLogSink()]),
-        _clock = clock;
+    this._clock = defaultSystemClock,
+  }) : _sinks = List<LogSink>.unmodifiable(sinks ?? const [ConsoleLogSink()]);
 
   /// Logical logger name.
   final String name;
@@ -55,14 +54,13 @@ class PlatformLogger {
     Object? error,
     StackTrace? stackTrace,
     Map<String, Object?>? attributes,
-  }) =>
-      _log(
-        LogLevel.warning,
-        message,
-        error: error,
-        stackTrace: stackTrace,
-        attributes: attributes,
-      );
+  }) => _log(
+    LogLevel.warning,
+    message,
+    error: error,
+    stackTrace: stackTrace,
+    attributes: attributes,
+  );
 
   /// Logs a [LogLevel.error] message.
   void error(
@@ -70,14 +68,13 @@ class PlatformLogger {
     Object? error,
     StackTrace? stackTrace,
     Map<String, Object?>? attributes,
-  }) =>
-      _log(
-        LogLevel.error,
-        message,
-        error: error,
-        stackTrace: stackTrace,
-        attributes: attributes,
-      );
+  }) => _log(
+    LogLevel.error,
+    message,
+    error: error,
+    stackTrace: stackTrace,
+    attributes: attributes,
+  );
 
   /// Logs a [LogLevel.fatal] message.
   void fatal(
@@ -85,14 +82,13 @@ class PlatformLogger {
     Object? error,
     StackTrace? stackTrace,
     Map<String, Object?>? attributes,
-  }) =>
-      _log(
-        LogLevel.fatal,
-        message,
-        error: error,
-        stackTrace: stackTrace,
-        attributes: attributes,
-      );
+  }) => _log(
+    LogLevel.fatal,
+    message,
+    error: error,
+    stackTrace: stackTrace,
+    attributes: attributes,
+  );
 
   void _log(
     LogLevel level,
@@ -102,11 +98,13 @@ class PlatformLogger {
     Map<String, Object?>? attributes,
   }) {
     final sanitizedMessage = PiiSanitizer.sanitizeText(message);
-    final sanitizedError =
-        error != null ? PiiSanitizer.sanitizeText(error.toString()) : null;
+    final sanitizedError = error != null
+        ? PiiSanitizer.sanitizeText(error.toString())
+        : null;
     final rawUserId = userIdProvider?.call();
-    final sanitizedUserId =
-        rawUserId != null ? PiiSanitizer.sanitizeText(rawUserId) : null;
+    final sanitizedUserId = rawUserId != null
+        ? PiiSanitizer.sanitizeText(rawUserId)
+        : null;
     final sanitizedAttrs = attributes != null
         ? PiiSanitizer.sanitizeAttributes(attributes)
         : const <String, Object?>{};

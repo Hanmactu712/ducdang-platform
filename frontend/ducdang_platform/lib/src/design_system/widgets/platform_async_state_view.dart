@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../../core.dart';
 
 import 'platform_button.dart';
@@ -40,38 +41,39 @@ class PlatformAsyncStateView<T> extends StatelessWidget {
   Widget build(BuildContext context) {
     return switch (state.status) {
       AsyncStatus.initial || AsyncStatus.loading => const Center(
-          child: Padding(
-            padding: EdgeInsets.all(24),
-            child: CircularProgressIndicator(),
-          ),
+        child: Padding(
+          padding: EdgeInsets.all(24),
+          child: CircularProgressIndicator(),
         ),
+      ),
       AsyncStatus.empty => Center(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Text(emptyTitle, textAlign: TextAlign.center),
-          ),
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Text(emptyTitle, textAlign: TextAlign.center),
         ),
+      ),
       AsyncStatus.failure => Center(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  state.errorMessage ?? errorTitle,
-                  textAlign: TextAlign.center,
-                ),
-                if (onRetry != null) ...[
-                  const SizedBox(height: 12),
-                  PlatformButton(label: retryLabel, onPressed: onRetry),
-                ],
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                state.errorMessage ?? errorTitle,
+                textAlign: TextAlign.center,
+              ),
+              if (onRetry != null) ...[
+                const SizedBox(height: 12),
+                PlatformButton(label: retryLabel, onPressed: onRetry),
               ],
-            ),
+            ],
           ),
         ),
-      AsyncStatus.success => state.data != null
-          ? builder(context, state.data as T)
-          : Center(child: Text(emptyTitle)),
+      ),
+      AsyncStatus.success =>
+        state.data != null
+            ? builder(context, state.data as T)
+            : Center(child: Text(emptyTitle)),
     };
   }
 }

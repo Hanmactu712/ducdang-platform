@@ -1,25 +1,23 @@
 import 'package:ducdang_platform/core.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   group('PlatformRouterFactory & DeferredDeepLinkStore', () {
-    test(
-        'preserves isPublicLegalRoute & isFocusedWorkspaceRoute flags and disposes cleanly',
-        () {
+    test('preserves isPublicLegalRoute & isFocusedWorkspaceRoute flags and disposes cleanly', () {
       final def = PlatformRouteDefinition(
         path: '/legal/terms',
         name: 'legal_terms',
         isPublicLegalRoute: true,
-        pageBuilder: (_, __) => const Text('Terms'),
+        pageBuilder: (_, _) => const Text('Terms'),
       );
       expect(def.isPublicLegalRoute, isTrue);
       expect(def.isFocusedWorkspaceRoute, isFalse);
 
       final managed = PlatformRouterFactory.create(
-        notFoundBuilder: (_, __) => const Text('404'),
+        notFoundBuilder: (_, _) => const Text('404'),
         extraRoutes: [
-          def.toGoRoute(notFoundBuilder: (_, __) => const Text('404')),
+          def.toGoRoute(notFoundBuilder: (_, _) => const Text('404')),
         ],
         initialLocation: '/legal/terms',
       );

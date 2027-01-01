@@ -3,8 +3,8 @@ import 'dart:io';
 
 import 'package:ducdang_platform/core.dart';
 import 'package:ducdang_platform/notifications.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 class _FailingNotificationRepo implements NotificationRepository {
   static const _err = NotificationFailure(code: 'ERR', message: 'boom');
@@ -17,8 +17,7 @@ class _FailingNotificationRepo implements NotificationRepository {
   Future<Result<NotificationPage, NotificationFailure>> getPage({
     String? cursor,
     int pageSize = 20,
-  }) async =>
-      const Result.error(_err);
+  }) async => const Result.error(_err);
 
   @override
   Future<Result<void, NotificationFailure>> markRead(String id) async =>
@@ -31,8 +30,7 @@ class _FailingNotificationRepo implements NotificationRepository {
   @override
   Future<Result<void, NotificationFailure>> deleteNotification(
     String id,
-  ) async =>
-      const Result.error(_err);
+  ) async => const Result.error(_err);
 
   @override
   Future<Result<void, NotificationFailure>> clearAll() async =>
@@ -40,29 +38,26 @@ class _FailingNotificationRepo implements NotificationRepository {
 
   @override
   Future<Result<List<NotificationPreference>, NotificationFailure>>
-      getPreferences() async => const Result.error(_err);
+  getPreferences() async => const Result.error(_err);
 
   @override
   Future<Result<NotificationPreference, NotificationFailure>> updatePreference(
     NotificationPreference preference,
-  ) async =>
-      const Result.error(_err);
+  ) async => const Result.error(_err);
 
   @override
   Future<Result<List<ConnectedPushDevice>, NotificationFailure>>
-      getDevices() async => const Result.error(_err);
+  getDevices() async => const Result.error(_err);
 
   @override
   Future<Result<void, NotificationFailure>> removeDevice(
     String deviceId,
-  ) async =>
-      const Result.error(_err);
+  ) async => const Result.error(_err);
 
   @override
   Future<Result<void, NotificationFailure>> registerDeviceToken(
     String token,
-  ) async =>
-      const Result.error(_err);
+  ) async => const Result.error(_err);
 }
 
 class _FakePushTokenSource implements PushTokenSource {
@@ -142,8 +137,8 @@ class _SimpleRouteMapper implements NotificationRouteMapper {
 
 void main() {
   test('SW template contains all 6 required placeholders', () {
-    final content =
-        File('assets/web/firebase-messaging-sw.template.js').readAsStringSync();
+    final content = File('assets/web/firebase-messaging-sw.template.js')
+        .readAsStringSync();
     for (final placeholder in const [
       '__FIREBASE_SDK_PATH__',
       '__FIREBASE_CONFIG_JSON__',
@@ -156,9 +151,7 @@ void main() {
     }
   });
 
-  test(
-      'UnreadCountCubit updates live, falls back to polling on error, and recovers on reconnect',
-      () async {
+  test('UnreadCountCubit updates live, falls back to polling on error, and recovers on reconnect', () async {
     final repo = SandboxNotificationRepository();
     final channel = SandboxNotificationLiveChannel();
     final cubit = UnreadCountCubit(
@@ -187,9 +180,7 @@ void main() {
     await channel.dispose();
   });
 
-  test(
-      'NotificationCenterCubit, PreferencesCubit, and ConnectedDevicesCubit cover CRUD & mandatory lock',
-      () async {
+  test('NotificationCenterCubit, PreferencesCubit, and ConnectedDevicesCubit cover CRUD & mandatory lock', () async {
     final repo = SandboxNotificationRepository();
     final center = NotificationCenterCubit(repository: repo);
     await center.loadInitial();
@@ -219,8 +210,9 @@ void main() {
     await devices.close();
   });
 
-  testWidgets('NotificationBell renders >=48dp accessible badge button',
-      (tester) async {
+  testWidgets('NotificationBell renders >=48dp accessible badge button', (
+    tester,
+  ) async {
     var tapped = false;
     await tester.pumpWidget(
       MaterialApp(
@@ -240,9 +232,7 @@ void main() {
     expect(tapped, isTrue);
   });
 
-  test(
-      'Notification cubits handle failure rollbacks, PushRegistrationCubit, and ForegroundNotificationPresenter',
-      () async {
+  test('Notification cubits handle failure rollbacks, PushRegistrationCubit, and ForegroundNotificationPresenter', () async {
     final repo = SandboxNotificationRepository();
     final failing = _FailingNotificationRepo();
 

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../design/tokens.dart';
 
@@ -43,14 +43,15 @@ class PlatformBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final semantic = Theme.of(context).extension<PlatformSemanticColors>() ??
+    final semantic =
+        Theme.of(context).extension<PlatformSemanticColors>() ??
         PlatformSemanticColors.light;
     final (Color accent, IconData icon) = switch (tone) {
       PlatformBannerTone.info => (semantic.info, Icons.info_outline),
       PlatformBannerTone.success => (
-          semantic.success,
-          Icons.check_circle_outline
-        ),
+        semantic.success,
+        Icons.check_circle_outline,
+      ),
       PlatformBannerTone.warning => (semantic.warning, Icons.warning_amber),
       PlatformBannerTone.danger => (semantic.danger, Icons.error_outline),
     };
@@ -77,9 +78,7 @@ class PlatformBanner extends StatelessWidget {
                   if (title != null)
                     Text(
                       title!,
-                      style: Theme.of(context)
-                          .textTheme
-                          .labelLarge
+                      style: Theme.of(context).textTheme.labelLarge
                           ?.copyWith(color: accent),
                     ),
                   Text(message, style: Theme.of(context).textTheme.bodyMedium),

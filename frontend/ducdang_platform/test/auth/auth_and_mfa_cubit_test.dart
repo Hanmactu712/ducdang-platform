@@ -46,45 +46,44 @@ void main() {
     });
 
     test(
-        'runs AuthSyncHook.onSignedIn and restores DeferredDeepLinkStore route',
-        () async {
-      final deepLinks = InMemoryDeferredDeepLinkStore()
-        ..setPendingRoute('/notifications');
-      final lifecycle = SessionLifecycleNotifier();
-      when(() => repo.signInWithProvider(AuthProviderType.apple))
-          .thenAnswer((_) async => const Result.ok(account));
-      when(() => hook.onSignedIn(account))
-          .thenAnswer((_) async => const Result.ok(account));
-      when(() => hook.onBeforeSignOut()).thenAnswer((_) async {});
-      when(() => repo.signOut()).thenAnswer((_) async {});
+      'runs AuthSyncHook.onSignedIn and restores DeferredDeepLinkStore route',
+      () async {
+        final deepLinks = InMemoryDeferredDeepLinkStore()
+          ..setPendingRoute('/notifications');
+        final lifecycle = SessionLifecycleNotifier();
+        when(() => repo.signInWithProvider(AuthProviderType.apple))
+            .thenAnswer((_) async => const Result.ok(account));
+        when(() => hook.onSignedIn(account))
+            .thenAnswer((_) async => const Result.ok(account));
+        when(() => hook.onBeforeSignOut()).thenAnswer((_) async {});
+        when(() => repo.signOut()).thenAnswer((_) async {});
 
-      final cubit = AuthCubit(
-        repository: repo,
-        syncHook: hook,
-        lifecycleNotifier: lifecycle,
-        deferredDeepLinkStore: deepLinks,
-      );
+        final cubit = AuthCubit(
+          repository: repo,
+          syncHook: hook,
+          lifecycleNotifier: lifecycle,
+          deferredDeepLinkStore: deepLinks,
+        );
 
-      await cubit.signInWithProvider(AuthProviderType.apple);
-      expect(cubit.state.status, AuthStatus.authenticated);
-      expect(cubit.state.restoredRoute, '/notifications');
-      expect(deepLinks.pendingRoute, isNull);
+        await cubit.signInWithProvider(AuthProviderType.apple);
+        expect(cubit.state.status, AuthStatus.authenticated);
+        expect(cubit.state.restoredRoute, '/notifications');
+        expect(deepLinks.pendingRoute, isNull);
 
-      final teardowns = <String>[];
-      final sub = lifecycle.onTeardown.listen(teardowns.add);
-      await cubit.signOut();
-      await Future<void>.delayed(Duration.zero);
-      expect(teardowns, contains('sign_out'));
-      verify(() => hook.onBeforeSignOut()).called(1);
+        final teardowns = <String>[];
+        final sub = lifecycle.onTeardown.listen(teardowns.add);
+        await cubit.signOut();
+        await Future<void>.delayed(Duration.zero);
+        expect(teardowns, contains('sign_out'));
+        verify(() => hook.onBeforeSignOut()).called(1);
 
-      await sub.cancel();
-      await cubit.close();
-      await lifecycle.dispose();
-    });
+        await sub.cancel();
+        await cubit.close();
+        await lifecycle.dispose();
+      },
+    );
 
-    test(
-        'MfaCubit handles two-step SMS challenge and requiresRecentLogin on unenroll',
-        () async {
+    test('MfaCubit handles two-step SMS challenge and requiresRecentLogin on unenroll', () async {
       when(() => repo.startSmsMfaChallenge('sms-1'))
           .thenAnswer((_) async => const Result.ok('ver-99'));
       when(
@@ -204,9 +203,7 @@ void main() {
       await cubit.close();
     });
 
-    test(
-        'AuthCubit covers email, anon, link, sync failure, mfa challenge, reset, and stream teardown',
-        () async {
+    test('AuthCubit covers email, anon, link, sync failure, mfa challenge, reset, and stream teardown', () async {
       when(() => repo.signInWithEmail('a@b.com', 'pw'))
           .thenAnswer((_) async => const Result.ok(account));
       when(() => repo.signUpWithEmail('a@b.com', 'pw'))

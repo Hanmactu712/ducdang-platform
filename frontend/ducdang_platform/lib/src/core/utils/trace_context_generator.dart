@@ -33,9 +33,9 @@ abstract final class TraceContextGenerator {
 
   /// Generates a sampled W3C [TraceContext].
   static TraceContext generate() => TraceContext(
-        traceId: _randomHex(16),
-        spanId: _randomHex(8),
-      );
+    traceId: _randomHex(16),
+    spanId: _randomHex(8),
+  );
 
   /// Generates a fresh lowercase hex correlation ID (32 characters).
   static String generateCorrelationId() => _randomHex(16);

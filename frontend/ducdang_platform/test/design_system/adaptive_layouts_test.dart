@@ -1,6 +1,6 @@
 import 'package:ducdang_platform/layouts.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   const widths = <double>[360, 700, 1000, 1300, 1700];
@@ -14,8 +14,9 @@ void main() {
   });
 
   for (final width in widths) {
-    testWidgets('canonical layouts render without overflow at ${width}dp',
-        (tester) async {
+    testWidgets('canonical layouts render without overflow at ${width}dp', (
+      tester,
+    ) async {
       tester.view.physicalSize = Size(width, 900);
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.resetPhysicalSize);

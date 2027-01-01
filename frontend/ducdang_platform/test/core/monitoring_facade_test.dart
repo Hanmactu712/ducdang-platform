@@ -1,6 +1,6 @@
 import 'package:ducdang_platform/core.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   group('MonitoringFacade & Observers', () {
@@ -8,7 +8,7 @@ void main() {
       expect(
         () => HttpOtlpMonitoringSink(
           endpoint: Uri.parse('http://otel.example.com/v1/logs'),
-          sender: (_, __) async {},
+          sender: (_, _) async {},
           isDebugBuild: false,
         ),
         throwsA(isA<PlatformConfigValidationException>()),
@@ -38,24 +38,28 @@ void main() {
       expect(captured.toString(), isNot(contains('a@b.com')));
     });
 
-    test('MonitoringFacade delegates errors, events, breadcrumbs, and userId',
-        () async {
-      final ring = RingBufferMonitoringSink();
-      final facade = MonitoringFacade(sinks: [ring])
-        ..setUserId('pseudo-123')
-        ..addBreadcrumb('opened /legal/terms');
-      await facade
-          .recordEvent('view_legal', attributes: const {'locale': 'en'});
-      await facade.recordError(
-        Exception('secret alice@example.com'),
-        StackTrace.current,
-      );
+    test(
+      'MonitoringFacade delegates errors, events, breadcrumbs, and userId',
+      () async {
+        final ring = RingBufferMonitoringSink();
+        final facade = MonitoringFacade(sinks: [ring])
+          ..setUserId('pseudo-123')
+          ..addBreadcrumb('opened /legal/terms');
+        await facade.recordEvent(
+          'view_legal',
+          attributes: const {'locale': 'en'},
+        );
+        await facade.recordError(
+          Exception('secret alice@example.com'),
+          StackTrace.current,
+        );
 
-      expect(ring.events.length, 1);
-      expect(ring.errors.length, 1);
-      expect(ring.errors.first, isNot(contains('alice@example.com')));
-      expect(ring.breadcrumbs.length, 1);
-    });
+        expect(ring.events.length, 1);
+        expect(ring.errors.length, 1);
+        expect(ring.errors.first, isNot(contains('alice@example.com')));
+        expect(ring.breadcrumbs.length, 1);
+      },
+    );
 
     test('PlatformNavigationObserver emits route breadcrumbs', () {
       final ring = RingBufferMonitoringSink();
@@ -71,18 +75,19 @@ void main() {
     });
 
     test(
-        'StartupPerformanceTracker records deterministic marks via ClockProvider',
-        () {
-      var now = DateTime.utc(2026, 12, 27);
-      final tracker = StartupPerformanceTracker(clock: () => now)
-        ..mark('boot_start');
-      now = now.add(const Duration(milliseconds: 120));
-      tracker.mark('first_frame');
+      'StartupPerformanceTracker records deterministic marks via ClockProvider',
+      () {
+        var now = DateTime.utc(2026, 12, 27);
+        final tracker = StartupPerformanceTracker(clock: () => now)
+          ..mark('boot_start');
+        now = now.add(const Duration(milliseconds: 120));
+        tracker.mark('first_frame');
 
-      expect(
-        tracker.elapsedBetween('boot_start', 'first_frame'),
-        const Duration(milliseconds: 120),
-      );
-    });
+        expect(
+          tracker.elapsedBetween('boot_start', 'first_frame'),
+          const Duration(milliseconds: 120),
+        );
+      },
+    );
   });
 }

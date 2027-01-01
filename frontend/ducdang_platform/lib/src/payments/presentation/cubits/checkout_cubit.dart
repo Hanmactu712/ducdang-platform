@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+
 import '../../../../compliance_vn.dart';
 import '../../../../core.dart';
 
@@ -65,34 +66,33 @@ class CheckoutState extends Equatable {
     String? activeIdempotencyKey,
     PaymentFailure? failure,
     bool clearFailure = false,
-  }) =>
-      CheckoutState(
-        status: status ?? this.status,
-        quote: quote ?? this.quote,
-        order: order ?? this.order,
-        instruction: instruction ?? this.instruction,
-        termsAccepted: termsAccepted ?? this.termsAccepted,
-        b2bInvoice: b2bInvoice ?? this.b2bInvoice,
-        isSubmitting: isSubmitting ?? this.isSubmitting,
-        requiresPermanentAccount:
-            requiresPermanentAccount ?? this.requiresPermanentAccount,
-        activeIdempotencyKey: activeIdempotencyKey ?? this.activeIdempotencyKey,
-        failure: clearFailure ? null : (failure ?? this.failure),
-      );
+  }) => CheckoutState(
+    status: status ?? this.status,
+    quote: quote ?? this.quote,
+    order: order ?? this.order,
+    instruction: instruction ?? this.instruction,
+    termsAccepted: termsAccepted ?? this.termsAccepted,
+    b2bInvoice: b2bInvoice ?? this.b2bInvoice,
+    isSubmitting: isSubmitting ?? this.isSubmitting,
+    requiresPermanentAccount:
+        requiresPermanentAccount ?? this.requiresPermanentAccount,
+    activeIdempotencyKey: activeIdempotencyKey ?? this.activeIdempotencyKey,
+    failure: clearFailure ? null : (failure ?? this.failure),
+  );
 
   @override
   List<Object?> get props => [
-        status,
-        quote,
-        order,
-        instruction,
-        termsAccepted,
-        b2bInvoice,
-        isSubmitting,
-        requiresPermanentAccount,
-        activeIdempotencyKey,
-        failure,
-      ];
+    status,
+    quote,
+    order,
+    instruction,
+    termsAccepted,
+    b2bInvoice,
+    isSubmitting,
+    requiresPermanentAccount,
+    activeIdempotencyKey,
+    failure,
+  ];
 }
 
 /// Cubit orchestrating MoIT-compliant multi-step checkout (permanent-account gate,
@@ -101,14 +101,11 @@ class CheckoutState extends Equatable {
 class CheckoutCubit extends SafeCubit<CheckoutState> {
   /// Creates a [CheckoutCubit].
   CheckoutCubit({
-    required PaymentRepository repository,
-    required PaymentGatewayRegistry registry,
+    required this._repository,
+    required this._registry,
     this.policy = const PaymentCheckoutPolicy(),
-    ClockProvider clock = defaultSystemClock,
-  })  : _repository = repository,
-        _registry = registry,
-        _clock = clock,
-        super(const CheckoutState());
+    this._clock = defaultSystemClock,
+  }) : super(const CheckoutState());
 
   final PaymentRepository _repository;
   final PaymentGatewayRegistry _registry;
@@ -192,8 +189,7 @@ class CheckoutCubit extends SafeCubit<CheckoutState> {
         state.copyWith(
           failure: const PaymentFailure(
             code: 'CONSENT_REQUIRED',
-            message:
-                'Please accept the terms and policies before placing your order.',
+            message: 'Please accept the terms and policies before placing your order.',
           ),
         ),
       );

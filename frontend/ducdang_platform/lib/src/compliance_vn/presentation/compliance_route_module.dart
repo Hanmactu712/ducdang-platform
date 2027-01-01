@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+
 import '../../../core.dart';
 
 import '../domain/moit_entities.dart';
@@ -18,22 +19,22 @@ class ComplianceRouteModule implements PlatformRouteModule {
 
   /// Builds a disclosure screen for a given [DisclosureType].
   final Widget Function(BuildContext context, DisclosureType type)
-      disclosureBuilder;
+  disclosureBuilder;
 
   @override
   List<PlatformRouteDefinition> get routes => [
-        PlatformRouteDefinition(
-          path: '/legal',
-          name: 'legal_hub',
-          isPublicLegalRoute: true,
-          pageBuilder: (context, _) => hubBuilder(context),
-        ),
-        for (final type in DisclosureType.values)
-          PlatformRouteDefinition(
-            path: type.routePath,
-            name: 'legal_${type.name}',
-            isPublicLegalRoute: true,
-            pageBuilder: (context, _) => disclosureBuilder(context, type),
-          ),
-      ];
+    PlatformRouteDefinition(
+      path: '/legal',
+      name: 'legal_hub',
+      isPublicLegalRoute: true,
+      pageBuilder: (context, _) => hubBuilder(context),
+    ),
+    for (final type in DisclosureType.values)
+      PlatformRouteDefinition(
+        path: type.routePath,
+        name: 'legal_${type.name}',
+        isPublicLegalRoute: true,
+        pageBuilder: (context, _) => disclosureBuilder(context, type),
+      ),
+  ];
 }

@@ -22,16 +22,15 @@ void main() {
     List<AuthProviderType> providers = const [AuthProviderType.emailPassword],
     List<MfaFactorInfo> factors = const [],
     AccountDeletionStatus deletionStatus = AccountDeletionStatus.active,
-  }) =>
-      AuthAccount(
-        uid: 'u1',
-        isAnonymous: isAnonymous,
-        emailVerified: emailVerified,
-        maskedIdentifier: 'a***@example.com',
-        providers: providers,
-        enrolledFactors: factors,
-        deletionStatus: deletionStatus,
-      );
+  }) => AuthAccount(
+    uid: 'u1',
+    isAnonymous: isAnonymous,
+    emailVerified: emailVerified,
+    maskedIdentifier: 'a***@example.com',
+    providers: providers,
+    enrolledFactors: factors,
+    deletionStatus: deletionStatus,
+  );
 
   group('AuthGuardEvaluator deterministic priority order', () {
     test('Priority 1: /legal/* bypasses auth, 2FA, and pending-deletion', () {
@@ -47,9 +46,7 @@ void main() {
       );
     });
 
-    test(
-        'Priority 2: pending MFA challenge routes to challenge (null if already there)',
-        () {
+    test('Priority 2: pending MFA challenge routes to challenge (null if already there)', () {
       expect(
         mandatoryEvaluator.evaluate(
           currentPath: '/home',
@@ -72,9 +69,7 @@ void main() {
       );
     });
 
-    test(
-        'Priority 3-7: unauthenticated, anonymous, unverified, no-MFA, pending-deletion',
-        () {
+    test('Priority 3-7: unauthenticated, anonymous, unverified, no-MFA, pending-deletion', () {
       expect(
         mandatoryEvaluator.evaluate(
           currentPath: '/home',

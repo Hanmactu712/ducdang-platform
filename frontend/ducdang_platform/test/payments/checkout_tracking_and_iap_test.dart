@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:ducdang_platform/core.dart';
 import 'package:ducdang_platform/payments.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 class _CapturingExportService implements MediaExportService {
   MediaPayload? saved;
@@ -30,8 +30,7 @@ class _FailingPaymentRepo implements PaymentRepository {
     required int quantity,
     required String providerId,
     required String currencyCode,
-  }) async =>
-      const Result.error(_err);
+  }) async => const Result.error(_err);
 
   @override
   Future<Result<PaymentOrder, PaymentFailure>> createOrder({
@@ -39,14 +38,12 @@ class _FailingPaymentRepo implements PaymentRepository {
     required String idempotencyKey,
     required TermsConsentSnapshot termsConsent,
     B2bInvoiceInfo? b2bInvoice,
-  }) async =>
-      const Result.error(_err);
+  }) async => const Result.error(_err);
 
   @override
   Future<Result<PaymentOrder, PaymentFailure>> getOrderStatus(
     String orderId,
-  ) async =>
-      const Result.error(_err);
+  ) async => const Result.error(_err);
 
   @override
   Stream<PaymentOrder> watchOrderStatus(String orderId) =>
@@ -55,15 +52,13 @@ class _FailingPaymentRepo implements PaymentRepository {
   @override
   Future<Result<PaymentOrder, PaymentFailure>> cancelPendingOrder(
     String orderId,
-  ) async =>
-      const Result.error(_err);
+  ) async => const Result.error(_err);
 
   @override
   Future<Result<List<PaymentOrder>, PaymentFailure>> getOrderHistory({
     int page = 1,
     int pageSize = 20,
-  }) async =>
-      const Result.error(_err);
+  }) async => const Result.error(_err);
 }
 
 class _FakeIapAdapter implements IapStoreAdapter, IapReceiptVerificationPort {
@@ -80,16 +75,14 @@ class _FakeIapAdapter implements IapStoreAdapter, IapReceiptVerificationPort {
   @override
   Future<Result<List<IapStoreProduct>, PaymentFailure>> loadProducts(
     Set<String> productIds,
-  ) async =>
-      shouldFail
-          ? const Result.error(_err)
-          : const Result.ok(<IapStoreProduct>[]);
+  ) async => shouldFail
+      ? const Result.error(_err)
+      : const Result.ok(<IapStoreProduct>[]);
 
   @override
   Future<Result<void, PaymentFailure>> buyProduct(
     IapStoreProduct product,
-  ) async =>
-      shouldFail ? const Result.error(_err) : const Result.ok(null);
+  ) async => shouldFail ? const Result.error(_err) : const Result.ok(null);
 
   @override
   Future<Result<void, PaymentFailure>> restorePurchases() async =>
@@ -101,12 +94,11 @@ class _FakeIapAdapter implements IapStoreAdapter, IapReceiptVerificationPort {
   @override
   Future<Result<IapVerificationResult, PaymentFailure>> verifyReceipt(
     IapPurchaseReceipt receipt,
-  ) async =>
-      shouldFail
-          ? const Result.error(_err)
-          : const Result.ok(
-              IapVerificationResult(outcome: IapVerificationOutcome.verified),
-            );
+  ) async => shouldFail
+      ? const Result.error(_err)
+      : const Result.ok(
+          IapVerificationResult(outcome: IapVerificationOutcome.verified),
+        );
 
   Future<void> dispose() => ctrl.close();
 }
@@ -141,15 +133,12 @@ class _FakeGatewayFailAdapter implements WebPaymentGatewayAdapter {
   @override
   Future<Result<PaymentInstruction, PaymentFailure>> initiateCheckout(
     PaymentOrder order,
-  ) async =>
-      const Result.error(PaymentFailure(code: 'GW_FAIL', message: 'no'));
+  ) async => const Result.error(PaymentFailure(code: 'GW_FAIL', message: 'no'));
 }
 
 void main() {
   group('CheckoutCubit, OrderTrackingCubit & Receipt Export', () {
-    test(
-        'enforces permanent account gate, un-prechecked consent, MST regex, and idempotency',
-        () async {
+    test('enforces permanent account gate, un-prechecked consent, MST regex, and idempotency', () async {
       final repo = SandboxPaymentRepository();
       final registry = PaymentGatewayRegistry()
         ..register(const SePayGatewayAdapter());
@@ -217,16 +206,16 @@ void main() {
       await repo.dispose();
     });
 
-    testWidgets('OrderReceiptView exports localized UTF-8 receipt text file',
-        (tester) async {
+    testWidgets('OrderReceiptView exports localized UTF-8 receipt text file', (
+      tester,
+    ) async {
       final repo = SandboxPaymentRepository();
       final quote = (await repo.createQuote(
         itemId: 'pro',
         quantity: 1,
         providerId: 'SePay',
         currencyCode: 'VND',
-      ))
-          .valueOrNull!;
+      )).valueOrNull!;
       final order = (await repo.createOrder(
         quote: quote,
         idempotencyKey: 'k1',
@@ -235,8 +224,7 @@ void main() {
           policyVersions: const {},
           acceptedAtUtc: DateTime.utc(2026, 12, 27),
         ),
-      ))
-          .valueOrNull!;
+      )).valueOrNull!;
       final export = _CapturingExportService();
 
       await tester.pumpWidget(
@@ -256,57 +244,62 @@ void main() {
   });
 
   group('IapCubit & IapStoreView', () {
-    test('loads store-authoritative pricing and verifies purchase server-side',
-        () async {
-      final adapter = SandboxIapStoreAdapter();
-      final cubit = IapCubit(storeAdapter: adapter, verificationPort: adapter);
-      await cubit.loadProducts({'pro_monthly'});
-      expect(cubit.state.products.single.localizedPriceDisplay, r'$9.99');
+    test(
+      'loads store-authoritative pricing and verifies purchase server-side',
+      () async {
+        final adapter = SandboxIapStoreAdapter();
+        final cubit = IapCubit(
+          storeAdapter: adapter,
+          verificationPort: adapter,
+        );
+        await cubit.loadProducts({'pro_monthly'});
+        expect(cubit.state.products.single.localizedPriceDisplay, r'$9.99');
 
-      await cubit.buy(cubit.state.products.single);
-      await Future<void>.delayed(Duration.zero);
-      expect(
-        cubit.state.lastVerification?.outcome,
-        IapVerificationOutcome.verified,
-      );
+        await cubit.buy(cubit.state.products.single);
+        await Future<void>.delayed(Duration.zero);
+        expect(
+          cubit.state.lastVerification?.outcome,
+          IapVerificationOutcome.verified,
+        );
 
-      await cubit.close();
-      await adapter.dispose();
-    });
+        await cubit.close();
+        await adapter.dispose();
+      },
+    );
 
     testWidgets(
-        'IapStoreView displays subscription auto-renewal disclosure and manage link',
-        (tester) async {
-      final product = IapStoreProduct(
-        productId: 'pro_monthly',
-        title: 'Pro Plan',
-        description: 'Monthly plan',
-        productType: IapProductType.subscription,
-        localizedPriceDisplay: r'$9.99',
-        currencyCode: 'USD',
-        autoRenewalDisclosure: 'Auto-renews monthly.',
-        managementUrl:
-            Uri.parse('https://apps.apple.com/account/subscriptions'),
-      );
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: IapStoreView(
-              products: [product],
-              onBuy: (_) {},
-              onRestore: () {},
+      'IapStoreView displays subscription auto-renewal disclosure and manage link',
+      (tester) async {
+        final product = IapStoreProduct(
+          productId: 'pro_monthly',
+          title: 'Pro Plan',
+          description: 'Monthly plan',
+          productType: IapProductType.subscription,
+          localizedPriceDisplay: r'$9.99',
+          currencyCode: 'USD',
+          autoRenewalDisclosure: 'Auto-renews monthly.',
+          managementUrl: Uri.parse(
+            'https://apps.apple.com/account/subscriptions',
+          ),
+        );
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: IapStoreView(
+                products: [product],
+                onBuy: (_) {},
+                onRestore: () {},
+              ),
             ),
           ),
-        ),
-      );
-      expect(find.text('Auto-renews monthly.'), findsOneWidget);
-      expect(find.text('Manage subscription'), findsOneWidget);
-      expect(find.text('Restore Purchases'), findsOneWidget);
-    });
+        );
+        expect(find.text('Auto-renews monthly.'), findsOneWidget);
+        expect(find.text('Manage subscription'), findsOneWidget);
+        expect(find.text('Restore Purchases'), findsOneWidget);
+      },
+    );
 
-    test(
-        'covers Checkout/Tracking/IAP error paths, cancelPending, gateway adapters, and routes',
-        () async {
+    test('covers Checkout/Tracking/IAP error paths, cancelPending, gateway adapters, and routes', () async {
       final failRepo = _FailingPaymentRepo();
       final reg = PaymentGatewayRegistry()
         ..register(const VnPayGatewayAdapter())
@@ -441,8 +434,8 @@ void main() {
       );
       expect(
         PaymentsRouteModule(
-          returnBuilder: (_, __) => const SizedBox.shrink(),
-          orderDetailBuilder: (_, __) => const SizedBox.shrink(),
+          returnBuilder: (_, _) => const SizedBox.shrink(),
+          orderDetailBuilder: (_, _) => const SizedBox.shrink(),
         ).routes.length,
         2,
       );
@@ -454,8 +447,7 @@ void main() {
         quantity: 1,
         providerId: 'SePay',
         currencyCode: 'VND',
-      ))
-          .valueOrNull!;
+      )).valueOrNull!;
       final oCancel = (await cancelFailRepo.createOrder(
         quote: qCancel,
         idempotencyKey: 'kc',
@@ -464,8 +456,7 @@ void main() {
           policyVersions: const {},
           acceptedAtUtc: DateTime.utc(2026, 12, 27),
         ),
-      ))
-          .valueOrNull!;
+      )).valueOrNull!;
       final tc = OrderTrackingCubit(repository: cancelFailRepo);
       await tc.loadAndWatch(oCancel.orderId);
       await tc.cancelPending();

@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+
 import '../../../../core.dart';
 
 import '../../domain/entities/auth_entities.dart';
@@ -59,15 +60,15 @@ class AuthState extends Equatable {
     bool clearFailure = false,
     String? restoredRoute,
     bool clearRestoredRoute = false,
-  }) =>
-      AuthState(
-        status: status ?? this.status,
-        account: clearAccount ? null : (account ?? this.account),
-        isBusy: isBusy ?? this.isBusy,
-        failure: clearFailure ? null : (failure ?? this.failure),
-        restoredRoute:
-            clearRestoredRoute ? null : (restoredRoute ?? this.restoredRoute),
-      );
+  }) => AuthState(
+    status: status ?? this.status,
+    account: clearAccount ? null : (account ?? this.account),
+    isBusy: isBusy ?? this.isBusy,
+    failure: clearFailure ? null : (failure ?? this.failure),
+    restoredRoute: clearRestoredRoute
+        ? null
+        : (restoredRoute ?? this.restoredRoute),
+  );
 
   @override
   List<Object?> get props => [status, account, isBusy, failure, restoredRoute];
@@ -79,15 +80,11 @@ class AuthState extends Equatable {
 class AuthCubit extends SafeCubit<AuthState> {
   /// Creates an [AuthCubit].
   AuthCubit({
-    required AuthRepository repository,
-    AuthSyncHook? syncHook,
-    SessionLifecycleNotifier? lifecycleNotifier,
-    DeferredDeepLinkStore? deferredDeepLinkStore,
-  })  : _repository = repository,
-        _syncHook = syncHook,
-        _lifecycleNotifier = lifecycleNotifier,
-        _deferredDeepLinkStore = deferredDeepLinkStore,
-        super(const AuthState()) {
+    required this._repository,
+    this._syncHook,
+    this._lifecycleNotifier,
+    this._deferredDeepLinkStore,
+  }) : super(const AuthState()) {
     trackSubscription(
       _repository.watchAuthStateChanges().listen(_onAuthChanged),
     );

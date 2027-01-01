@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../../../components.dart';
 
 /// Turnkey permanent-account registration view supporting email/password.
@@ -79,9 +80,9 @@ class _RegisterViewState extends State<RegisterView> {
             onPressed: widget.isBusy
                 ? null
                 : () => widget.onRegister(
-                      _email.text.trim(),
-                      _password.text,
-                    ),
+                    _email.text.trim(),
+                    _password.text,
+                  ),
           ),
           if (widget.onBackToLogin != null)
             PlatformButton(

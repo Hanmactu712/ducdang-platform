@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Compact drawer/rail legal entry displayed on focused workspace routes
 /// (`isFocusedWorkspaceRoute == true`).

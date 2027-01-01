@@ -75,10 +75,9 @@ abstract interface class PlatformClipboardService {
 class DefaultPlatformClipboardService implements PlatformClipboardService {
   /// Creates a [DefaultPlatformClipboardService].
   DefaultPlatformClipboardService({
-    Iterable<String> Function()? disallowedValuesProvider,
+    this._disallowedValuesProvider,
     Future<void> Function(String text)? writePlainText,
-  })  : _disallowedValuesProvider = disallowedValuesProvider,
-        _writePlainText = writePlainText ?? _defaultWritePlainText;
+  }) : _writePlainText = writePlainText ?? _defaultWritePlainText;
 
   final Iterable<String> Function()? _disallowedValuesProvider;
   final Future<void> Function(String text) _writePlainText;

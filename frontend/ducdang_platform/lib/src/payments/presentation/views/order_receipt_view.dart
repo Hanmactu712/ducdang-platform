@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../../components.dart';
 import '../../../../core.dart';
@@ -57,7 +57,8 @@ class OrderReceiptView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isReadOnlyDispute = order.status == PaymentOrderStatus.refunded ||
+    final isReadOnlyDispute =
+        order.status == PaymentOrderStatus.refunded ||
         order.status == PaymentOrderStatus.disputed;
     return PlatformCard(
       child: Column(

@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'tokens.dart';
 
@@ -45,13 +45,13 @@ class BrandThemeConfig extends Equatable {
 
   @override
   List<Object?> get props => [
-        brandName,
-        primaryColor,
-        secondaryColor,
-        fontFamilyUi,
-        fontFamilyMono,
-        supportedLocales,
-      ];
+    brandName,
+    primaryColor,
+    secondaryColor,
+    fontFamilyUi,
+    fontFamilyMono,
+    supportedLocales,
+  ];
 }
 
 /// Theme extension exposing white-label brand metadata to widgets.
@@ -79,12 +79,11 @@ class PlatformBrandExtension extends ThemeExtension<PlatformBrandExtension> {
     String? brandName,
     String? fontFamilyMono,
     WidgetBuilder? logoBuilder,
-  }) =>
-      PlatformBrandExtension(
-        brandName: brandName ?? this.brandName,
-        fontFamilyMono: fontFamilyMono ?? this.fontFamilyMono,
-        logoBuilder: logoBuilder ?? this.logoBuilder,
-      );
+  }) => PlatformBrandExtension(
+    brandName: brandName ?? this.brandName,
+    fontFamilyMono: fontFamilyMono ?? this.fontFamilyMono,
+    logoBuilder: logoBuilder ?? this.logoBuilder,
+  );
 
   @override
   PlatformBrandExtension lerp(
@@ -102,14 +101,12 @@ abstract final class ThemeFactory {
   /// Builds a light Material 3 [ThemeData] configured with [brand].
   static ThemeData buildLight({
     BrandThemeConfig brand = const BrandThemeConfig(brandName: 'Platform'),
-  }) =>
-      _build(brand, Brightness.light);
+  }) => _build(brand, Brightness.light);
 
   /// Builds a dark Material 3 [ThemeData] configured with [brand].
   static ThemeData buildDark({
     BrandThemeConfig brand = const BrandThemeConfig(brandName: 'Platform'),
-  }) =>
-      _build(brand, Brightness.dark);
+  }) => _build(brand, Brightness.dark);
 
   static ThemeData _build(BrandThemeConfig brand, Brightness brightness) {
     final isDark = brightness == Brightness.dark;
@@ -127,8 +124,9 @@ abstract final class ThemeFactory {
           ? PlatformColors.darkBackground
           : PlatformColors.lightBackground,
     );
-    final semantic =
-        isDark ? PlatformSemanticColors.dark : PlatformSemanticColors.light;
+    final semantic = isDark
+        ? PlatformSemanticColors.dark
+        : PlatformSemanticColors.light;
     final brandExt = PlatformBrandExtension(
       brandName: brand.brandName,
       fontFamilyMono: brand.fontFamilyMono,
@@ -144,14 +142,16 @@ abstract final class ThemeFactory {
           : PlatformColors.lightBackground,
       textTheme: base.textTheme.apply(fontFamily: brand.fontFamilyUi),
       cardTheme: CardThemeData(
-        color:
-            isDark ? PlatformColors.darkSurface : PlatformColors.lightSurface,
+        color: isDark
+            ? PlatformColors.darkSurface
+            : PlatformColors.lightSurface,
         elevation: 0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(PlatformRadii.md),
           side: BorderSide(
-            color:
-                isDark ? PlatformColors.darkBorder : PlatformColors.lightBorder,
+            color: isDark
+                ? PlatformColors.darkBorder
+                : PlatformColors.lightBorder,
           ),
         ),
       ),

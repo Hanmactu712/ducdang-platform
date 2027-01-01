@@ -1,9 +1,13 @@
 import 'dart:async';
 
+import 'package:cupertino_ui/cupertino_ui.dart'
+    show GlobalCupertinoLocalizations;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
 import 'package:intl/intl.dart' as intl;
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 
 import 'ducdang_platform_localizations_en.dart';
 import 'ducdang_platform_localizations_vi.dart';
@@ -63,13 +67,15 @@ import 'ducdang_platform_localizations_vi.dart';
 /// property.
 abstract class DucDangPlatformLocalizations {
   DucDangPlatformLocalizations(String locale)
-      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
   static DucDangPlatformLocalizations of(BuildContext context) {
     return Localizations.of<DucDangPlatformLocalizations>(
-        context, DucDangPlatformLocalizations)!;
+      context,
+      DucDangPlatformLocalizations,
+    )!;
   }
 
   static const LocalizationsDelegate<DucDangPlatformLocalizations> delegate =
@@ -87,16 +93,16 @@ abstract class DucDangPlatformLocalizations {
   /// of delegates is preferred or required.
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
-    delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-  ];
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
-    Locale('vi')
+    Locale('vi'),
   ];
 
   /// No description provided for @authSignInTitle.
@@ -407,7 +413,8 @@ class _DucDangPlatformLocalizationsDelegate
   @override
   Future<DucDangPlatformLocalizations> load(Locale locale) {
     return SynchronousFuture<DucDangPlatformLocalizations>(
-        lookupDucDangPlatformLocalizations(locale));
+      lookupDucDangPlatformLocalizations(locale),
+    );
   }
 
   @override
@@ -428,8 +435,9 @@ DucDangPlatformLocalizations lookupDucDangPlatformLocalizations(Locale locale) {
   }
 
   throw FlutterError(
-      'DucDangPlatformLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
-      'an issue with the localizations generation tool. Please file an issue '
-      'on GitHub with a reproducible sample app and the gen-l10n configuration '
-      'that was used.');
+    'DucDangPlatformLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
 }
