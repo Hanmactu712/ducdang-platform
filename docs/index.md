@@ -34,4 +34,4 @@ import { data as versions } from './versions.data.ts';
 | Stack | Package | Current Version | External API Docs |
 | --- | --- | --- | --- |
 | Backend (`.NET 10`) | `DucDang.Platform` | `{{ versions.backend }}` | [NuGet.org](https://www.nuget.org/packages/DucDang.Platform) (XML IntelliSense bundled) |
-| Frontend (`Flutter >=3.27.0`) | `ducdang_platform` | `{{ versions.frontend }}` | [pub.dev dartdoc](https://pub.dev/documentation/ducdang_platform/latest/) |
+| Frontend (`Flutter >=3.47.0`) | `ducdang_platform` | `{{ versions.frontend }}` | [pub.dev dartdoc](https://pub.dev/documentation/ducdang_platform/latest/) |

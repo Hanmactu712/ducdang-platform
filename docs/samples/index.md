@@ -14,12 +14,13 @@ Both stacks include standalone reference sample projects that consume the unifie
 dotnet test backend/samples/Sample.E2E.Tests/Sample.E2E.Tests.csproj -c Release
 ```
 
-## Flutter Sample (`frontend/samples/flutter_platform_sample/`)
+## Flutter Example (`frontend/ducdang_platform/example/`)
 
-Self-contained Android/iOS/Web sample demonstrating Material 3 theming, locale switching, auth flow, MoIT compliance footer, checkout, and notifications using the single `ducdang_platform` package and `DucDangPlatformLocalizations.delegate`.
+Minimal runnable example (`DucDangPlatformExampleApp`) demonstrating `ThemeFactory` light/dark theming, `DucDangPlatformLocalizations.delegate` with `resolveDucDangPlatformLocalizations` fallback, `PlatformCard`/`PlatformButton`/`PlatformSnackBar`, exact integer `Money`/`MoneyText` formatting, and Web-safe `FirebaseCrashlyticsMonitoringSink`.
 
 ```bash
-cd frontend/samples/flutter_platform_sample
-flutter test
-flutter build web --release --no-web-resources-cdn
+cd frontend/ducdang_platform/example
+flutter pub get
+flutter analyze
+flutter run
 ```

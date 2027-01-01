@@ -1,6 +1,6 @@
 # Flutter Quick Start (`ducdang_platform`)
 
-Install `ducdang_platform` from either **pub.dev** or a pinned **GitHub release tag**.
+Install `ducdang_platform` (Dart `>=3.13.0 <4.0.0`, Flutter `>=3.47.0`, `android`/`ios`/`web`) from either **pub.dev** or a pinned **GitHub release tag**.
 
 ## 1. Install
 
@@ -57,4 +57,9 @@ Omitting `DucDangPlatformLocalizations.delegate` or activating an unsupported lo
 
 ## 3. Modular Entrypoints
 
-Import `package:ducdang_platform/ducdang_platform.dart` for all 8 capabilities, or opt into targeted barrels such as `core.dart`, `design_system.dart`, `auth.dart`, `payments.dart`, or `observability_firebase.dart`.
+Import `package:ducdang_platform/ducdang_platform.dart` for all 8 capabilities, or opt into targeted barrels:
+
+- `core.dart`, `design_system.dart` (`components.dart`, `layouts.dart`), `security.dart`, `auth.dart`
+- `compliance_vn.dart`, `payments.dart`, `notifications.dart`, `observability_firebase.dart`, `l10n.dart`
+
+See the minimal runnable example at `frontend/ducdang_platform/example/` (`DucDangPlatformExampleApp`).
