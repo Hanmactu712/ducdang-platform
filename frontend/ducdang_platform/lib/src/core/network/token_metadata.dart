@@ -6,7 +6,7 @@ import 'package:meta/meta.dart';
 @immutable
 class TokenMetadata extends Equatable {
   /// Creates a [TokenMetadata].
-  const TokenMetadata({
+  const new({
     required this.token,
     required this.expirationTime,
   });

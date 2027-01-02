@@ -9,7 +9,7 @@ import '../../domain/entities/auth_entities.dart';
 ///
 class MfaEnrollmentView extends StatefulWidget {
   /// Creates an [MfaEnrollmentView].
-  const MfaEnrollmentView({
+  const new({
     required this.setup,
     required this.onConfirmCode,
     required this.onCopySecret,

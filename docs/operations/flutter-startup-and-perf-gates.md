@@ -1,8 +1,11 @@
 # Flutter Startup Performance & CI Gates
 
-> **Status**: Active · **Owner**: Platform Engineering · **Last updated**: 2026-12-14 · **Related**: `specs/056-flutter-apps-perf-hardening/spec.md`, `US-056-01`, `FR-056-01`..`FR-056-08`, `NFR-056-01`..`NFR-056-03`, `SC-056-01`, `SC-056-09`
+> **Status**: Reference (Legacy Monorepo Baseline) · **Owner**: Platform Engineering · **Last updated**: 2027-01-01 · **Related**: `specs/056-flutter-apps-perf-hardening/spec.md`, `US-056-01`, `FR-056-01`..`FR-056-08`, `NFR-056-01`..`NFR-056-03`, `SC-056-01`, `SC-056-09`
 
 This runbook documents the non-blocking cold-start architecture, fail-closed cached-session verification, deferred Web chunk loading, and automated Playwright / mobile startup gates for `platform_app` and `admin_app`.
+
+> [!NOTE]
+> This runbook documents the startup architecture and Playwright/mobile gates from the original consuming monorepo (`apps/platform_app`, `apps/admin_app`, `scripts/perf/*`). In this standalone `ducdang-platform` repository, the reusable primitives (`DeferredRouteGate`, `StartupClockBridge`, `StartupInteractiveMarker`, `StartupPerformanceTracker`, `ConnectivityRestoredMonitor`) ship under `frontend/ducdang_platform/lib/src/core/`, and CI runs `flutter analyze --fatal-infos`, `flutter test --coverage`, `scripts/check-frontend-coverage.mjs` (`>= 80%`), `scripts/check-isolation.mjs`, and `scripts/smoke-test-frontend.mjs`. See [Core Architecture](/frontend/flutter-core-architecture).
 
 ## Startup & Fail-Closed Session Architecture
 

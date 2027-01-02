@@ -7,7 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 ///
 class MoitBadgeButton extends StatelessWidget {
   /// Creates a [MoitBadgeButton].
-  const MoitBadgeButton({
+  const new({
     required this.verificationUrl,
     this.badgeImageProvider,
     this.semanticLabel = 'Verified with Ministry of Industry and Trade',

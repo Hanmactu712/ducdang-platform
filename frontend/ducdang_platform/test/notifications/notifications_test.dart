@@ -61,7 +61,7 @@ class _FailingNotificationRepo implements NotificationRepository {
 }
 
 class _FakePushTokenSource implements PushTokenSource {
-  _FakePushTokenSource();
+  new();
   final bool granted = true;
   final String? token = 'fcm-tok-1';
   final StreamController<RemoteNotificationPayload> fg =

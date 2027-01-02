@@ -6,7 +6,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
-class _TestResources with ManagedResourceMixin {}
+class _TestResources with ManagedResourceMixin;
 
 class _TestTokenRefresher implements TokenRefresher {
   @override
@@ -256,4 +256,4 @@ class _StubAdapter implements HttpClientAdapter {
 
 GoRouterState _fakeState() => _FakeGoRouterState();
 
-class _FakeGoRouterState extends Fake implements GoRouterState {}
+class _FakeGoRouterState extends Fake implements GoRouterState;

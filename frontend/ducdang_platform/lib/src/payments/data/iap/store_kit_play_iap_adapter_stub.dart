@@ -6,7 +6,7 @@ import '../../domain/entities/payment_entities.dart';
 /// Web/unsupported stub implementation of [IapStoreAdapter].
 class StoreKitPlayIapAdapter implements IapStoreAdapter {
   /// Creates a stub [StoreKitPlayIapAdapter] returning unavailable on Web.
-  const StoreKitPlayIapAdapter();
+  const new();
 
   @override
   Future<bool> isAvailable() async => false;

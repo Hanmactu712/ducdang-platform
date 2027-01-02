@@ -7,7 +7,7 @@ import 'platform_snack_bar.dart';
 ///
 class PlatformCopyableCodeRow extends StatelessWidget {
   /// Creates a [PlatformCopyableCodeRow].
-  const PlatformCopyableCodeRow({
+  const new({
     required this.label,
     required this.value,
     required this.onCopy,

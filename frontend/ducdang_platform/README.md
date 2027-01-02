@@ -1,6 +1,6 @@
 # ducdang_platform
 
-Unified, tri-platform (`android`, `ios`, `web`), MIT-licensed Flutter application platform consolidating 8 modular Clean Architecture capabilities in a single package.
+Unified, tri-platform (`android`, `ios`, `web`), MIT-licensed Flutter application platform consolidating 8 modular Clean Architecture capabilities in a single package (Dart `>=3.13.0 <4.0.0`, Flutter `>=3.47.0`).
 
 ## Included Capabilities
 
@@ -20,7 +20,7 @@ Unified, tri-platform (`android`, `ios`, `web`), MIT-licensed Flutter applicatio
 
 ```yaml
 dependencies:
-  ducdang_platform: ^1.0.0
+  ducdang_platform: ^1.0.1
 ```
 
 ### GitHub Version Tag
@@ -31,7 +31,7 @@ dependencies:
     git:
       url: https://github.com/Hanmactu712/ducdang-platform.git
       path: frontend/ducdang_platform
-      ref: frontend-v1.0.0
+      ref: frontend-v1.0.1
 ```
 
 ## Quick Start
@@ -64,6 +64,8 @@ class MyApp extends StatelessWidget {
 ```
 
 Omitting `DucDangPlatformLocalizations.delegate` or running in an unsupported locale safely falls back to English inside platform widgets.
+
+See [`example/lib/main.dart`](example/lib/main.dart) for a complete runnable example.
 
 ## Documentation & License
 

@@ -8,7 +8,7 @@ import 'package:meta/meta.dart';
 @immutable
 class Money extends Equatable {
   /// Creates a [Money] value object from exact [minorUnits].
-  const Money({
+  const new({
     required this.minorUnits,
     required this.currencyCode,
     required this.scale,
@@ -18,7 +18,7 @@ class Money extends Equatable {
   ///
   /// Rejects empty/whitespace strings, scientific notation (`1e5`), multiple dots,
   /// non-digits, and excess non-zero fractional precision beyond `scale`.
-  factory Money.parseDecimalString(
+  factory parseDecimalString(
     String raw, {
     required String currencyCode,
     int? scaleOverride,
@@ -66,7 +66,7 @@ class Money extends Equatable {
   }
 
   /// Creates a zero-valued [Money] instance for [currencyCode].
-  factory Money.zero({required String currencyCode, int? scaleOverride}) {
+  factory zero({required String currencyCode, int? scaleOverride}) {
     final code = currencyCode.trim().toUpperCase();
     final scale = scaleOverride ?? defaultCurrencyScales[code] ?? 2;
     return Money(minorUnits: 0, currencyCode: code, scale: scale);

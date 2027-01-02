@@ -6,7 +6,7 @@ import '../../../../components.dart';
 ///
 class RegisterView extends StatefulWidget {
   /// Creates a [RegisterView].
-  const RegisterView({
+  const new({
     required this.onRegister,
     this.onBackToLogin,
     this.errorMessage,

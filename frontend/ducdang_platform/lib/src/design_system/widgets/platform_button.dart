@@ -21,7 +21,7 @@ enum PlatformButtonVariant {
 ///
 class PlatformButton extends StatelessWidget {
   /// Creates a [PlatformButton].
-  const PlatformButton({
+  const new({
     required this.label,
     required this.onPressed,
     this.variant = PlatformButtonVariant.primary,

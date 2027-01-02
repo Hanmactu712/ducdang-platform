@@ -10,7 +10,7 @@ import '../../domain/entities/iap_entities.dart';
 ///
 class IapStoreView extends StatelessWidget {
   /// Creates an [IapStoreView].
-  const IapStoreView({
+  const new({
     required this.products,
     required this.onBuy,
     required this.onRestore,

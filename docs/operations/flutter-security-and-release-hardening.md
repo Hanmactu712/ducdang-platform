@@ -1,8 +1,11 @@
 # Flutter Security & Release Hardening
 
-> **Status**: Active · **Owner**: Platform Engineering · **Last updated**: 2026-12-14 · **Related**: `US-056-03`, `FR-056-17`, `FR-056-24`..`FR-056-35`, `SEC-056-01`..`SEC-056-13`
+> **Status**: Reference (Legacy Monorepo Baseline) · **Owner**: Platform Engineering · **Last updated**: 2027-01-01 · **Related**: `US-056-03`, `FR-056-17`, `FR-056-24`..`FR-056-35`, `SEC-056-01`..`SEC-056-13`
 
 This operational guide documents the client-side defense-in-depth controls, build-time secret injection, Web Content Security Policy (CSP), clipboard screening, and mobile anti-capture/R8 hardening applied across `platform_app`, `admin_app`, and all six shared Dart packages.
+
+> [!NOTE]
+> The table and commands below reflect the original monorepo verification suite (`apps/platform_app`, `apps/admin_app`, `scripts/perf/*`, `scripts/build/*`). In this standalone `ducdang-platform` repository, the consolidated package lives at `frontend/ducdang_platform/` and is verified via `test/architecture/layer_boundary_test.dart`, `scripts/check-isolation.mjs`, `scripts/check-frontend-coverage.mjs`, `scripts/smoke-test-frontend.mjs`, and `.github/workflows/ci.yml`. See [Core Architecture](/frontend/flutter-core-architecture) and [Auth & Security](/frontend/flutter-auth-and-security) for the current APIs (`RedirectSafetyPolicy`, `SecureTransportPolicy`, `RouteParamValidator`, `PlatformClipboardService`, `DefaultMediaExportService`, `PiiSanitizer`, and `ScreenProtectionGate`).
 
 ## Defense-in-Depth Control Architecture
 

@@ -8,7 +8,7 @@ import 'stream_listenable_adapter.dart';
 ///
 class ManagedGoRouter {
   /// Creates a [ManagedGoRouter].
-  ManagedGoRouter({
+  new({
     required this.router,
     List<Listenable> ownedListeners = const <Listenable>[],
   }) : _ownedListeners = List<Listenable>.unmodifiable(ownedListeners);

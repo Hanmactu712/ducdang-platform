@@ -25,6 +25,7 @@ This guide helps downstream applications upgrade from the legacy multi-package l
 ## Frontend Mapping (`ducdang_platform`)
 
 - Replace all `platform_*` dependencies with a single `ducdang_platform` dependency (`pub.dev` or `frontend-vX.Y.Z` Git tag with `path: frontend/ducdang_platform`).
-- Replace per-package localization delegates with the single `DucDangPlatformLocalizations.delegate`.
+- Upgrade SDK floor to Dart `>=3.13.0 <4.0.0` and Flutter `>=3.47.0`, importing `package:material_ui/material_ui.dart` and `package:cupertino_ui/cupertino_ui.dart` in place of legacy SDK `flutter/material.dart` / `flutter/cupertino.dart` barrels.
+- Replace per-package localization delegates with the single `DucDangPlatformLocalizations.delegate` (plus `GlobalMaterialLocalizations.delegate` from `material_ui`, `GlobalWidgetsLocalizations.delegate` from `flutter_localizations`, and `GlobalCupertinoLocalizations.delegate` from `cupertino_ui`).
 - Replace `package:platform_<cap>/...` imports with `package:ducdang_platform/<cap>.dart` (or `package:ducdang_platform/ducdang_platform.dart`).
 - Remove any unused transitive platform packages (such as `graphql_flutter` or `flutter_form_builder`) if your app does not import them directly.

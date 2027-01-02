@@ -7,7 +7,7 @@ import '../../../core.dart';
 ///
 class NotificationsRouteModule implements PlatformRouteModule {
   /// Creates a [NotificationsRouteModule].
-  const NotificationsRouteModule({
+  const new({
     required this.inboxBuilder,
     this.preferencesBuilder,
     this.devicesBuilder,

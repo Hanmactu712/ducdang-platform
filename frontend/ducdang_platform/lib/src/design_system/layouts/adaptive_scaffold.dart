@@ -8,7 +8,7 @@ import 'responsive_layout_builder.dart';
 @immutable
 class AdaptiveDestination {
   /// Creates an [AdaptiveDestination].
-  const AdaptiveDestination({
+  const new({
     required this.icon,
     required this.label,
     this.selectedIcon,
@@ -33,7 +33,7 @@ class AdaptiveDestination {
 ///
 class AdaptiveScaffold extends StatelessWidget {
   /// Creates an [AdaptiveScaffold].
-  const AdaptiveScaffold({
+  const new({
     required this.destinations,
     required this.selectedIndex,
     required this.onDestinationSelected,

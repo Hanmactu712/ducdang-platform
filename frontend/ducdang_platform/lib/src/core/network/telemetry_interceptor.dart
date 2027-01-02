@@ -7,7 +7,7 @@ import '../utils/trace_context_generator.dart';
 ///
 class TelemetryInterceptor extends Interceptor {
   /// Creates a [TelemetryInterceptor].
-  TelemetryInterceptor({this.logger});
+  new({this.logger});
 
   /// Optional structured logger receiving sanitized request diagnostics.
   final PlatformLogger? logger;

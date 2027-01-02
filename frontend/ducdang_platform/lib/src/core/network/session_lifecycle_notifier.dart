@@ -27,7 +27,7 @@ class SessionLifecycleNotifier {
 ///
 class SyncFreshnessStore {
   /// Creates a [SyncFreshnessStore].
-  SyncFreshnessStore({this._clock = defaultSystemClock});
+  new({ClockProvider clock = defaultSystemClock}) : _clock = clock;
 
   final ClockProvider _clock;
   DateTime? _lastMutationUtc;

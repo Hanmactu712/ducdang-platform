@@ -6,7 +6,7 @@ import 'package:meta/meta.dart';
 @immutable
 class ProblemDetails extends Equatable {
   /// Creates a [ProblemDetails] error descriptor.
-  const ProblemDetails({
+  const new({
     required this.title,
     required this.status,
     this.type,
@@ -18,7 +18,7 @@ class ProblemDetails extends Equatable {
   });
 
   /// Deserializes a [ProblemDetails] instance from a JSON map.
-  factory ProblemDetails.fromJson(Map<String, dynamic> json) {
+  factory fromJson(Map<String, dynamic> json) {
     Map<String, List<String>>? parsedErrors;
     if (json['errors'] is Map) {
       final rawErrors = json['errors'] as Map<dynamic, dynamic>;

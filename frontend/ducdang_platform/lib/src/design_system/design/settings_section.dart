@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 ///
 class SettingsSection extends StatelessWidget {
   /// Creates a [SettingsSection].
-  const SettingsSection({
+  const new({
     required this.title,
     required this.children,
     this.subtitle,

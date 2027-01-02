@@ -9,7 +9,7 @@ import 'platform_button.dart';
 ///
 class PlatformAsyncStateView<T> extends StatelessWidget {
   /// Creates a [PlatformAsyncStateView].
-  const PlatformAsyncStateView({
+  const new({
     required this.state,
     required this.builder,
     this.emptyTitle = 'Nothing here yet',

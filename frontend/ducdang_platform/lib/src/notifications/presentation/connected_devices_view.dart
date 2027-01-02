@@ -8,7 +8,7 @@ import '../domain/notification_entities.dart';
 ///
 class ConnectedDevicesView extends StatelessWidget {
   /// Creates a [ConnectedDevicesView].
-  const ConnectedDevicesView({
+  const new({
     required this.state,
     required this.onRetry,
     required this.onRemoveDevice,

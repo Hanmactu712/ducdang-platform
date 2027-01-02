@@ -8,7 +8,7 @@ import '../../domain/entities/payment_entities.dart';
 ///
 class OrderStatusBadge extends StatelessWidget {
   /// Creates an [OrderStatusBadge].
-  const OrderStatusBadge({
+  const new({
     required this.status,
     super.key,
   });

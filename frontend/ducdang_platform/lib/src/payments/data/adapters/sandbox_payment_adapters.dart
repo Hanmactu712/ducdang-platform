@@ -11,7 +11,7 @@ import '../../domain/services/gateway_and_repository.dart';
 ///
 class SandboxPaymentRepository implements PaymentRepository {
   /// Creates a [SandboxPaymentRepository].
-  SandboxPaymentRepository({this._clock = defaultSystemClock});
+  new({ClockProvider clock = defaultSystemClock}) : _clock = clock;
 
   final ClockProvider _clock;
   final Map<String, PaymentOrder> _orders = <String, PaymentOrder>{};

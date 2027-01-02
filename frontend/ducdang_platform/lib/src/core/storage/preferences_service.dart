@@ -23,7 +23,7 @@ abstract interface class PreferencesService {
 ///
 class SharedPreferencesService implements PreferencesService {
   /// Creates a [SharedPreferencesService].
-  SharedPreferencesService([SharedPreferences? prefs]) : _prefs = prefs;
+  new([SharedPreferences? prefs]) : _prefs = prefs;
 
   SharedPreferences? _prefs;
 

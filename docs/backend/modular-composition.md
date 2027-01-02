@@ -1,6 +1,6 @@
 # Modular Composition & Two-Stage CLI
 
-> **Status**: Active · **Owner**: Platform / Architecture · **Last updated**: 2026-12-20 · **Related**: [Platform Index](/overview/architecture), `specs/059-core-backend-platform/spec.md`, `US-059-01`, `FR-059-01`, `FR-059-02`, `FR-059-15`
+> **Status**: Active · **Owner**: Platform / Architecture · **Last updated**: 2027-01-01 · **Related**: [Platform Index](/overview/architecture), [Runnable Samples](/samples/)
 
 ## Declarative Bootstrap
 
@@ -12,16 +12,19 @@ builder.AddPlatformHost("my-service", profile =>
 {
     profile.HostRole = HostRole.WriteOnly; // WriteOnly | ReadOnly | Combined
     profile.EnableFastEndpoints = true;
+    profile.EnableFileStorage = true;
     profile.DatabaseSchema = "my_service";
+    profile.IncludeFirebaseJwksHealthCheck = false; // offline local/Docker runs
 });
 var app = builder.Build();
-app.UsePlatformHost();
+app.UsePlatformHost(); // Automatically maps /health/live and /health/ready
 return await app.RunPlatformHostAsync(args);
 ```
 
 - **Zero unused connections**: disabled capabilities (GraphQL, WebSockets, distributed rate limiting, cloud-broker live invalidation, storage) open zero sockets.
 - **Conditional Redis validation**: Staging/Production requires `ConnectionStrings:Redis` (or `Redis:ConnectionString`) **strictly** when `EnableGraphQlSubscriptions`, `EnableDistributedRateLimiting`, or `EnableCloudBrokerLiveRuntimeOverrides` is enabled.
 - **DI integrity**: `ValidateScopes = true` and `ValidateOnBuild = true` are always active across every environment (`Constitution B1`).
+- **Do not duplicate health routes**: `UsePlatformHost()` calls `MapKernelHealthChecks()`, mapping `/health/live` and `/health/ready` automatically.
 
 ## Fixed 12-Step Pipeline
 
@@ -34,9 +37,25 @@ return await app.RunPlatformHostAsync(args);
 7. BodySizeLimit (global + per-route overrides)
 8. Authentication (`SmartAuth` -> Firebase JWT Bearer)
 9. RateLimiter (fail-safe distributed Redis / local fallback)
-10. Authorization (named policies + Anti-CSRF + user lifecycle guards)
+10. Authorization (named policies + Anti-CSRF + user lifecycle guards + `ConfigurePostAuthorizationMiddleware` for opt-in `HttpIdempotencyMiddleware`)
 11. WebSockets (opt-in)
-12. Health (`/health/live`, `/health/ready`) / FastEndpoints / GraphQL / OpenAPI (non-prod only)
+12. Health (`/health/live`, `/health/ready`) / FastEndpoints / GraphQL (`UsePlatformReadGraphQl`) / OpenAPI (non-prod only)
+
+## Read-Only GraphQL Attachment (`DucDang.Platform.Read.GraphQL`)
+
+Keep `DucDang.Platform.Hosting` free of HotChocolate dependencies by attaching schemas through `PlatformHostProfile.UsePlatformReadGraphQl(...)`:
+
+- **Consumer schema (`/graphql`)**: query-only (`GraphQlMutationForbiddenValidator.ValidateNoMutations`), depth/cost ceilings, optional Redis subscriptions (`EnableGraphQlSubscriptions`), cursor pagination (`[UsePaging]`), filtering, and sorting.
+- **Admin schema (`/graphql/admin`)**: isolated `Administrator`-gated schema using `KernelAdminQueryHelpers` (`serviceInfo`, `configSections`, `auditLogs`).
+- **Bounded exports (`GET /api/v1/admin/exports/*`)**: permitted on `HostRole.ReadOnly` hosts via `MapKernelAdminObservationEndpoints` + `IKernelAdminObservationSource` + `BoundedAdminExportWriter` (requires `X-Admin-Reason`).
+
+## Reference Sample Layout (`backend/samples/`)
+
+| Host / Project | Role | Key Patterns Demonstrated |
+| --- | --- | --- |
+| `Sample.Contracts` | Shared contracts | `SampleTopologyCatalog`, `SampleRuntimeConfigCatalog`, `SampleSeedIds` (`DeterministicGuid`) |
+| `Sample.WriteHost` | `HostRole.WriteOnly` (`5101`) | FastEndpoints (`SampleFastEndpoints.cs`), `HttpIdempotencyMiddleware`, `AddKernelEfCoreRuntimeConfig`, `MapKernelAdminConfigEndpoints`, `KernelQueuedWorker`, `KernelPeriodicWorker`, `BinaryRangeStream` & `SseStream` route categories |
+| `Sample.ReadHost` | `HostRole.ReadOnly` (`5102`) | `UsePlatformReadGraphQl`, `SampleReadDataSeeder`, Wolverine consumers, `SampleAdminObservationSource`, CSV export |
 
 ## Two-Stage CLI Registry
 

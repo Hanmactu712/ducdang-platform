@@ -7,7 +7,7 @@ import 'package:meta/meta.dart';
 @immutable
 class TraceContext {
   /// Creates a [TraceContext].
-  const TraceContext({
+  const new({
     required this.traceId,
     required this.spanId,
     this.traceFlags = '01',

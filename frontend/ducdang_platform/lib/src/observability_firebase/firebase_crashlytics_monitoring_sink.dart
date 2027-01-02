@@ -8,10 +8,11 @@ import 'firebase_crashlytics_delegate.dart';
 /// to Firebase Crashlytics. Strictly no-op on Web.
 class FirebaseCrashlyticsMonitoringSink implements MonitoringSink {
   /// Creates a [FirebaseCrashlyticsMonitoringSink].
-  FirebaseCrashlyticsMonitoringSink({
-    this._delegate,
+  new({
+    CrashlyticsDelegate? delegate,
     bool? isWebOverride,
-  }) : _isWeb = isWebOverride ?? kIsWeb;
+  }) : _delegate = delegate,
+       _isWeb = isWebOverride ?? kIsWeb;
 
   final CrashlyticsDelegate? _delegate;
   final bool _isWeb;

@@ -30,7 +30,7 @@ enum EndpointTopologyMode {
 ///
 class PlatformConfigValidationException implements Exception {
   /// Creates a [PlatformConfigValidationException] carrying [violations].
-  const PlatformConfigValidationException(this.violations);
+  const new(this.violations);
 
   /// Human-readable validation failure diagnostics.
   final List<String> violations;
@@ -43,7 +43,7 @@ class PlatformConfigValidationException implements Exception {
 /// Validated, secret-free runtime environment configuration.
 ///
 class EnvironmentConfig extends Equatable {
-  const EnvironmentConfig._({
+  const new _({
     required this.flavor,
     required this.endpoints,
     required this.topologyMode,
@@ -52,7 +52,7 @@ class EnvironmentConfig extends Equatable {
   });
 
   /// Validates [endpoints] and [publicFlags] against TLS and forbidden-secret rules.
-  factory EnvironmentConfig.validate({
+  factory validate({
     required AppEnvironmentFlavor flavor,
     required ServiceEndpointsConfig endpoints,
     EndpointTopologyMode topologyMode = EndpointTopologyMode.multiService,

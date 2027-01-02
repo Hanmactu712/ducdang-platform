@@ -12,7 +12,7 @@ import '../../domain/entities/payment_entities.dart';
 ///
 class OrderReceiptView extends StatelessWidget {
   /// Creates an [OrderReceiptView].
-  const OrderReceiptView({
+  const new({
     required this.order,
     this.exportService = const DefaultMediaExportService(),
     this.onOpenRefundPolicy,

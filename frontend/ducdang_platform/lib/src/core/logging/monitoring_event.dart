@@ -8,7 +8,7 @@ import 'log_entry.dart';
 @immutable
 class MonitoringEvent extends Equatable {
   /// Creates a [MonitoringEvent].
-  const MonitoringEvent({
+  const new({
     required this.name,
     required this.severity,
     required this.timestampUtc,

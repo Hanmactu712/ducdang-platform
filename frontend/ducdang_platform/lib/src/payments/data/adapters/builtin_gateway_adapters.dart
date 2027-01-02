@@ -7,7 +7,7 @@ import '../../domain/services/gateway_and_repository.dart';
 ///
 class VnPayGatewayAdapter implements WebPaymentGatewayAdapter {
   /// Creates a [VnPayGatewayAdapter].
-  const VnPayGatewayAdapter();
+  const new();
 
   @override
   String get providerId => 'VNPay';
@@ -52,7 +52,7 @@ class VnPayGatewayAdapter implements WebPaymentGatewayAdapter {
 ///
 class SePayGatewayAdapter implements WebPaymentGatewayAdapter {
   /// Creates a [SePayGatewayAdapter].
-  const SePayGatewayAdapter();
+  const new();
 
   @override
   String get providerId => 'SePay';
@@ -120,7 +120,7 @@ class SePayGatewayAdapter implements WebPaymentGatewayAdapter {
 ///
 class StripeGatewayAdapter implements WebPaymentGatewayAdapter {
   /// Creates a [StripeGatewayAdapter].
-  const StripeGatewayAdapter({
+  const new({
     this.providerId = 'Stripe',
     this.displayName = 'Stripe',
   });

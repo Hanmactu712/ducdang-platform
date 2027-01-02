@@ -6,7 +6,7 @@ import 'token_refresher.dart';
 ///
 class AuthInterceptor extends Interceptor {
   /// Creates an [AuthInterceptor].
-  AuthInterceptor({
+  new({
     required this.tokenRefresher,
     required this.clientPlatform,
   });

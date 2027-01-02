@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 ///
 class MandatoryCategoryBadge extends StatelessWidget {
   /// Creates a [MandatoryCategoryBadge].
-  const MandatoryCategoryBadge({
+  const new({
     this.label = 'Required',
     super.key,
   });

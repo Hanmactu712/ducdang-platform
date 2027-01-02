@@ -9,7 +9,8 @@ import 'managed_resource_mixin.dart';
 ///
 abstract class SafeCubit<S> extends Cubit<S> with ManagedResourceMixin {
   /// Creates a [SafeCubit] starting with [initialState].
-  SafeCubit(super.initialState);
+  // ignore: matching_super_parameters
+  new(super.initialState);
 
   /// Emits [state] only if this cubit has not been closed.
   void safeEmit(S state) {

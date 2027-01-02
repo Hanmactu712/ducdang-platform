@@ -10,7 +10,7 @@ import '../widgets/mfa_factor_picker.dart';
 ///
 class MfaChallengeView extends StatefulWidget {
   /// Creates an [MfaChallengeView].
-  const MfaChallengeView({
+  const new({
     required this.enrolledFactors,
     required this.onVerifyCode,
     this.onStartSmsChallenge,

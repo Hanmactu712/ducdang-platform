@@ -30,3 +30,21 @@
 6. `payments.dart`
 7. `notifications.dart`
 8. `observability_firebase.dart` (Web-safe conditional `dart.library.io` export)
+
+Additional convenience barrels: `ducdang_platform.dart` (umbrella) and `l10n.dart` (committed EN/VI `DucDangPlatformLocalizations` with safe English fallback).
+
+### Key Frontend Package Dependencies
+
+| Package | Constraint | Role |
+| --- | --- | --- |
+| `material_ui` / `cupertino_ui` | `^1.14.0` / `^1.1.8` | Standalone Material 3 & Cupertino UI libraries (replacing SDK `flutter/material.dart` / `flutter/cupertino.dart`) |
+| `go_router` | `^18.2.1` | Declarative routing factory & modules |
+| `flutter_bloc` | `^9.1.1` | `SafeCubit` / `SafeBloc` state management |
+| `dio` | `^5.8.0+1` | REST HTTP client & interceptors |
+| `flutter_secure_storage` / `shared_preferences` | `^11.2.0` / `^2.5.5` | Secure vault & lightweight preferences |
+| `share_plus` / `file_saver` / `web` | `^13.3.1` / `^0.9.1` / `^1.1.0` | Conditional IO (`share_plus`) & Web Share API / download export |
+| `flutter_markdown_plus` | `^2.0.2` | Sanitized Markdown legal disclosure rendering |
+| `firebase_auth` | `^7.0.0` | Authentication & MFA datasource |
+| `firebase_crashlytics` | `^6.0.0` | Opt-in mobile crash reporting (isolated via `dart.library.io`) |
+| `in_app_purchase` | `^3.2.1` | Mobile IAP adapter (isolated via `dart.library.io`) |
+| `very_good_analysis` (dev) | `^11.1.0` | Strict static analysis baseline |

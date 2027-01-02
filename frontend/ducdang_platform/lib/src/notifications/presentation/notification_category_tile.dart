@@ -8,7 +8,7 @@ import 'notification_channel_switch_row.dart';
 ///
 class NotificationCategoryTile extends StatelessWidget {
   /// Creates a [NotificationCategoryTile].
-  const NotificationCategoryTile({
+  const new({
     required this.categoryTitle,
     required this.preferences,
     required this.onToggle,

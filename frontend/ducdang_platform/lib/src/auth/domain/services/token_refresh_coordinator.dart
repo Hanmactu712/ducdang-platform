@@ -12,14 +12,18 @@ typedef TokenMetadataFetcher = Future<TokenMetadata?> Function({
 ///
 class TokenRefreshCoordinator implements TokenRefresher {
   /// Creates a [TokenRefreshCoordinator].
-  TokenRefreshCoordinator({
-    required this._fetcher,
+  new({
+    required TokenMetadataFetcher fetcher,
     this.preExpiryBuffer = const Duration(minutes: 5),
-    this._clock = defaultSystemClock,
-    this._vault,
-    this._lifecycleNotifier,
-    this._onExternalSignOutOrRevocation,
-  });
+    ClockProvider clock = defaultSystemClock,
+    SecureStorageVault? vault,
+    SessionLifecycleNotifier? lifecycleNotifier,
+    Future<void> Function()? onExternalSignOutOrRevocation,
+  }) : _fetcher = fetcher,
+       _clock = clock,
+       _vault = vault,
+       _lifecycleNotifier = lifecycleNotifier,
+       _onExternalSignOutOrRevocation = onExternalSignOutOrRevocation;
 
   final TokenMetadataFetcher _fetcher;
   final ClockProvider _clock;
@@ -41,7 +45,7 @@ class TokenRefreshCoordinator implements TokenRefresher {
     if (!forceRefresh &&
         cached != null &&
         cached.expirationTime.isAfter(_clock().add(preExpiryBuffer))) {
-      return Future<String?>.value(cached.token);
+      return Future<String?>.syncValue(cached.token);
     }
 
     final existing = _inFlight;

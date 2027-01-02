@@ -9,7 +9,8 @@ import 'managed_resource_mixin.dart';
 ///
 abstract class SafeBloc<E, S> extends Bloc<E, S> with ManagedResourceMixin {
   /// Creates a [SafeBloc] starting with [initialState].
-  SafeBloc(super.initialState);
+  // ignore: matching_super_parameters
+  new(super.initialState);
 
   /// Emits [state] only if the bloc is open and [emit] is not done.
   void safeEmit(Emitter<S> emit, S state) {

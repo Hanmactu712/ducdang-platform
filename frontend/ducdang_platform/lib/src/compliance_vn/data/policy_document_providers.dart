@@ -12,7 +12,7 @@ typedef BundledDocumentLoader = Future<PolicyDocument> Function(
 ///
 class BundledPolicyDocumentProvider implements PolicyDocumentProvider {
   /// Creates a [BundledPolicyDocumentProvider].
-  const BundledPolicyDocumentProvider({
+  const new({
     this.loader,
   });
 
@@ -26,7 +26,7 @@ class BundledPolicyDocumentProvider implements PolicyDocumentProvider {
     bool storeSafeMobile = false,
   }) async {
     if (loader != null) {
-      return loader!(type, localeCode, storeSafeMobile);
+      return await loader!(type, localeCode, storeSafeMobile);
     }
     final body =
         storeSafeMobile &&
@@ -52,7 +52,7 @@ class BundledPolicyDocumentProvider implements PolicyDocumentProvider {
 ///
 class RemoteCmsPolicyDocumentProvider implements PolicyDocumentProvider {
   /// Creates a [RemoteCmsPolicyDocumentProvider].
-  const RemoteCmsPolicyDocumentProvider({
+  const new({
     required this.allowedOrigins,
     required this.fetcher,
     required this.fallback,
@@ -110,7 +110,7 @@ class RemoteCmsPolicyDocumentProvider implements PolicyDocumentProvider {
   }) async {
     final target = remoteUrl ?? remoteUrlResolver?.call(type, localeCode);
     if (target == null || !isTrustedOrigin(target)) {
-      return fallback.loadDocument(
+      return await fallback.loadDocument(
         type,
         localeCode: localeCode,
         storeSafeMobile: storeSafeMobile,
@@ -136,7 +136,7 @@ class RemoteCmsPolicyDocumentProvider implements PolicyDocumentProvider {
         isStoreSafeVariant: storeSafeMobile,
       );
     } on Object {
-      return fallback.loadDocument(
+      return await fallback.loadDocument(
         type,
         localeCode: localeCode,
         storeSafeMobile: storeSafeMobile,

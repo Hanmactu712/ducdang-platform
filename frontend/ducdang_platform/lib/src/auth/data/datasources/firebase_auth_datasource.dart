@@ -4,7 +4,6 @@ import 'package:firebase_auth/firebase_auth.dart' as fb;
 import 'package:flutter/foundation.dart' show kIsWeb;
 
 import '../../../../core.dart';
-
 import '../../domain/entities/auth_entities.dart';
 import '../../domain/repositories/auth_repository.dart';
 
@@ -14,7 +13,7 @@ import '../../domain/repositories/auth_repository.dart';
 ///
 class FirebaseAuthDatasource implements AuthRepository {
   /// Creates a [FirebaseAuthDatasource].
-  FirebaseAuthDatasource({
+  new({
     required this.config,
     fb.FirebaseAuth? firebaseAuth,
     this.onExternalSignOut,
@@ -392,7 +391,7 @@ class FirebaseAuthDatasource implements AuthRepository {
         );
       }
     }
-    return completer.future;
+    return await completer.future;
   }
 
   @override
@@ -480,7 +479,7 @@ class FirebaseAuthDatasource implements AuthRepository {
         completer.complete(Result.error(_mapException(e)));
       }
     }
-    return completer.future;
+    return await completer.future;
   }
 
   @override

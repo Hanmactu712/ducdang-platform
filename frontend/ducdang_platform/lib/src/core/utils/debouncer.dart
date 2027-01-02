@@ -4,7 +4,7 @@ import 'dart:async';
 ///
 class Debouncer {
   /// Creates a [Debouncer] with the given [delay].
-  Debouncer(this.delay);
+  new(this.delay);
 
   /// Delay duration before invoking the latest callback.
   final Duration delay;

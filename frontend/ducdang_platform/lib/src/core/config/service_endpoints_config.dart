@@ -9,12 +9,12 @@ import 'environment_config.dart';
 @immutable
 class ServiceEndpointsConfig extends Equatable {
   /// Creates a [ServiceEndpointsConfig] from already normalized [services].
-  const ServiceEndpointsConfig({
+  const new({
     required this.services,
   });
 
   /// Validates and normalizes all URLs in [services] according to transport rules.
-  factory ServiceEndpointsConfig.create({
+  factory create({
     required Map<String, String> services,
     bool? isDebugBuild,
     bool allowWebSocket = true,

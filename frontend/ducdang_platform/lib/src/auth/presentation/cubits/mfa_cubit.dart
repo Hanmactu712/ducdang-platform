@@ -9,7 +9,7 @@ import '../../domain/repositories/auth_repository.dart';
 ///
 class MfaState extends Equatable {
   /// Creates an [MfaState].
-  const MfaState({
+  const new({
     this.isLoading = false,
     this.enrolledFactors = const <MfaFactorInfo>[],
     this.totpSetup,
@@ -82,7 +82,9 @@ class MfaState extends Equatable {
 ///
 class MfaCubit extends SafeCubit<MfaState> {
   /// Creates an [MfaCubit].
-  MfaCubit({required this._repository}) : super(const MfaState());
+  new({required AuthRepository repository})
+    : _repository = repository,
+      super(const MfaState());
 
   final AuthRepository _repository;
 

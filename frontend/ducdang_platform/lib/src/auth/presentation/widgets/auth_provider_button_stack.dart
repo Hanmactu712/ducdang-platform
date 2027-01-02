@@ -9,7 +9,7 @@ import '../../domain/entities/auth_entities.dart';
 ///
 class AuthProviderButtonStack extends StatelessWidget {
   /// Creates an [AuthProviderButtonStack].
-  const AuthProviderButtonStack({
+  const new({
     required this.providers,
     required this.onProviderSelected,
     this.isBusy = false,

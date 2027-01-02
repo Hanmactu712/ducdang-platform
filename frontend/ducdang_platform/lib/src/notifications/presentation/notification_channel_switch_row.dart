@@ -7,7 +7,7 @@ import 'mandatory_category_badge.dart';
 ///
 class NotificationChannelSwitchRow extends StatelessWidget {
   /// Creates a [NotificationChannelSwitchRow].
-  const NotificationChannelSwitchRow({
+  const new({
     required this.preference,
     required this.onChanged,
     super.key,

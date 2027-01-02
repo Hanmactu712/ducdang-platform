@@ -7,7 +7,7 @@ import 'responsive_layout_builder.dart';
 ///
 class CanonicalListDetailLayout extends StatelessWidget {
   /// Creates a [CanonicalListDetailLayout].
-  const CanonicalListDetailLayout({
+  const new({
     required this.listPane,
     this.detailPane,
     this.emptyDetail,

@@ -8,7 +8,7 @@ import 'platform_logger.dart';
 ///
 class PlatformNavigationObserver extends NavigatorObserver {
   /// Creates a [PlatformNavigationObserver].
-  PlatformNavigationObserver({
+  new({
     this.monitoring,
     this.logger,
   });

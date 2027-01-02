@@ -8,7 +8,7 @@ import 'token_refresher.dart';
 ///
 class ResourceSyncingRetryInterceptor extends Interceptor {
   /// Creates a [ResourceSyncingRetryInterceptor].
-  ResourceSyncingRetryInterceptor({
+  new({
     required this.dio,
     required this.tokenRefresher,
     this.freshnessStore,

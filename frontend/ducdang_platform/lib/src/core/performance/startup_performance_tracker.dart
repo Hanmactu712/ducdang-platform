@@ -4,9 +4,9 @@ import '../utils/clock_provider.dart';
 ///
 class StartupPerformanceTracker {
   /// Creates a [StartupPerformanceTracker].
-  StartupPerformanceTracker({
-    this._clock = defaultSystemClock,
-  });
+  new({
+    ClockProvider clock = defaultSystemClock,
+  }) : _clock = clock;
 
   final ClockProvider _clock;
   final Map<String, DateTime> _marks = <String, DateTime>{};

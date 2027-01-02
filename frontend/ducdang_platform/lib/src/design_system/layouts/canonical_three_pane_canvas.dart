@@ -7,7 +7,7 @@ import 'responsive_layout_builder.dart';
 ///
 class CanonicalThreePaneCanvas extends StatelessWidget {
   /// Creates a [CanonicalThreePaneCanvas].
-  const CanonicalThreePaneCanvas({
+  const new({
     required this.centerPane,
     this.leftPane,
     this.rightPane,

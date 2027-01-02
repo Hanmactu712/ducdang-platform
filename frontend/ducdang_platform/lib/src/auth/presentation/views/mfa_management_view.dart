@@ -8,7 +8,7 @@ import '../../domain/entities/auth_entities.dart';
 ///
 class MfaManagementView extends StatelessWidget {
   /// Creates an [MfaManagementView].
-  const MfaManagementView({
+  const new({
     required this.enrolledFactors,
     required this.onEnrollTotp,
     required this.onUnenrollFactor,

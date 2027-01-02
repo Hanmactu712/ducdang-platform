@@ -54,7 +54,7 @@ enum PaymentInstructionKind {
 @immutable
 class PaymentInstruction extends Equatable {
   /// Creates a [PaymentInstruction].
-  const PaymentInstruction({
+  const new({
     required this.kind,
     this.checkoutUrl,
     this.qrPayload,
@@ -66,7 +66,7 @@ class PaymentInstruction extends Equatable {
   });
 
   /// Creates a validated hosted redirect instruction.
-  const PaymentInstruction.hostedRedirect({
+  const new hostedRedirect({
     required Uri this.checkoutUrl,
     this.expiresAtUtc,
   }) : kind = PaymentInstructionKind.hostedRedirect,
@@ -77,7 +77,7 @@ class PaymentInstruction extends Equatable {
        transferMemo = null;
 
   /// Creates a direct VietQR / transfer instruction.
-  const PaymentInstruction.directQr({
+  const new directQr({
     required String this.qrPayload,
     this.bankName,
     this.accountNumber,
@@ -131,7 +131,7 @@ class PaymentInstruction extends Equatable {
 @immutable
 class B2bInvoiceInfo extends Equatable {
   /// Creates a [B2bInvoiceInfo].
-  const B2bInvoiceInfo({
+  const new({
     required this.taxCode,
     required this.legalName,
     required this.registeredAddress,
@@ -170,7 +170,7 @@ class B2bInvoiceInfo extends Equatable {
 @immutable
 class TermsConsentSnapshot extends Equatable {
   /// Creates a [TermsConsentSnapshot].
-  const TermsConsentSnapshot({
+  const new({
     required this.accepted,
     required this.policyVersions,
     required this.acceptedAtUtc,
@@ -194,7 +194,7 @@ class TermsConsentSnapshot extends Equatable {
 @immutable
 class OrderQuote extends Equatable {
   /// Creates an [OrderQuote].
-  const OrderQuote({
+  const new({
     required this.quoteId,
     required this.itemId,
     required this.quantity,
@@ -257,7 +257,7 @@ class OrderQuote extends Equatable {
 @immutable
 class PaymentOrder extends Equatable {
   /// Creates a [PaymentOrder].
-  const PaymentOrder({
+  const new({
     required this.orderId,
     required this.orderNumber,
     required this.paymentMemo,
@@ -379,7 +379,7 @@ class PaymentOrder extends Equatable {
 ///
 class PaymentCheckoutPolicy {
   /// Creates a [PaymentCheckoutPolicy].
-  const PaymentCheckoutPolicy({
+  const new({
     this.allowGuestCheckout = false,
     this.allowPendingCancellation = false,
     this.enableB2bInvoiceCapture = false,
@@ -400,7 +400,7 @@ class PaymentCheckoutPolicy {
 @immutable
 class PaymentFailure extends Equatable {
   /// Creates a [PaymentFailure].
-  const PaymentFailure({
+  const new({
     required this.code,
     required this.message,
   });

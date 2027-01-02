@@ -2,7 +2,7 @@
 ///
 class StoreCompliancePolicy {
   /// Creates a [StoreCompliancePolicy].
-  const StoreCompliancePolicy({
+  const new({
     required this.isWebPlatform,
     this.billingMode,
   });

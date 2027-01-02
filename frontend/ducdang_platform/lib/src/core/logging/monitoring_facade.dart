@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:ui' show PlatformDispatcher;
 
-import 'package:flutter/foundation.dart' show FlutterError, FlutterErrorDetails;
+import 'package:flutter/foundation.dart' show FlutterError;
 
 import '../utils/clock_provider.dart';
 import 'log_entry.dart';
@@ -14,17 +14,18 @@ import 'pii_sanitizer.dart';
 ///
 class MonitoringFacade {
   /// Creates a [MonitoringFacade].
-  MonitoringFacade({
+  new({
     required List<MonitoringSink> sinks,
-    this._clock = defaultSystemClock,
-  }) : _sinks = List<MonitoringSink>.unmodifiable(sinks);
+    ClockProvider clock = defaultSystemClock,
+  }) : _sinks = List<MonitoringSink>.unmodifiable(sinks),
+       _clock = clock;
 
   final List<MonitoringSink> _sinks;
   final ClockProvider _clock;
 
   /// Installs global `FlutterError.onError` and `PlatformDispatcher.onError` hooks.
   void installGlobalErrorHandlers() {
-    FlutterError.onError = (FlutterErrorDetails details) {
+    FlutterError.onError = (details) {
       unawaited(
         recordError(
           details.exception,
@@ -37,7 +38,7 @@ class MonitoringFacade {
       );
     };
 
-    PlatformDispatcher.instance.onError = (Object error, StackTrace stack) {
+    PlatformDispatcher.instance.onError = (error, stack) {
       unawaited(recordError(error, stack, fatal: true));
       return true;
     };

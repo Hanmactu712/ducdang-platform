@@ -10,7 +10,7 @@ import '../../domain/services/gateway_and_repository.dart';
 ///
 class CheckoutState extends Equatable {
   /// Creates a [CheckoutState].
-  const CheckoutState({
+  const new({
     this.status = PaymentOrderStatus.pendingReview,
     this.quote,
     this.order,
@@ -100,12 +100,15 @@ class CheckoutState extends Equatable {
 ///
 class CheckoutCubit extends SafeCubit<CheckoutState> {
   /// Creates a [CheckoutCubit].
-  CheckoutCubit({
-    required this._repository,
-    required this._registry,
+  new({
+    required PaymentRepository repository,
+    required PaymentGatewayRegistry registry,
     this.policy = const PaymentCheckoutPolicy(),
-    this._clock = defaultSystemClock,
-  }) : super(const CheckoutState());
+    ClockProvider clock = defaultSystemClock,
+  }) : _repository = repository,
+       _registry = registry,
+       _clock = clock,
+       super(const CheckoutState());
 
   final PaymentRepository _repository;
   final PaymentGatewayRegistry _registry;

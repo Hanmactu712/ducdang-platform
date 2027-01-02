@@ -6,7 +6,7 @@ import '../design/tokens.dart';
 ///
 class PlatformStatusBadge extends StatelessWidget {
   /// Creates a [PlatformStatusBadge].
-  const PlatformStatusBadge({
+  const new({
     required this.label,
     required this.color,
     super.key,

@@ -4,7 +4,7 @@ import 'package:flutter/widgets.dart';
 ///
 class DeferredRouteGate extends StatefulWidget {
   /// Creates a [DeferredRouteGate].
-  const DeferredRouteGate({
+  const new({
     required this.loader,
     required this.builder,
     this.loadingBuilder,

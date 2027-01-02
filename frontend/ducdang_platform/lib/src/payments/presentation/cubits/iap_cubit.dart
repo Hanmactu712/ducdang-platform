@@ -9,7 +9,7 @@ import '../../domain/entities/payment_entities.dart';
 ///
 class IapState extends Equatable {
   /// Creates an [IapState].
-  const IapState({
+  const new({
     this.isAvailable = false,
     this.isLoading = false,
     this.products = const <IapStoreProduct>[],
@@ -47,10 +47,12 @@ class IapState extends Equatable {
 ///
 class IapCubit extends SafeCubit<IapState> {
   /// Creates an [IapCubit].
-  IapCubit({
-    required this._storeAdapter,
-    required this._verificationPort,
-  }) : super(const IapState()) {
+  new({
+    required IapStoreAdapter storeAdapter,
+    required IapReceiptVerificationPort verificationPort,
+  }) : _storeAdapter = storeAdapter,
+       _verificationPort = verificationPort,
+       super(const IapState()) {
     trackSubscription(
       _storeAdapter.watchPurchaseUpdates().listen(_onPurchaseUpdate),
     );

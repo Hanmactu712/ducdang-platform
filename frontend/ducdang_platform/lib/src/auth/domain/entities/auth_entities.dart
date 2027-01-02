@@ -68,7 +68,7 @@ enum AccountDeletionStatus {
 @immutable
 class MfaFactorInfo extends Equatable {
   /// Creates an [MfaFactorInfo].
-  const MfaFactorInfo({
+  const new({
     required this.uid,
     required this.factorType,
     required this.displayName,
@@ -96,7 +96,7 @@ class MfaFactorInfo extends Equatable {
 @immutable
 class TotpEnrollmentSetup extends Equatable {
   /// Creates a [TotpEnrollmentSetup].
-  const TotpEnrollmentSetup({
+  const new({
     required this.secretKey,
     required this.otpAuthUri,
     required this.sessionHandle,
@@ -120,7 +120,7 @@ class TotpEnrollmentSetup extends Equatable {
 @immutable
 class AuthAccount extends Equatable {
   /// Creates an [AuthAccount].
-  const AuthAccount({
+  const new({
     required this.uid,
     required this.isAnonymous,
     required this.emailVerified,
@@ -191,7 +191,7 @@ class AuthAccount extends Equatable {
 @immutable
 class MfaConfig extends Equatable {
   /// Creates an [MfaConfig].
-  const MfaConfig({
+  const new({
     this.policy = MfaPolicy.optional,
     this.enableTotpFactor = true,
     this.enableSmsFactor = false,
@@ -228,7 +228,7 @@ class MfaConfig extends Equatable {
 @immutable
 class AuthConfig extends Equatable {
   /// Creates an [AuthConfig].
-  const AuthConfig({
+  const new({
     required this.enabledProviders,
     this.mfa = const MfaConfig(),
     this.webPersistence = WebAuthPersistenceMode.local,
@@ -292,7 +292,7 @@ enum AuthFailureCode {
 @immutable
 class AuthFailure extends Equatable {
   /// Creates an [AuthFailure].
-  const AuthFailure({
+  const new({
     required this.code,
     required this.message,
   });

@@ -7,7 +7,7 @@ import '../../../../components.dart';
 ///
 class EmailVerificationGateView extends StatelessWidget {
   /// Creates an [EmailVerificationGateView].
-  const EmailVerificationGateView({
+  const new({
     required this.maskedEmail,
     required this.onResendVerification,
     required this.onRefreshStatus,

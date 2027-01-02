@@ -5,9 +5,9 @@ import 'package:ducdang_platform/core.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
-class _MockAuthRepository extends Mock implements AuthRepository {}
+class _MockAuthRepository extends Mock implements AuthRepository;
 
-class _MockAuthSyncHook extends Mock implements AuthSyncHook {}
+class _MockAuthSyncHook extends Mock implements AuthSyncHook;
 
 void main() {
   setUpAll(() {

@@ -24,6 +24,7 @@ linter:
     discarded_futures: false
     always_use_package_imports: false
     prefer_relative_imports: true
+    prefer_initializing_formals: false
 
 formatter:
   trailing_commas: preserve

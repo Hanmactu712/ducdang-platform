@@ -7,7 +7,7 @@ import '../../domain/entities/money.dart';
 ///
 class MoneyText extends StatelessWidget {
   /// Creates a [MoneyText].
-  const MoneyText({
+  const new({
     required this.money,
     this.style,
     this.showCurrencyCode = true,

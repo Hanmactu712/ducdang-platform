@@ -9,7 +9,7 @@ import '../../domain/services/gateway_and_repository.dart';
 ///
 class OrderTrackingState extends Equatable {
   /// Creates an [OrderTrackingState].
-  const OrderTrackingState({
+  const new({
     this.isLoading = false,
     this.order,
     this.failure,
@@ -43,8 +43,9 @@ class OrderTrackingState extends Equatable {
 ///
 class OrderTrackingCubit extends SafeCubit<OrderTrackingState> {
   /// Creates an [OrderTrackingCubit].
-  OrderTrackingCubit({required this._repository})
-    : super(const OrderTrackingState());
+  new({required PaymentRepository repository})
+    : _repository = repository,
+      super(const OrderTrackingState());
 
   final PaymentRepository _repository;
 

@@ -11,13 +11,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class _TestBloc extends SafeBloc<int, int> {
-  _TestBloc() : super(0) {
+  new() : super(0) {
     onSafe<int>((event, emit) async => safeEmit(emit, event));
   }
 }
 
 class _DummyCubit extends SafeCubit<int> {
-  _DummyCubit() : super(0);
+  new() : super(0);
   void setVal(int v) => safeEmit(v);
 }
 

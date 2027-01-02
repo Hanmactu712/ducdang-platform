@@ -12,7 +12,7 @@ import '../domain/security_domain.dart';
 ///
 class MethodChannelScreenProtectionService implements ScreenProtectionService {
   /// Creates a [MethodChannelScreenProtectionService].
-  MethodChannelScreenProtectionService({
+  new({
     this.config = const ScreenProtectionConfig(),
     bool? isWebOverride,
   }) : _methodChannel = MethodChannel(config.methodChannelName),
@@ -60,7 +60,7 @@ class MethodChannelScreenProtectionService implements ScreenProtectionService {
 ///
 class SecureUrlHelper {
   /// Creates a [SecureUrlHelper].
-  const SecureUrlHelper({
+  const new({
     required this.safetyPolicy,
     this.isDebugBuild = kDebugMode,
   });
@@ -97,6 +97,6 @@ class SecureUrlHelper {
   }) async {
     final uri = validateExternalUrl(rawUrl, allowedHosts: allowedHosts);
     if (uri == null) return false;
-    return launchUrl(uri, mode: LaunchMode.externalApplication);
+    return await launchUrl(uri, mode: LaunchMode.externalApplication);
   }
 }

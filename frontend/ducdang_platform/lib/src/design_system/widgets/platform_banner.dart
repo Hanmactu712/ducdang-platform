@@ -21,7 +21,7 @@ enum PlatformBannerTone {
 ///
 class PlatformBanner extends StatelessWidget {
   /// Creates a [PlatformBanner].
-  const PlatformBanner({
+  const new({
     required this.message,
     this.title,
     this.tone = PlatformBannerTone.info,

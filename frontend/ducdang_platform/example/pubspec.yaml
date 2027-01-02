@@ -1,0 +1,27 @@
+name: ducdang_platform_example
+description: Interactive showcase covering all ducdang_platform modules, components, and widgets.
+publish_to: none
+
+environment:
+  sdk: ">=3.13.0 <4.0.0"
+  flutter: ">=3.47.0"
+
+dependencies:
+  cupertino_ui: ^1.1.8
+  ducdang_platform:
+    path: ../
+  flutter:
+    sdk: flutter
+  flutter_bloc: ^9.1.1
+  flutter_localizations:
+    sdk: flutter
+  go_router: ^18.2.1
+  material_ui: ^1.14.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  very_good_analysis: ^11.1.0
+
+flutter:
+  uses-material-design: true

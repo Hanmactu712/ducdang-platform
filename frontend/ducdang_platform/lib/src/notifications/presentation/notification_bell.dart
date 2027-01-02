@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 ///
 class NotificationBell extends StatelessWidget {
   /// Creates a [NotificationBell].
-  const NotificationBell({
+  const new({
     required this.unreadCount,
     required this.onPressed,
     super.key,

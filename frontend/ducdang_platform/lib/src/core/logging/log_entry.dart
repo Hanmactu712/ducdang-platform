@@ -28,7 +28,7 @@ enum LogLevel {
 @immutable
 class LogEntry extends Equatable {
   /// Creates a [LogEntry].
-  const LogEntry({
+  const new({
     required this.timestampUtc,
     required this.level,
     required this.message,

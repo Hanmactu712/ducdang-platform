@@ -7,7 +7,7 @@ import 'log_sink.dart';
 ///
 class ConsoleLogSink implements LogSink {
   /// Creates a [ConsoleLogSink].
-  const ConsoleLogSink();
+  const new();
 
   @override
   void write(LogEntry entry) {

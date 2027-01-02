@@ -6,7 +6,7 @@ import '../../../../components.dart';
 ///
 class PasswordResetView extends StatefulWidget {
   /// Creates a [PasswordResetView].
-  const PasswordResetView({
+  const new({
     required this.onSubmitEmail,
     super.key,
   });

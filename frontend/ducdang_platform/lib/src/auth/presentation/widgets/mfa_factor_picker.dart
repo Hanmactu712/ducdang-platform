@@ -8,7 +8,7 @@ import '../../domain/entities/auth_entities.dart';
 ///
 class MfaFactorPicker extends StatelessWidget {
   /// Creates an [MfaFactorPicker].
-  const MfaFactorPicker({
+  const new({
     required this.factors,
     required this.selectedFactorUid,
     required this.onSelected,

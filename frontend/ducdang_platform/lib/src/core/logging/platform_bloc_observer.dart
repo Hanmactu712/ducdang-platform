@@ -7,7 +7,7 @@ import 'platform_logger.dart';
 ///
 class PlatformBlocObserver extends BlocObserver {
   /// Creates a [PlatformBlocObserver].
-  const PlatformBlocObserver({required this.logger});
+  const new({required this.logger});
 
   /// Logger sink receiving bloc lifecycle diagnostics.
   final PlatformLogger logger;

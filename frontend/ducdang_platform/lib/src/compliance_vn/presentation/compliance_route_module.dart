@@ -9,7 +9,7 @@ import '../domain/moit_entities.dart';
 ///
 class ComplianceRouteModule implements PlatformRouteModule {
   /// Creates a [ComplianceRouteModule].
-  const ComplianceRouteModule({
+  const new({
     required this.hubBuilder,
     required this.disclosureBuilder,
   });

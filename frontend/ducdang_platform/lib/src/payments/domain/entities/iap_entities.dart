@@ -67,7 +67,7 @@ enum IapVerificationOutcome {
 @immutable
 class IapStoreProduct extends Equatable {
   /// Creates an [IapStoreProduct].
-  const IapStoreProduct({
+  const new({
     required this.productId,
     required this.title,
     required this.description,
@@ -125,7 +125,7 @@ class IapStoreProduct extends Equatable {
 @immutable
 class IapPurchaseReceipt extends Equatable {
   /// Creates an [IapPurchaseReceipt].
-  const IapPurchaseReceipt({
+  const new({
     required this.platform,
     required this.productId,
     required this.transactionId,
@@ -168,7 +168,7 @@ class IapPurchaseReceipt extends Equatable {
 @immutable
 class IapVerificationResult extends Equatable {
   /// Creates an [IapVerificationResult].
-  const IapVerificationResult({
+  const new({
     required this.outcome,
     this.orderId,
     this.errorCode,

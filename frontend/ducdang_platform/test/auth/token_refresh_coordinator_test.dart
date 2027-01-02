@@ -13,7 +13,7 @@ void main() {
         final now = DateTime.utc(2026, 12, 27, 12);
         final coordinator = TokenRefreshCoordinator(
           clock: () => now,
-          fetcher: ({required bool forceRefresh}) async {
+          fetcher: ({required forceRefresh}) async {
             fetchCount++;
             await Future<void>.delayed(const Duration(milliseconds: 20));
             return TokenMetadata(
@@ -49,7 +49,7 @@ void main() {
         onExternalSignOutOrRevocation: () async {
           revoked = true;
         },
-        fetcher: ({required bool forceRefresh}) => completer.future,
+        fetcher: ({required forceRefresh}) => completer.future,
       );
 
       final refreshFuture = coordinator.getFreshToken(forceRefresh: true);

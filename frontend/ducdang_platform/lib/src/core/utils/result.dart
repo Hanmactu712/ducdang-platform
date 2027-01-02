@@ -4,13 +4,13 @@ import 'package:equatable/equatable.dart';
 ///
 sealed class Result<T, E> extends Equatable {
   /// Base const constructor.
-  const Result();
+  const new();
 
   /// Creates a successful [Result] containing [value].
-  const factory Result.ok(T value) = Ok<T, E>;
+  const factory ok(T value) = Ok<T, E>;
 
   /// Creates a failure [Result] containing [error].
-  const factory Result.error(E error) = Err<T, E>;
+  const factory error(E error) = Err<T, E>;
 
   /// Returns `true` if this is a success result.
   bool get isOk => this is Ok<T, E>;
@@ -44,7 +44,7 @@ sealed class Result<T, E> extends Equatable {
 ///
 class Ok<T, E> extends Result<T, E> {
   /// Creates an [Ok] result containing [value].
-  const Ok(this.value);
+  const new(this.value);
 
   /// The success payload value.
   final T value;
@@ -57,7 +57,7 @@ class Ok<T, E> extends Result<T, E> {
 ///
 class Err<T, E> extends Result<T, E> {
   /// Creates an [Err] result containing [error].
-  const Err(this.error);
+  const new(this.error);
 
   /// The error payload.
   final E error;

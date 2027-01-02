@@ -4,7 +4,7 @@ import 'package:equatable/equatable.dart';
 ///
 class PlatformGraphQlException extends Equatable implements Exception {
   /// Creates a [PlatformGraphQlException].
-  const PlatformGraphQlException({
+  const new({
     required this.message,
     this.errorCode,
     this.correlationId,

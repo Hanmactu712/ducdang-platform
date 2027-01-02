@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 ///
 class CanonicalConstrainedFeed extends StatelessWidget {
   /// Creates a [CanonicalConstrainedFeed].
-  const CanonicalConstrainedFeed({
+  const new({
     required this.children,
     this.maxWidth = 840,
     this.padding = const EdgeInsets.all(16),

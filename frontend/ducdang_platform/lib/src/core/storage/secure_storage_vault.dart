@@ -29,7 +29,7 @@ abstract interface class SecureStorageVault implements TokenStorage {
 ///
 class PlatformSecureStorageVault implements SecureStorageVault {
   /// Creates a [PlatformSecureStorageVault].
-  const PlatformSecureStorageVault({
+  const new({
     FlutterSecureStorage? storage,
     this.authTokenKey = 'auth_token',
   }) : _storage =

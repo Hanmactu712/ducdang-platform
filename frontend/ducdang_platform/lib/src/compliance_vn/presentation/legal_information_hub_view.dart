@@ -11,7 +11,7 @@ import 'moit_badge_button.dart';
 ///
 class LegalInformationHubView extends StatelessWidget {
   /// Creates a [LegalInformationHubView].
-  const LegalInformationHubView({
+  const new({
     required this.mode,
     required this.entity,
     required this.onOpenDisclosure,

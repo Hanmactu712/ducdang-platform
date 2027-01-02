@@ -5,7 +5,7 @@ import 'route_param_validator.dart';
 ///
 class RedirectSafetyPolicy {
   /// Creates a [RedirectSafetyPolicy].
-  const RedirectSafetyPolicy({
+  const new({
     required this.allowedExactPaths,
     required this.defaultDestination,
     this.allowedPrefixes = const <String>[],

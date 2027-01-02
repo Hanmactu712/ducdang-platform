@@ -9,7 +9,7 @@ import 'theme_cubit.dart';
 ///
 class AppearanceSettingsView extends StatelessWidget {
   /// Creates an [AppearanceSettingsView].
-  const AppearanceSettingsView({
+  const new({
     this.appearanceTitle = 'Appearance',
     this.languageTitle = 'Language',
     super.key,

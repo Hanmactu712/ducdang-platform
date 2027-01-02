@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.0.1] - 2027-01-01
+
+- Added conditional platform media sharing in `DefaultMediaExportService` (`platform_share_io.dart` via `share_plus`, `platform_share_web.dart` via Web Share API with clipboard/download fallback, and `platform_share_stub.dart`).
+- Upgraded dependencies: `go_router` (`^18.2.1`), `flutter_secure_storage` (`^11.2.0`), `share_plus` (`^13.3.1`), `file_saver` (`^0.9.1`), `flutter_markdown_plus` (`^2.0.2`), and `very_good_analysis` (`^11.1.0`), with matching static-analysis and Dart 3.13 syntax updates.
+- Shortened package description to meet pub.dev length guidelines and added `example/pubspec.lock` to `.pubignore`.
+- Consolidated the runnable Flutter showcase into `frontend/ducdang_platform/example/` (replacing `frontend/samples/flutter_platform_sample/`), scaffolded its `web/` target, and updated CI/CD workflows and license verification accordingly.
+
 ## [1.0.0] - 2027-01-01
 
 - Initial public release of unified tri-platform `ducdang_platform` (`android`, `ios`, `web`) targeting Dart `>=3.13.0 <4.0.0` and Flutter `>=3.47.0`, consolidating 8 modular Clean Architecture capabilities (`core`, `design_system`, `security`, `auth`, `compliance_vn`, `payments`, `notifications`, `observability_firebase`).
